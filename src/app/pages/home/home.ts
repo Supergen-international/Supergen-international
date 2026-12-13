@@ -10,6 +10,8 @@ import {
   signal
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { Footer } from '../../components/footer/footer';
+import { Navbar } from '../../components/navbar/navbar';
 
 export type CorporateAccent = 'green' | 'yellow' | 'red';
 
@@ -39,7 +41,7 @@ export interface CorporatePillar {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [],
+  imports: [Navbar, Footer],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

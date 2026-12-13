@@ -1,0 +1,156 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fa;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #142d22;
+  color: white;
+  padding: 25px 18px;
+  flex-shrink: 0;
+}
+
+.brand {
+  padding: 5px 12px 30px;
+  border-bottom: 1px solid #ffffff25;
+  margin-bottom: 25px;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: 2px;
+  color: #e8c547;
+}
+
+.brand span {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #cbd5ce;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px 14px;
+  color: #dce6df;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #e8c547;
+  color: #142d22;
+}
+
+.menu-label {
+  margin: 24px 12px 8px;
+  color: #a6b8ac;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 75px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+  border-bottom: 1px solid #e8ebee;
+}
+
+.topbar h3 {
+  color: #142d22;
+  font-size: 19px;
+}
+
+.topbar span {
+  color: #77847c;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.page-content {
+  padding: 30px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 190px;
+    padding: 20px 10px;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .page-content {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-label {
+    grid-column: 1 / -1;
+  }
+  .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logout-btn {
+  padding: 10px 18px;
+  background: #142d22;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #234d38;
+}
+}

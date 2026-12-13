@@ -11,6 +11,7 @@ namespace Supergen.API.Controllers
 {
     [Route("api/admin/competitions")]
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Authorize]
     public class CompetitionController : ControllerBase
     {

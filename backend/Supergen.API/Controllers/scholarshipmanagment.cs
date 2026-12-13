@@ -1,17 +1,17 @@
 
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Supergen.API.Data;
 using Supergen.API.Models;
 using Supergen.API.Services;
-
+using Microsoft.AspNetCore.Authorization;
 
 namespace Supergen.API.Controllers
 {
+    [Authorize]
+    [AutoValidateAntiforgeryToken]
     [ApiController]
     [Route("api/admin/scholarships")]
-    [Authorize]
     public class ScholarshipController : ControllerBase
     {
         private readonly ApplicationDbContext _context;

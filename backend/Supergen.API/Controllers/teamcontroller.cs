@@ -11,6 +11,7 @@ namespace Supergen.API.Controllers
 {
     [Route("api/admin/teams")]
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Authorize]
     public class TeamController : ControllerBase
     {

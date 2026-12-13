@@ -8,6 +8,7 @@ using Supergen.API.Services;
 namespace Supergen.API.Controllers
 {
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Route("api/admin/applications")]
     [Authorize]
     public class ApplicationController : ControllerBase

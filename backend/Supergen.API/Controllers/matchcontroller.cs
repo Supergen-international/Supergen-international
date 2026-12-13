@@ -11,6 +11,7 @@ namespace Supergen.API.Controllers
 {
     [Route("api/admin/matches")]
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Authorize]
     public class MatchController : ControllerBase
     {

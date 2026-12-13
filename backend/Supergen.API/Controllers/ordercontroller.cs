@@ -11,6 +11,7 @@ namespace Supergen.API.Controllers
 {
     [Route("api/admin/orders")]
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Authorize]
     public class OrderController : ControllerBase
     {

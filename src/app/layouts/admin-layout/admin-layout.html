@@ -1,0 +1,82 @@
+
+<div class="admin-container">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>SUPERGEN</h2>
+      <span>ADMIN PANEL</span>
+    </div>
+
+    <nav>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">
+        Dashboard
+      </a>
+
+      <p class="menu-label">MANAGEMENT</p>
+
+      <a routerLink="/admin/scholarships" routerLinkActive="active">
+        Scholarships
+      </a>
+
+      <a routerLink="/admin/applications" routerLinkActive="active">
+        Applications
+      </a>
+
+      <a routerLink="/admin/candidates" routerLinkActive="active">
+        Candidates
+      </a>
+
+      <a routerLink="/admin/videos" routerLinkActive="active">
+        Videos
+      </a>
+
+      <p class="menu-label">OPERATIONS</p>
+
+      <a routerLink="/admin/kits" routerLinkActive="active">
+        Kit Management
+      </a>
+
+      <a routerLink="/admin/orders" routerLinkActive="active">
+        Orders
+      </a>
+
+      <a routerLink="/admin/partners" routerLinkActive="active">
+        International Relations
+      </a>
+
+      <a routerLink="/admin/competitions" routerLinkActive="active">
+        Competitions
+      </a>
+
+      <a routerLink="/admin/teams" routerLinkActive="active">
+        Teams
+      </a>
+
+      <a routerLink="/admin/matches" routerLinkActive="active">
+        Matches
+      </a>
+
+      <p class="menu-label">SYSTEM</p>
+
+      <a routerLink="/admin/activity-logs" routerLinkActive="active">
+        Activity Logs
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+   <header class="topbar">
+  <h3>Administration</h3>
+
+  <div class="topbar-right">
+    <span>SUPERGEN 2020 INTERNATIONAL</span>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+
+</div>

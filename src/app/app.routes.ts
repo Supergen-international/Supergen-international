@@ -8,8 +8,33 @@ import { FriendlyGamesEventsCompetitions } from './pages/departments/friendly-ga
 import { InternationalRelations } from './pages/departments/international-relations/international-relations';
 import { CommercialSponsorship } from './pages/departments/commercial-sponsorship/commercial-sponsorship';
 import { ClubServices } from './pages/departments/club-services/club-services';
+import { adminAuthGuard } from './auth/admin-auth-guard';
+
+import { Login } from './pages/admin/login/login';
+import { Dashboard } from './pages/admin/dashboard/dashboard';
+import { AdminLayout } from './layouts/admin-layout/admin-layout';
 
 export const routes: Routes = [
+  {
+    path: 'admin/login',
+    component: Login
+  },
+  {
+    path: 'admin',
+     canActivate: [adminAuthGuard],
+    component: AdminLayout,
+    children: [
+      {
+        path: 'dashboard',
+        component: Dashboard
+      },
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      }
+    ]
+  },
   {
     path: '',
     component: Home

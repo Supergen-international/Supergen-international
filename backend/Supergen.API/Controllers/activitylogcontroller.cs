@@ -7,6 +7,7 @@ using Supergen.API.Data;
 namespace Supergen.API.Controllers
 {
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Route("api/admin/activity-logs")]
     [Authorize]
     public class ActivityLogController : ControllerBase

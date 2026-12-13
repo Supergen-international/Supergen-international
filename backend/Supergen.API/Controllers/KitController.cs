@@ -11,6 +11,7 @@ namespace Supergen.API.Controllers
 {
     [Route("api/admin/kits")]
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Authorize]
     public class KitController : ControllerBase
     {

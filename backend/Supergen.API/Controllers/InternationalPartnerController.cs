@@ -11,6 +11,7 @@ namespace Supergen.API.Controllers
 {
     [Route("api/admin/international-partners")]
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Authorize]
     public class InternationalPartnerController : ControllerBase
     {

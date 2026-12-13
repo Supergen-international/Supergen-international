@@ -7,6 +7,7 @@ using Supergen.API.Data;
 namespace Supergen.API.Controllers
 {
     [ApiController]
+    [AutoValidateAntiforgeryToken]
     [Route("api/admin/videos")]
     [Authorize]
     public class VideoController : ControllerBase

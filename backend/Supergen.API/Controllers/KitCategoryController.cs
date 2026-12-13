@@ -12,6 +12,7 @@ namespace Supergen.API.Controllers
     [Route("api/admin/kit-categories")]
     [ApiController]
     [Authorize]
+    [AutoValidateAntiforgeryToken]
     public class KitCategoryController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
