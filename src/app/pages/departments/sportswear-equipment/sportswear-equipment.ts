@@ -2,12 +2,14 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 interface Category {
   id: number;
   name: string;
   description: string;
+  isActive?: boolean;
 }
 
 interface ApiProduct {
@@ -45,7 +47,7 @@ interface PurchaseRequest {
 @Component({
   selector: 'app-sportswear-equipment',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './sportswear-equipment.html',
   styleUrl: './sportswear-equipment.css'
 })
@@ -58,7 +60,6 @@ export class SportswearEquipment implements OnInit {
   readonly selectedProduct = signal('');
 
   readonly selectedItems = signal<SelectedProduct[]>([]);
-
   readonly submitted = signal(false);
   readonly showEnquiryModal = signal(false);
   readonly currentStep = signal(1);
@@ -97,16 +98,23 @@ export class SportswearEquipment implements OnInit {
       next: (result) => {
         this.categories = result.categories;
 
+        // Clear existing product lists
         Object.keys(this.products).forEach(category => {
           this.products[category] = [];
         });
 
+        // Match products to their categories
         result.products.forEach(product => {
           const category = this.categories.find(
             item => item.id === product.categoryId
           );
 
-          if (category && this.products[category.name]) {
+          if (
+            product.isActive &&
+            category &&
+            category.isActive !== false &&
+            this.products[category.name]
+          ) {
             this.products[category.name].push({
               id: product.id,
               name: product.name,
@@ -154,7 +162,7 @@ export class SportswearEquipment implements OnInit {
     }
   }
 
-  // Select or deselect a product without affecting other selections
+  // Select or deselect a product
   toggleItem(item: SampleProduct): void {
     this.selectedItems.update(items => {
       const alreadySelected = items.some(
@@ -186,7 +194,7 @@ export class SportswearEquipment implements OnInit {
     );
   }
 
-  // Update the quantity of an individual selected product
+  // Update an individual product quantity
   updateQuantity(productId: number, value: string | number): void {
     const quantity = Math.max(
       1,
@@ -202,7 +210,7 @@ export class SportswearEquipment implements OnInit {
     );
   }
 
-  // Move to the shared customer enquiry form
+  // Move to the customer enquiry form
   continueToEnquiry(): void {
     if (this.selectedItems().length === 0) {
       alert('Please select at least one product first.');
@@ -236,7 +244,9 @@ export class SportswearEquipment implements OnInit {
 
     if (form.invalid || selected.length === 0) {
       form.control.markAllAsTouched();
-      alert('Please complete all required fields and select at least one product.');
+      alert(
+        'Please complete all required fields and select at least one product.'
+      );
       return;
     }
 

@@ -51,6 +51,12 @@ export class Home implements AfterViewInit, OnDestroy {
   private readonly router = inject(Router);
 
   private observer: IntersectionObserver | null = null;
+  private pointerStartX: number | null = null;
+  private rotationTimer: ReturnType<typeof setInterval> | null = null;
+  private rotationPaused = false;
+
+  readonly activeDepartmentIndex = signal(0);
+  readonly revealEnabled = signal(false);
 
   readonly highlights: CorporateHighlight[] = [
     { value: '08', label: 'Specialised Departments', accent: 'green' },
@@ -92,7 +98,7 @@ export class Home implements AfterViewInit, OnDestroy {
       category: 'MANAGEMENT',
       name: 'Football Management',
       description: 'Professional football management, representation and career development.',
-      image: 'assets/images/football-management.jpg',
+      image: '',
       accent: 'green',
       focusAreas: ['Player representation', 'Contract advisory', 'Career planning']
     },
@@ -101,7 +107,7 @@ export class Home implements AfterViewInit, OnDestroy {
       category: 'TALENT',
       name: 'Academy & Scouting',
       description: 'Discovering, developing and connecting emerging football talent.',
-      image: 'assets/images/academy-scouting.jpg',
+      image: '',
       accent: 'yellow',
       focusAreas: ['Talent identification', 'Youth pathways', 'Assessment trials']
     },
@@ -110,7 +116,7 @@ export class Home implements AfterViewInit, OnDestroy {
       category: 'CLUB OPS',
       name: 'Club Services',
       description: 'Supporting football clubs with professional services and development solutions.',
-      image: 'assets/images/club-services.jpg',
+      image: '',
       accent: 'red',
       focusAreas: ['Club operations', 'Technical support', 'Strategic growth']
     },
@@ -119,7 +125,7 @@ export class Home implements AfterViewInit, OnDestroy {
       category: 'INNOVATION',
       name: 'Sports Technology',
       description: 'Using technology and innovation to improve sports operations.',
-      image: 'assets/images/sports-technology.jpg',
+      image: '',
       accent: 'green',
       focusAreas: ['Performance data', 'Digital scouting', 'Match analysis']
     },
@@ -128,7 +134,7 @@ export class Home implements AfterViewInit, OnDestroy {
       category: 'APPAREL',
       name: 'Sportswear & Equipment',
       description: 'Providing quality sportswear and equipment for athletes and clubs.',
-      image: 'assets/images/sportswear.jpg',
+      image: '/images/sportswear/team-kits.jfif',
       accent: 'yellow',
       focusAreas: ['Team kits', 'Training gear', 'Match equipment']
     },
@@ -137,7 +143,7 @@ export class Home implements AfterViewInit, OnDestroy {
       category: 'COMMERCIAL',
       name: 'Commercial & Sponsorship',
       description: 'Building commercial partnerships and sponsorship opportunities.',
-      image: 'assets/images/commercial-sponsorship.jpg',
+      image: '',
       accent: 'red',
       focusAreas: ['Brand partnerships', 'Rights activation', 'Commercial strategy']
     },
@@ -146,7 +152,7 @@ export class Home implements AfterViewInit, OnDestroy {
       category: 'GLOBAL',
       name: 'International Relations',
       description: 'Building international connections and partnerships across football.',
-      image: 'assets/images/international-relations.jpg',
+      image: '/images/international-relations.png',
       accent: 'green',
       focusAreas: ['Cross-border ties', 'Club exchanges', 'Global network']
     },
@@ -155,7 +161,7 @@ export class Home implements AfterViewInit, OnDestroy {
       category: 'EVENTS',
       name: 'Friendly Games, Events & Competitions',
       description: 'Organising football matches, sporting events and competitions.',
-      image: 'assets/images/events-competitions.jpg',
+      image: '',
       accent: 'yellow',
       focusAreas: ['Friendly tours', 'Tournaments', 'Event delivery']
     }
@@ -163,13 +169,14 @@ export class Home implements AfterViewInit, OnDestroy {
 
   private readonly brokenImages = signal<ReadonlySet<string>>(new Set());
 
-  readonly revealEnabled = signal(false);
-
   ngAfterViewInit(): void {
-    if (
-      !isPlatformBrowser(this.platformId) ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    this.startDepartmentRotation();
+
+    if (typeof IntersectionObserver === 'undefined') {
       return;
     }
 
@@ -197,12 +204,112 @@ export class Home implements AfterViewInit, OnDestroy {
     );
 
     targets.forEach((element: Element) => {
-  this.observer?.observe(element);
-});
+      this.observer?.observe(element);
+    });
   }
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+
+    if (this.rotationTimer !== null) {
+      clearInterval(this.rotationTimer);
+      this.rotationTimer = null;
+    }
+  }
+
+  private startDepartmentRotation(): void {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    this.rotationTimer = setInterval(() => {
+      if (!this.rotationPaused) {
+        this.nextDepartment();
+      }
+    }, 5000);
+  }
+
+  pauseDepartmentRotation(): void {
+    this.rotationPaused = true;
+  }
+
+  resumeDepartmentRotation(): void {
+    this.rotationPaused = false;
+  }
+
+  previousDepartment(): void {
+    this.activeDepartmentIndex.update((current) =>
+      (current - 1 + this.departments.length) % this.departments.length
+    );
+  }
+
+  nextDepartment(): void {
+    this.activeDepartmentIndex.update((current) =>
+      (current + 1) % this.departments.length
+    );
+  }
+
+  selectDepartment(index: number): void {
+    if (index < 0 || index >= this.departments.length) {
+      return;
+    }
+
+    this.activeDepartmentIndex.set(index);
+  }
+
+  isPrevious(index: number): boolean {
+    return index ===
+      (this.activeDepartmentIndex() - 1 + this.departments.length) %
+      this.departments.length;
+  }
+
+  isNext(index: number): boolean {
+    return index ===
+      (this.activeDepartmentIndex() + 1) % this.departments.length;
+  }
+
+  isVisible(index: number): boolean {
+    return (
+      index === this.activeDepartmentIndex() ||
+      this.isPrevious(index) ||
+      this.isNext(index)
+    );
+  }
+
+  onStagePointerDown(event: PointerEvent): void {
+    const target = event.target as HTMLElement;
+
+    if (target.closest('button, a')) {
+      return;
+    }
+
+    this.pointerStartX = event.clientX;
+  }
+
+  onStagePointerUp(event: PointerEvent): void {
+    if (this.pointerStartX === null) {
+      return;
+    }
+
+    const difference = event.clientX - this.pointerStartX;
+    this.pointerStartX = null;
+
+    if (Math.abs(difference) < 45) {
+      return;
+    }
+
+    if (difference < 0) {
+      this.nextDepartment();
+    } else {
+      this.previousDepartment();
+    }
+  }
+
+  onStagePointerCancel(): void {
+    this.pointerStartX = null;
   }
 
   onImageError(departmentName: string): void {
@@ -217,43 +324,23 @@ export class Home implements AfterViewInit, OnDestroy {
     return this.brokenImages().has(departmentName);
   }
 
- 
+  openDepartment(department: Department): void {
+    const routes: Record<string, string> = {
+      'Sportswear & Equipment': '/departments/sportswear-equipment',
+      'Friendly Games, Events & Competitions':
+        '/departments/friendly-games-events-competitions',
+      'International Relations': '/departments/international-relations',
+      'Commercial & Sponsorship': '/departments/commercial-sponsorship',
+      'Club Services': '/departments/club-services',
+      'Academy & Scouting': '/departments/academy-scouting'
+    };
 
+    const route = routes[department.name];
 
-openDepartment(department: Department): void {
-  console.log('Department clicked:', department.name);
-
-  if (department.name === 'Sportswear & Equipment') {
-    this.router.navigateByUrl('/departments/sportswear-equipment');
-    return;
+    if (route) {
+      this.router.navigateByUrl(route);
+    } else {
+      console.log('Department page is not available yet:', department.name);
+    }
   }
-
-  if (department.name === 'Friendly Games, Events & Competitions') {
-    this.router.navigateByUrl('/departments/friendly-games-events-competitions');
-    return;
-  }
-
-  if (department.name === 'International Relations') {
-    this.router.navigateByUrl('/departments/international-relations');
-    return;
-  }
-
-  if (department.name === 'Commercial & Sponsorship') {
-    this.router.navigateByUrl('/departments/commercial-sponsorship');
-    return;
-  }
-
-  if (department.name === 'Club Services') {
-    this.router.navigateByUrl('/departments/club-services');
-    return;
-  }
-
-  if (department.name === 'Academy & Scouting') {
-    this.router.navigateByUrl('/departments/academy-scouting');
-    return;
-  }
-}
-
-
-
 }
