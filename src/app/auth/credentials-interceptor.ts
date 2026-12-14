@@ -1,26 +1,32 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { HttpClient, HttpInterceptorFn } from '@angular/common/http';
+import { switchMap } from 'rxjs';
+
+const apiBaseUrl = 'http://localhost:5088/api/';
+const csrfUrl = `${apiBaseUrl}admin/csrf`;
 
 export const credentialsInterceptor: HttpInterceptorFn = (req, next) => {
-  if (req.url.startsWith('http://localhost:5088/api/')) {
-
-    const csrfToken = sessionStorage.getItem('csrfToken');
-
-    const isUnsafeMethod = ['POST', 'PUT', 'PATCH', 'DELETE']
-      .includes(req.method);
-
-    let headers = req.headers;
-
-    if (isUnsafeMethod && csrfToken) {
-      headers = headers.set('X-CSRF-TOKEN', csrfToken);
-    }
-
-    const clonedRequest = req.clone({
-      withCredentials: true,
-      headers
-    });
-
-    return next(clonedRequest);
+  if (!req.url.startsWith(apiBaseUrl)) {
+    return next(req);
   }
 
-  return next(req);
+  const request = req.clone({ withCredentials: true });
+  const isUnsafeMethod = ['POST', 'PUT', 'PATCH', 'DELETE']
+    .includes(req.method);
+
+  if (!isUnsafeMethod) {
+    return next(request);
+  }
+
+  return inject(HttpClient)
+    .get<{ token: string }>(csrfUrl, { withCredentials: true })
+    .pipe(
+      switchMap(({ token }) => {
+        sessionStorage.setItem('csrfToken', token);
+
+        return next(request.clone({
+          setHeaders: { 'X-CSRF-TOKEN': token }
+        }));
+      })
+    );
 };

@@ -42,6 +42,10 @@ export class Login {
     this.errorMessage = '';
     this.isLoading = true;
 
+    // Remove any old CSRF token.
+    sessionStorage.removeItem('csrfToken');
+
+    // Get a token for the anonymous login request.
     this.http.get<CsrfResponse>(this.csrfUrl, {
       withCredentials: true
     }).subscribe({
@@ -60,11 +64,31 @@ export class Login {
           }
         ).subscribe({
           next: (response) => {
-            localStorage.setItem('admin', JSON.stringify(response.admin));
-            sessionStorage.setItem('csrfToken', csrf.token);
 
-            this.isLoading = false;
-            this.router.navigate(['/admin/dashboard']);
+            // Login succeeded. Now request a NEW authenticated CSRF token.
+            this.http.get<CsrfResponse>(this.csrfUrl, {
+              withCredentials: true
+            }).subscribe({
+              next: (authenticatedCsrf) => {
+                localStorage.setItem(
+                  'admin',
+                  JSON.stringify(response.admin)
+                );
+
+                sessionStorage.setItem(
+                  'csrfToken',
+                  authenticatedCsrf.token
+                );
+
+                this.isLoading = false;
+                this.router.navigate(['/admin/dashboard']);
+              },
+              error: () => {
+                this.isLoading = false;
+                this.errorMessage =
+                  'Login succeeded, but secure session initialization failed. Please log in again.';
+              }
+            });
           },
           error: (error) => {
             this.isLoading = false;

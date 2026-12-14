@@ -10,6 +10,7 @@ namespace Supergen.API.Models.DTOs
 
         public int TotalCandidates { get; set; }
         public int TotalScholarships { get; set; }
+        public int OpenScholarships { get; set; }
 
         public List<RecentApplicationDto> RecentApplications { get; set; }
             = new();

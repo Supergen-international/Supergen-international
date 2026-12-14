@@ -108,7 +108,15 @@ builder.Services.AddSwaggerGen(options =>
             [new OpenApiSecuritySchemeReference("Bearer", document)] = []
         });
 });
+builder.Logging.AddFilter(
+    "Microsoft.AspNetCore.Antiforgery",
+    LogLevel.Debug
+);
 
+builder.Logging.AddFilter(
+    "Microsoft.AspNetCore.Mvc",
+    LogLevel.Debug
+);
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -142,10 +150,34 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() &&
+    !builder.Configuration.GetValue<bool>("Swagger:Disabled"))
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(options =>
+    {
+        options.UseRequestInterceptor("""
+            function (request) {
+                var method = (request.method || '').toUpperCase();
+                if (['POST', 'PUT', 'PATCH', 'DELETE'].indexOf(method) === -1) {
+                    return request;
+                }
+
+                return fetch('/api/admin/csrf', { credentials: 'same-origin' })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error('Unable to obtain an antiforgery token.');
+                        }
+                        return response.json();
+                    })
+                    .then(function (csrf) {
+                        request.headers = request.headers || {};
+                        request.headers['X-CSRF-TOKEN'] = csrf.token;
+                        return request;
+                    });
+            }
+            """);
+    });
 }
 
 app.UseHttpsRedirection();

@@ -1,1 +1,253 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">
+        <span class="eyebrow-mark"></span>
+        SUPERGEN 2020 INTERNATIONAL
+        <span class="eyebrow-divider">/</span>
+        ADMINISTRATION
+      </p>
+      <h1>Scholarship dashboard</h1>
+      <p class="header-description">
+        A clear view of your opportunities, applications, and review workload.
+      </p>
+    </div>
+
+    <div class="header-date">
+      <span>ADMIN WORKSPACE</span>
+      <strong>{{ today | date:'EEEE, MMMM d, y' }}</strong>
+    </div>
+  </header>
+
+  <div *ngIf="loading" class="state-card loading-message" aria-live="polite">
+    <span class="loading-indicator"></span>
+    Loading your scholarship overview...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message" role="alert">
+    <div>
+      <strong>Dashboard unavailable</strong>
+      <p>{{ errorMessage }}</p>
+    </div>
+    <button type="button" (click)="loadDashboard()">Try again</button>
+  </div>
+
+  <ng-container *ngIf="dashboard as data">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="hero-kicker">
+          <span class="live-indicator"></span>
+          SCHOLARSHIP OPERATIONS
+        </p>
+        <h2>Make every opportunity count.</h2>
+        <p>
+          Manage your scholarship portfolio and keep candidate applications
+          moving from submission to decision.
+        </p>
+        <a class="hero-action" routerLink="/admin/scholarships">
+          Manage scholarships
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="hero-opportunities">
+        <span class="hero-stat-label">OPEN OPPORTUNITIES</span>
+        <strong>{{ data.openScholarships | number }}</strong>
+        <span class="hero-stat-caption">Currently accepting applications</span>
+        <div class="hero-stat-footer">
+          <span>{{ data.totalScholarships | number }} total scholarships</span>
+          <span class="active-pill">Live</span>
+        </div>
+      </div>
+      <span class="hero-orbit hero-orbit-one" aria-hidden="true"></span>
+      <span class="hero-orbit hero-orbit-two" aria-hidden="true"></span>
+    </section>
+
+    <section class="metrics-grid" aria-label="Key scholarship metrics">
+      <article class="metric-card">
+        <div class="metric-topline">
+          <span>Total applications</span>
+          <span class="metric-index">01</span>
+        </div>
+        <strong>{{ data.totalApplications | number }}</strong>
+        <p>Submissions across your scholarships</p>
+      </article>
+
+      <article class="metric-card metric-pending">
+        <div class="metric-topline">
+          <span>Pending review</span>
+          <span class="metric-index">02</span>
+        </div>
+        <strong>{{ data.pendingApplications | number }}</strong>
+        <p>Applications awaiting a decision</p>
+      </article>
+
+      <article class="metric-card metric-approved">
+        <div class="metric-topline">
+          <span>Approved</span>
+          <span class="metric-index">03</span>
+        </div>
+        <strong>{{ data.approvedApplications | number }}</strong>
+        <p>Successful application decisions</p>
+      </article>
+
+      <article class="metric-card metric-candidates">
+        <div class="metric-topline">
+          <span>Candidates</span>
+          <span class="metric-index">04</span>
+        </div>
+        <strong>{{ data.totalCandidates | number }}</strong>
+        <p>Registered in the candidate pool</p>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel pipeline-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-eyebrow">APPLICATION PIPELINE</p>
+            <h2>Review progress</h2>
+          </div>
+          <span class="total-chip">{{ data.totalApplications | number }} total</span>
+        </div>
+
+        <ng-container *ngIf="data.totalApplications > 0; else noApplications">
+          <div
+            class="status-track"
+            role="img"
+            aria-label="Application status distribution"
+          >
+            <span
+              class="status-segment pending"
+              [style.width.%]="applicationPercent(data.pendingApplications)"
+            ></span>
+            <span
+              class="status-segment approved"
+              [style.width.%]="applicationPercent(data.approvedApplications)"
+            ></span>
+            <span
+              class="status-segment rejected"
+              [style.width.%]="applicationPercent(data.rejectedApplications)"
+            ></span>
+          </div>
+
+          <div class="status-list">
+            <div class="status-row">
+              <span class="status-label"><i class="status-dot pending"></i>Pending</span>
+              <strong>{{ data.pendingApplications | number }}</strong>
+              <span>{{ applicationPercent(data.pendingApplications) }}%</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label"><i class="status-dot approved"></i>Approved</span>
+              <strong>{{ data.approvedApplications | number }}</strong>
+              <span>{{ applicationPercent(data.approvedApplications) }}%</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label"><i class="status-dot rejected"></i>Rejected</span>
+              <strong>{{ data.rejectedApplications | number }}</strong>
+              <span>{{ applicationPercent(data.rejectedApplications) }}%</span>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #noApplications>
+          <div class="empty-state">
+            <span class="empty-mark">01</span>
+            <h3>Your pipeline is ready</h3>
+            <p>Application activity will appear here as candidates apply.</p>
+          </div>
+        </ng-template>
+      </article>
+
+      <article class="panel actions-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-eyebrow">QUICK ACTIONS</p>
+            <h2>Keep things moving</h2>
+          </div>
+        </div>
+
+        <a class="action-link" routerLink="/admin/scholarships">
+          <span class="action-number">01</span>
+          <span class="action-copy">
+            <strong>Create or manage scholarships</strong>
+            <small>Update listings, deadlines, and availability</small>
+          </span>
+          <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a
+          class="action-link"
+          routerLink="/admin/scholarships"
+          fragment="applications"
+        >
+          <span class="action-number action-number-yellow">02</span>
+          <span class="action-copy">
+            <strong>Review applications</strong>
+            <small>See candidate submissions and make decisions</small>
+          </span>
+          <span class="action-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="panel recent-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-eyebrow">LATEST ACTIVITY</p>
+            <h2>Recent applications</h2>
+          </div>
+          <a
+            *ngIf="data.recentApplications.length > 0"
+            class="text-link"
+            routerLink="/admin/scholarships"
+            fragment="applications"
+          >
+            View applications <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div
+          *ngIf="data.recentApplications.length === 0"
+          class="recent-empty"
+        >
+          <p>No applications have been submitted yet.</p>
+          <span>New candidate activity will appear here.</span>
+        </div>
+
+        <div
+          *ngIf="data.recentApplications.length > 0"
+          class="applications-table"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Scholarship</th>
+                <th>Status</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let application of data.recentApplications">
+                <td>
+                  <strong>{{ application.candidateName }}</strong>
+                  <small>Application #{{ application.applicationId }}</small>
+                </td>
+                <td>{{ application.scholarshipTitle }}</td>
+                <td>
+                  <span
+                    class="status-badge"
+                    [ngClass]="application.status.toLowerCase()"
+                  >
+                    <i></i>{{ application.status }}
+                  </span>
+                </td>
+                <td>{{ application.submittedAt | date:'MMM d, y' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </ng-container>
+</div>

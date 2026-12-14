@@ -1,0 +1,344 @@
+
+<div class="scholarship-page">
+
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">SUPERGEN ADMINISTRATION</p>
+      <h1>Scholarship Management</h1>
+      <p>Manage scholarships and review candidate applications.</p>
+    </div>
+
+    <button class="primary-button" (click)="openCreateForm()">
+      + Create Scholarship
+    </button>
+  </div>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Scholarship form -->
+
+  <section class="form-section" *ngIf="showForm">
+
+    <div class="section-header">
+      <div>
+        <h2>{{ editingId ? 'Edit Scholarship' : 'Create Scholarship' }}</h2>
+        <p>Enter the scholarship information below.</p>
+      </div>
+
+      <button class="close-button" (click)="cancelForm()">✕</button>
+    </div>
+
+    <form (ngSubmit)="saveScholarship()" #scholarshipForm="ngForm">
+
+      <div class="form-group">
+        <label for="title">Scholarship Title</label>
+        <input
+          id="title"
+          type="text"
+          name="title"
+          [(ngModel)]="form.title"
+          placeholder="Enter scholarship title"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="form.description"
+          placeholder="Describe the scholarship"
+          rows="5"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="deadline">Application Deadline</label>
+        <input
+          id="deadline"
+          type="datetime-local"
+          name="deadline"
+          [(ngModel)]="form.deadline"
+        />
+      </div>
+
+      <div class="form-group checkbox-group">
+        <input
+          id="isOpen"
+          type="checkbox"
+          name="isOpen"
+          [(ngModel)]="form.isOpen"
+        />
+        <label for="isOpen">Scholarship is open for applications</label>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="cancelForm()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="primary-button"
+          [disabled]="saving || scholarshipForm.invalid"
+        >
+          {{ saving ? 'Saving...' : editingId ? 'Update Scholarship' : 'Create Scholarship' }}
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- Scholarship list -->
+
+  <section class="content-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Scholarships</h2>
+        <p>All scholarships registered in the system.</p>
+      </div>
+
+      <span class="count-badge">{{ scholarships.length }} Total</span>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      Loading scholarships...
+    </div>
+
+    <div class="empty-state"
+         *ngIf="!loading && scholarships.length === 0">
+      <h3>No scholarships found</h3>
+      <p>Create your first scholarship to get started.</p>
+    </div>
+
+    <div class="table-wrapper" *ngIf="scholarships.length > 0">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Scholarship</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let scholarship of scholarships">
+
+            <td>
+              <strong>{{ scholarship.title }}</strong>
+              <small>{{ scholarship.description }}</small>
+            </td>
+
+            <td>
+              {{ scholarship.deadline
+                ? (scholarship.deadline | date:'mediumDate')
+                : 'No deadline' }}
+            </td>
+
+            <td>
+              <span
+                class="status"
+                [class.open]="scholarship.isOpen"
+                [class.closed]="!scholarship.isOpen">
+                {{ scholarship.isOpen ? 'Open' : 'Closed' }}
+              </span>
+            </td>
+
+            <td>{{ scholarship.createdAt | date:'mediumDate' }}</td>
+
+            <td>
+              <div class="action-buttons">
+                <button
+                  class="edit-button"
+                  (click)="editScholarship(scholarship)">
+                  Edit
+                </button>
+
+                <button
+                  class="toggle-button"
+                  (click)="toggleScholarship(scholarship)">
+                  {{ scholarship.isOpen ? 'Close' : 'Open' }}
+                </button>
+
+                <button
+                  class="delete-button"
+                  (click)="deleteScholarship(scholarship)">
+                  Delete
+                </button>
+              </div>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <!-- Applications -->
+
+  <section class="content-section" id="applications">
+
+    <div class="section-header">
+      <div>
+        <h2>Candidate Applications</h2>
+        <p>Review applications submitted for your scholarships.</p>
+      </div>
+
+      <span class="count-badge">
+        {{ applications.length }} Total
+      </span>
+    </div>
+
+    <div class="empty-state" *ngIf="applications.length === 0">
+      <h3>No applications yet</h3>
+      <p>Submitted applications will appear here.</p>
+    </div>
+
+    <div class="table-wrapper" *ngIf="applications.length > 0">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Contact</th>
+            <th>Scholarship</th>
+            <th>Submitted</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let application of applications">
+
+            <td>
+              <strong>
+                {{ application.candidate?.fullName || 'Unknown candidate' }}
+              </strong>
+              <small>
+                {{ application.candidate?.country || 'Country unavailable' }}
+              </small>
+            </td>
+
+            <td>
+              {{ application.candidate?.email || 'No email' }}
+              <small>
+                {{ application.candidate?.phoneNumber || 'No phone' }}
+              </small>
+            </td>
+
+            <td>{{ application.scholarship?.title || 'Scholarship deleted' }}</td>
+
+            <td>{{ application.submittedAt | date:'mediumDate' }}</td>
+
+            <td>
+              <span class="status"
+                    [class.open]="application.status === 'Approved'"
+                    [class.closed]="application.status === 'Rejected'"
+                    [class.pending]="application.status === 'Pending'">
+                {{ application.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons"
+                   *ngIf="application.status === 'Pending'">
+
+                <button
+                  class="approve-button"
+                  (click)="reviewApplication(application, 'approve')">
+                  Approve
+                </button>
+
+                <button
+                  class="delete-button"
+                  (click)="reviewApplication(application, 'reject')">
+                  Reject
+                </button>
+
+              </div>
+
+              <span *ngIf="application.status !== 'Pending'">
+                Reviewed
+              </span>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- Application decision form -->
+
+  <section class="form-section review-section"
+           *ngIf="selectedApplication && applicationAction">
+
+    <div class="section-header">
+      <div>
+        <h2>
+          {{ applicationAction === 'approve' ? 'Approve Application' : 'Reject Application' }}
+        </h2>
+        <p>
+          Candidate:
+          {{ selectedApplication.candidate?.fullName || 'Unknown candidate' }}
+        </p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="adminNotes">Admin Notes</label>
+      <textarea
+        id="adminNotes"
+        rows="4"
+        [(ngModel)]="applicationNotes"
+        placeholder="Enter review notes (optional)">
+      </textarea>
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        class="secondary-button"
+        (click)="cancelApplicationReview()">
+        Cancel
+      </button>
+
+      <button
+        [class.approve-button]="applicationAction === 'approve'"
+        [class.delete-button]="applicationAction === 'reject'"
+        [disabled]="processingApplication"
+        (click)="submitApplicationDecision()">
+
+        {{ processingApplication
+          ? 'Processing...'
+          : applicationAction === 'approve'
+            ? 'Confirm Approval'
+            : 'Confirm Rejection' }}
+
+      </button>
+
+    </div>
+
+  </section>
+
+</div>

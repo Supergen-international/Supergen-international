@@ -89,6 +89,8 @@ namespace Supergen.API.Controllers
                 TotalCandidates = await _context.Candidates.CountAsync(),
 
                 TotalScholarships = await _context.Scholarships.CountAsync(),
+                OpenScholarships = await _context.Scholarships
+                    .CountAsync(s => s.IsOpen),
 
                 RecentApplications = await _context.Applications
                     .OrderByDescending(a => a.SubmittedAt)
@@ -96,8 +98,12 @@ namespace Supergen.API.Controllers
                     .Select(a => new RecentApplicationDto
                     {
                         ApplicationId = a.Id,
-                        CandidateName = a.Candidate!.FullName,
-                        ScholarshipTitle = a.Scholarship!.Title,
+                        CandidateName = a.Candidate != null
+                            ? a.Candidate.FullName
+                            : "Candidate unavailable",
+                        ScholarshipTitle = a.Scholarship != null
+                            ? a.Scholarship.Title
+                            : "Scholarship deleted",
                         Status = a.Status,
                         SubmittedAt = a.SubmittedAt
                     })

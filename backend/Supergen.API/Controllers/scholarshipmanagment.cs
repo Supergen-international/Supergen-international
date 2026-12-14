@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Supergen.API.Data;
 using Supergen.API.Models;
+using Supergen.API.Models.DTOs;
 using Supergen.API.Services;
 using Microsoft.AspNetCore.Authorization;
 
@@ -49,34 +50,25 @@ namespace Supergen.API.Controllers
 
         // Create scholarship
         [HttpPost]
-        public async Task<IActionResult> Create(Scholarship scholarship)
+        public async Task<IActionResult> Create(
+            [FromBody] ScholarshipRequestDto request)
         {
-            scholarship.Id = 0;
-            scholarship.CreatedAt = DateTime.UtcNow;
+            var scholarship = new Scholarship
+            {
+                Title = request.Title.Trim(),
+                Description = request.Description.Trim(),
+                IsOpen = request.IsOpen,
+                Deadline = request.Deadline,
+                CreatedAt = DateTime.UtcNow
+            };
 
             _context.Scholarships.Add(scholarship);
             await _context.SaveChangesAsync();
 
             await _activityLogService.LogAsync(
-    "Created Scholarship",
-    $"Created scholarship: {scholarship.Title}"
-);
-await _activityLogService.LogAsync(
-    "Updated Scholarship",
-    $"Updated scholarship: {scholarship.Title}"
-);
-await _activityLogService.LogAsync(
-    "Deleted Scholarship",
-    $"Deleted scholarship: {scholarship.Title}"
-);
-await _activityLogService.LogAsync(
-    "Opened Scholarship",
-    $"Opened scholarship: {scholarship.Title}"
-);
-await _activityLogService.LogAsync(
-    "Closed Scholarship",
-    $"Closed scholarship: {scholarship.Title}"
-);
+                "Created Scholarship",
+                $"Created scholarship: {scholarship.Title}"
+            );
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -87,19 +79,26 @@ await _activityLogService.LogAsync(
 
         // Update scholarship
         [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update(int id, Scholarship updatedScholarship)
+        public async Task<IActionResult> Update(
+            int id,
+            [FromBody] ScholarshipRequestDto request)
         {
             var scholarship = await _context.Scholarships.FindAsync(id);
 
             if (scholarship == null)
                 return NotFound(new { message = "Scholarship not found." });
 
-            scholarship.Title = updatedScholarship.Title;
-            scholarship.Description = updatedScholarship.Description;
-            scholarship.Deadline = updatedScholarship.Deadline;
-            scholarship.IsOpen = updatedScholarship.IsOpen;
+            scholarship.Title = request.Title.Trim();
+            scholarship.Description = request.Description.Trim();
+            scholarship.Deadline = request.Deadline;
+            scholarship.IsOpen = request.IsOpen;
 
             await _context.SaveChangesAsync();
+
+            await _activityLogService.LogAsync(
+                "Updated Scholarship",
+                $"Updated scholarship: {scholarship.Title}"
+            );
 
             return Ok(scholarship);
         }
@@ -115,16 +114,24 @@ await _activityLogService.LogAsync(
             if (scholarship == null)
                 return NotFound(new { message = "Scholarship not found." });
 
-            if (scholarship.Applications.Any())
-                return BadRequest(new
-                {
-                    message = "Cannot delete a scholarship that has applications. Close it instead."
-                });
+            foreach (var application in scholarship.Applications)
+            {
+                application.ScholarshipId = null;
+                application.Scholarship = null;
+            }
 
             _context.Scholarships.Remove(scholarship);
             await _context.SaveChangesAsync();
 
-            return Ok(new { message = "Scholarship deleted successfully." });
+            await _activityLogService.LogAsync(
+                "Deleted Scholarship",
+                $"Deleted scholarship: {scholarship.Title}"
+            );
+
+            return Ok(new
+            {
+                message = "Scholarship deleted successfully. Existing applications were retained."
+            });
         }
 
         // Open scholarship
@@ -138,6 +145,11 @@ await _activityLogService.LogAsync(
 
             scholarship.IsOpen = true;
             await _context.SaveChangesAsync();
+
+            await _activityLogService.LogAsync(
+                "Opened Scholarship",
+                $"Opened scholarship: {scholarship.Title}"
+            );
 
             return Ok(new { message = "Scholarship opened successfully." });
         }
@@ -153,6 +165,11 @@ await _activityLogService.LogAsync(
 
             scholarship.IsOpen = false;
             await _context.SaveChangesAsync();
+
+            await _activityLogService.LogAsync(
+                "Closed Scholarship",
+                $"Closed scholarship: {scholarship.Title}"
+            );
 
             return Ok(new { message = "Scholarship closed successfully." });
         }

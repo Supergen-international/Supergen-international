@@ -13,6 +13,7 @@ import { adminAuthGuard } from './auth/admin-auth-guard';
 import { Login } from './pages/admin/login/login';
 import { Dashboard } from './pages/admin/dashboard/dashboard';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
+import { Scholarships } from './pages/admin/scholarships/scholarships';
 
 export const routes: Routes = [
   {
@@ -32,7 +33,11 @@ export const routes: Routes = [
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full'
-      }
+      },
+       {
+      path: 'scholarships',
+      component: Scholarships
+    },
     ]
   },
   {
@@ -63,8 +68,10 @@ export const routes: Routes = [
     path: 'departments/academy-scouting',
     component: AcademyScouting
   },
+
   {
     path: '**',
     redirectTo: ''
   }
+
 ];
