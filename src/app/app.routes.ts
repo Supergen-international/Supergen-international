@@ -9,12 +9,14 @@ import { InternationalRelations } from './pages/departments/international-relati
 import { CommercialSponsorship } from './pages/departments/commercial-sponsorship/commercial-sponsorship';
 import { ClubServices } from './pages/departments/club-services/club-services';
 import { adminAuthGuard } from './auth/admin-auth-guard';
-
+import { Applications } from './pages/admin/applications/applications';
 import { Login } from './pages/admin/login/login';
 import { Dashboard } from './pages/admin/dashboard/dashboard';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
 import { Scholarships } from './pages/admin/scholarships/scholarships';
-
+import { Kits } from './pages/admin/kits/kits';
+import { Competitions } from './pages/admin/competitions/competitions';
+import { InternationalRelations as AdminInternationalRelations } from './pages/admin/international-relations/internationalrelations';
 export const routes: Routes = [
   {
     path: 'admin/login',
@@ -38,6 +40,19 @@ export const routes: Routes = [
       path: 'scholarships',
       component: Scholarships
     },
+       {
+         path: 'applications',
+         component: Applications
+       },
+       {
+         path: 'kits',
+         component: Kits
+       },
+        { path: 'international-relations', component: AdminInternationalRelations },
+        {
+  path: 'competitions',
+  component: Competitions
+},
     ]
   },
   {
@@ -72,6 +87,5 @@ export const routes: Routes = [
   {
     path: '**',
     redirectTo: ''
-  }
-
+  },
 ];

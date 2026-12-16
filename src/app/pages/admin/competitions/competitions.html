@@ -1,0 +1,217 @@
+
+<div class="competitions-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Competition Management</h1>
+      <p>Create, update and manage competitions.</p>
+    </div>
+
+    <button class="add-btn" (click)="openCreateForm()">
+      + Add Competition
+    </button>
+  </div>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Competition Form -->
+  <section class="form-card" *ngIf="showForm">
+    <h2>{{ editingId ? 'Edit Competition' : 'Add New Competition' }}</h2>
+
+    <form (ngSubmit)="saveCompetition()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Competition Name *</label>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="form.name"
+            maxlength="150"
+            required
+            placeholder="e.g. International Football Cup">
+        </div>
+
+        <div class="form-group">
+          <label>Competition Type *</label>
+          <select name="competitionType" [(ngModel)]="form.competitionType" required>
+            <option value="">Select type</option>
+            <option value="Tournament">Tournament</option>
+            <option value="League">League</option>
+            <option value="Friendly Tournament">Friendly Tournament</option>
+            <option value="Championship">Championship</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Location *</label>
+          <input
+            type="text"
+            name="location"
+            [(ngModel)]="form.location"
+            maxlength="200"
+            required
+            placeholder="Competition location">
+        </div>
+
+        <div class="form-group">
+          <label>Status *</label>
+          <select name="status" [(ngModel)]="form.status" required>
+            <option value="Upcoming">Upcoming</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Start Date *</label>
+          <input
+            type="datetime-local"
+            name="startDate"
+            [(ngModel)]="form.startDate"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>End Date *</label>
+          <input
+            type="datetime-local"
+            name="endDate"
+            [(ngModel)]="form.endDate"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description *</label>
+          <textarea
+            name="description"
+            [(ngModel)]="form.description"
+            maxlength="2000"
+            rows="4"
+            required
+            placeholder="Describe this competition...">
+          </textarea>
+        </div>
+
+        <div class="form-group full-width publish-option">
+          <label>
+            <input
+              type="checkbox"
+              name="isPublished"
+              [(ngModel)]="form.isPublished">
+            Publish this competition on the public website
+          </label>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn" [disabled]="saving">
+          {{ saving ? 'Saving...' : (editingId ? 'Update Competition' : 'Create Competition') }}
+        </button>
+
+        <button type="button" class="cancel-btn" (click)="cancelForm()" [disabled]="saving">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- Competition Table -->
+  <section class="table-card">
+
+    <div class="table-header">
+      <h2>All Competitions</h2>
+      <span>{{ competitions.length }} competitions</span>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      Loading competitions...
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>Competition</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Teams</th>
+            <th>Matches</th>
+            <th>Status</th>
+            <th>Published</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let competition of competitions">
+
+            <td>
+              <strong>{{ competition.name }}</strong>
+              <small>{{ competition.description }}</small>
+            </td>
+
+            <td>{{ competition.competitionType }}</td>
+
+            <td>{{ competition.location }}</td>
+
+            <td>{{ competition.startDate | date:'mediumDate' }}</td>
+
+            <td>{{ competition.endDate | date:'mediumDate' }}</td>
+
+            <td>{{ competition.teamCount }}</td>
+
+            <td>{{ competition.matchCount }}</td>
+
+            <td>
+              <span class="status" [ngClass]="competition.status.toLowerCase()">
+                {{ competition.status }}
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="published"
+                [class.yes]="competition.isPublished"
+                [class.no]="!competition.isPublished">
+                {{ competition.isPublished ? 'Published' : 'Draft' }}
+              </span>
+            </td>
+
+            <td class="actions">
+              <button class="edit-btn" (click)="editCompetition(competition)">
+                Edit
+              </button>
+
+              <button class="delete-btn" (click)="deleteCompetition(competition.id)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="competitions.length === 0">
+            <td colspan="10" class="empty">
+              No competitions found. Add your first competition.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+</div>

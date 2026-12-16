@@ -1,8 +1,9 @@
 
-import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject,OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
+import { DomSanitizer, SafeUrl} from '@angular/platform-browser';
 
 import {
   ScholarshipService,
@@ -18,10 +19,67 @@ import {
   templateUrl: './scholarships.html',
   styleUrl: './scholarships.css'
 })
-export class Scholarships implements OnInit {
+export class Scholarships implements OnInit,OnDestroy {
 
   private scholarshipService = inject(ScholarshipService);
   private changeDetectorRef = inject(ChangeDetectorRef);
+
+  private sanitizer = inject(DomSanitizer);
+
+selectedVideoApplication: Application | null = null;
+videoPlaybackUrl: SafeUrl | null = null;
+private videoObjectUrl: string | null = null;
+
+videoLoading = false;
+watchVideo(application: Application): void {
+  if (!application.video) return;
+
+  this.closeVideo();
+
+  this.selectedVideoApplication = application;
+  this.videoLoading = true;
+  this.errorMessage = '';
+
+  this.scholarshipService
+    .getVideoStream(application.video.id)
+    .subscribe({
+      next: (blob) => {
+        this.videoObjectUrl = URL.createObjectURL(blob);
+
+        this.videoPlaybackUrl =
+          this.sanitizer.bypassSecurityTrustUrl(
+            this.videoObjectUrl
+          );
+
+        this.videoLoading = false;
+        this.changeDetectorRef.markForCheck();
+      },
+      error: (error) => {
+        console.error('Video loading failed:', error);
+
+        this.errorMessage =
+          'Unable to load candidate video. Please try again.';
+
+        this.videoLoading = false;
+        this.changeDetectorRef.markForCheck();
+      }
+    });
+}
+
+closeVideo(): void {
+  if (this.videoObjectUrl) {
+    URL.revokeObjectURL(this.videoObjectUrl);
+    this.videoObjectUrl = null;
+  }
+
+  this.videoPlaybackUrl = null;
+  this.selectedVideoApplication = null;
+  this.videoLoading = false;
+}
+
+ngOnDestroy(): void {
+  this.closeVideo();
+}
 
   scholarships: Scholarship[] = [];
   applications: Application[] = [];

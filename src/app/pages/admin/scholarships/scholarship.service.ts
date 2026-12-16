@@ -167,4 +167,13 @@ export class ScholarshipService {
       }
     );
   }
+  getVideoStream(id: number): Observable<Blob> {
+  return this.http.get(
+    `http://localhost:5088/api/admin/videos/${id}/stream`,
+    {
+      responseType: 'blob',
+      withCredentials: true
+    }
+  );
+}
 }

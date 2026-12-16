@@ -1,0 +1,240 @@
+
+<div class="relations-container">
+
+  <div class="page-header">
+    <div>
+      <h1>International Relations</h1>
+      <p>Manage Supergen's international partners and relationships.</p>
+    </div>
+
+    <button class="primary-btn" (click)="openCreate()">
+      + Add International Partner
+    </button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <span>Total Partners</span>
+      <strong>{{ partners.length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Published Partners</span>
+      <strong>{{ publishedCount }}</strong>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="message error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="message success">
+    {{ successMessage }}
+  </div>
+
+  <!-- PARTNER FORM -->
+
+  <div class="form-card" *ngIf="showForm">
+    <h2>{{ editingId ? 'Edit Partner' : 'Add International Partner' }}</h2>
+
+    <form (ngSubmit)="savePartner()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Organization Name *</label>
+          <input
+            type="text"
+            name="organizationName"
+            [(ngModel)]="form.organizationName"
+            required
+            maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label>Country *</label>
+          <input
+            type="text"
+            name="country"
+            [(ngModel)]="form.country"
+            required
+            maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label>Partnership Type *</label>
+          <input
+            type="text"
+            name="partnershipType"
+            [(ngModel)]="form.partnershipType"
+            placeholder="e.g. Strategic Partnership"
+            required
+            maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label>Website</label>
+          <input
+            type="url"
+            name="websiteUrl"
+            [(ngModel)]="form.websiteUrl"
+            placeholder="https://example.com">
+        </div>
+
+        <div class="form-group">
+          <label>Contact Email</label>
+          <input
+            type="email"
+            name="contactEmail"
+            [(ngModel)]="form.contactEmail">
+        </div>
+
+        <div class="form-group">
+          <label>Contact Phone</label>
+          <input
+            type="text"
+            name="contactPhone"
+            [(ngModel)]="form.contactPhone">
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description *</label>
+          <textarea
+            name="description"
+            [(ngModel)]="form.description"
+            rows="5"
+            maxlength="2000"
+            required>
+          </textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Partner Logo</label>
+          <input
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp"
+            (change)="onLogoSelected($event)">
+
+          <small>JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+
+          <span *ngIf="selectedLogoName" class="file-name">
+            Selected: {{ selectedLogoName }}
+          </span>
+        </div>
+
+        <div class="form-group full-width checkbox-group">
+          <input
+            type="checkbox"
+            id="isPublished"
+            name="isPublished"
+            [(ngModel)]="form.isPublished">
+
+          <label for="isPublished">Publish this partner</label>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="primary-btn"
+          [disabled]="saving">
+          {{ saving ? 'Saving...' : (editingId ? 'Update Partner' : 'Save Partner') }}
+        </button>
+
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="cancelForm()"
+          [disabled]="saving">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- PARTNERS TABLE -->
+
+  <div class="table-card">
+    <div class="table-header">
+      <h2>International Partners</h2>
+    </div>
+
+    <div *ngIf="loading" class="empty-state">
+      Loading international partners...
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>Logo</th>
+            <th>Organization</th>
+            <th>Country</th>
+            <th>Partnership Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let partner of partners">
+            <td>
+              <img
+                *ngIf="partner.logoPath"
+                [src]="getLogoUrl(partner.logoPath)"
+                class="partner-logo"
+                alt="Partner logo">
+
+              <span *ngIf="!partner.logoPath" class="no-logo">
+                No logo
+              </span>
+            </td>
+
+            <td>{{ partner.organizationName }}</td>
+            <td>{{ partner.country }}</td>
+            <td>{{ partner.partnershipType }}</td>
+
+            <td>
+              <span
+                class="status"
+                [class.published]="partner.isPublished"
+                [class.unpublished]="!partner.isPublished">
+                {{ partner.isPublished ? 'Published' : 'Unpublished' }}
+              </span>
+            </td>
+
+            <td class="actions">
+              <button
+                class="edit-btn"
+                (click)="editPartner(partner)">
+                Edit
+              </button>
+
+              <button
+                *ngIf="partner.logoPath"
+                class="secondary-btn"
+                (click)="deleteLogo(partner)">
+                Remove Logo
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deletePartner(partner.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="partners.length === 0">
+            <td colspan="6" class="empty-state">
+              No international partners have been added yet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

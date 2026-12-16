@@ -1,0 +1,305 @@
+
+<div class="kits-container">
+
+  <header class="page-header">
+    <div>
+      <h1>Kit Management</h1>
+      <p>Manage sports kits, equipment, categories, prices and stock.</p>
+    </div>
+
+    <button class="primary-button" (click)="openCreateKit()">
+      + Add New Kit
+    </button>
+  </header>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- SUMMARY -->
+  <section class="stats">
+    <div class="stat-card">
+      <span>Total Kits</span>
+      <strong>{{ kits.length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Categories</span>
+      <strong>{{ categories.length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Published</span>
+     <strong>{{ publishedCount }}</strong>
+    </div>
+  </section>
+
+  <!-- KIT FORM -->
+  <section class="form-section" *ngIf="showKitForm">
+    <h2>{{ editingKitId ? 'Edit Kit' : 'Create New Kit' }}</h2>
+
+    <form (ngSubmit)="saveKit()">
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Kit Name</label>
+          <input
+            type="text"
+            name="kitName"
+            [(ngModel)]="kitForm.name"
+            maxlength="150"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select
+            name="categoryId"
+            [(ngModel)]="kitForm.categoryId"
+            required>
+            <option [ngValue]="0" disabled>Select category</option>
+            <option *ngFor="let category of categories"
+                    [ngValue]="category.id">
+              {{ category.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Price</label>
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="kitForm.price"
+            min="0.01"
+            step="0.01"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Stock Quantity</label>
+          <input
+            type="number"
+            name="stockQuantity"
+            [(ngModel)]="kitForm.stockQuantity"
+            min="0"
+            step="1"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description</label>
+          <textarea
+            name="description"
+            [(ngModel)]="kitForm.description"
+            maxlength="2000"
+            rows="4"
+            required>
+          </textarea>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <label>
+          <input
+            type="checkbox"
+            name="isAvailable"
+            [(ngModel)]="kitForm.isAvailable">
+          Available for purchase
+        </label>
+
+        <label>
+          <input
+            type="checkbox"
+            name="isPublished"
+            [(ngModel)]="kitForm.isPublished">
+          Published on website
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary-button" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : (editingKitId ? 'Update Kit' : 'Create Kit') }}
+        </button>
+
+        <button class="secondary-button" type="button" (click)="cancelKitForm()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- KITS TABLE -->
+  <section class="content-section">
+    <h2>Sports Kits & Equipment</h2>
+
+    <p *ngIf="loading">Loading kits...</p>
+
+    <div class="empty-state" *ngIf="!loading && kits.length === 0">
+      No kits have been added yet.
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading && kits.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Available</th>
+            <th>Published</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let kit of kits">
+            <td>
+              <img
+                *ngIf="kit.imagePath"
+                [src]="getImageUrl(kit.imagePath)"
+                class="kit-image"
+                alt="Kit image">
+
+              <span *ngIf="!kit.imagePath">No image</span>
+            </td>
+
+            <td>
+              <strong>{{ kit.name }}</strong>
+              <small>{{ kit.description }}</small>
+            </td>
+
+            <td>{{ kit.categoryName }}</td>
+
+            <td>{{ kit.price | number:'1.2-2' }}</td>
+
+            <td>{{ kit.stockQuantity }}</td>
+
+            <td>
+              <span [class.active]="kit.isAvailable"
+                    [class.inactive]="!kit.isAvailable">
+                {{ kit.isAvailable ? 'Yes' : 'No' }}
+              </span>
+            </td>
+
+            <td>
+              <span [class.active]="kit.isPublished"
+                    [class.inactive]="!kit.isPublished">
+                {{ kit.isPublished ? 'Yes' : 'No' }}
+              </span>
+            </td>
+
+            <td class="actions">
+              <button class="edit-button" (click)="editKit(kit)">
+                Edit
+              </button>
+
+              <label class="upload-button">
+                {{ kit.imagePath ? 'Change Image' : 'Upload Image' }}
+                <input
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.webp"
+                  (change)="uploadImage(kit.id, $event)"
+                  hidden>
+              </label>
+
+              <button
+                *ngIf="kit.imagePath"
+                class="secondary-button"
+                (click)="deleteImage(kit.id)">
+                Remove Image
+              </button>
+
+              <button class="delete-button" (click)="deleteKit(kit.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CATEGORY MANAGEMENT -->
+  <section class="content-section">
+    <div class="section-header">
+      <h2>Kit Categories</h2>
+
+      <button class="primary-button" (click)="openCreateCategory()">
+        + Add Category
+      </button>
+    </div>
+
+    <!-- CATEGORY FORM -->
+    <div class="category-form" *ngIf="showCategoryForm">
+      <h3>{{ editingCategoryId ? 'Edit Category' : 'Create Category' }}</h3>
+
+      <form (ngSubmit)="saveCategory()">
+        <div class="form-group">
+          <label>Category Name</label>
+          <input
+            type="text"
+            name="categoryName"
+            [(ngModel)]="categoryForm.name"
+            maxlength="100"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea
+            name="categoryDescription"
+            [(ngModel)]="categoryForm.description"
+            maxlength="500"
+            rows="3">
+          </textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-button" type="submit" [disabled]="saving">
+            {{ saving ? 'Saving...' : 'Save Category' }}
+          </button>
+
+          <button class="secondary-button" type="button"
+                  (click)="cancelCategoryForm()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="category-list">
+      <div class="category-card" *ngFor="let category of categories">
+        <div>
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.description || 'No description' }}</p>
+        </div>
+
+        <div class="category-actions">
+          <button class="edit-button" (click)="editCategory(category)">
+            Edit
+          </button>
+
+          <button
+            class="delete-button"
+            [disabled]="deletingCategoryIds.has(category.id)"
+            (click)="deleteCategory(category.id)">
+            {{ deletingCategoryIds.has(category.id) ? 'Deleting...' : 'Delete' }}
+          </button>
+        </div>
+      </div>
+
+      <p *ngIf="categories.length === 0">
+        No categories have been created yet.
+      </p>
+    </div>
+  </section>
+
+</div>

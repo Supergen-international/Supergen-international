@@ -158,6 +158,9 @@ namespace Supergen.API.Controllers
             if (kit == null)
                 return NotFound("Kit not found.");
 
+            if (await _context.OrderItems.AnyAsync(item => item.KitId == id))
+                return Conflict("Cannot delete a kit that is included in an order.");
+
             _context.Kits.Remove(kit);
             await _context.SaveChangesAsync();
 
@@ -165,7 +168,7 @@ namespace Supergen.API.Controllers
                 "Deleted Kit",
                 $"Deleted kit: {kit.Name}");
 
-            return Ok("Kit deleted successfully.");
+            return Ok(new { message = "Kit deleted successfully." });
         }
         [HttpPost("{id}/image")]
 [Consumes("multipart/form-data")]
@@ -268,7 +271,7 @@ public async Task<IActionResult> DeleteImage(int id)
         "Deleted Kit Image",
         $"Deleted image for kit: {kit.Name}");
 
-    return Ok("Kit image deleted successfully.");
+    return Ok(new { message = "Kit image deleted successfully." });
 }
     }
 }

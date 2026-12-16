@@ -1,0 +1,252 @@
+<div class="applications-page">
+
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">SUPERGEN ADMINISTRATION</p>
+      <h1>Application Management</h1>
+      <p>View, review and manage candidate scholarship applications.</p>
+    </div>
+
+    <button class="refresh-button" (click)="loadApplications()">
+      Refresh Applications
+    </button>
+  </div>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <section class="stats">
+  <div class="stat-card">
+    <span>Total Applications</span>
+    <strong>{{ applications.length }}</strong>
+  </div>
+
+  <div class="stat-card">
+    <span>Pending</span>
+    <strong>{{ pendingCount }}</strong>
+  </div>
+
+  <div class="stat-card">
+    <span>Approved</span>
+    <strong>{{ approvedCount }}</strong>
+  </div>
+
+  <div class="stat-card">
+    <span>Rejected</span>
+    <strong>{{ rejectedCount }}</strong>
+  </div>
+</section>
+
+  <section class="content-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Candidate Applications</h2>
+        <p>Applications submitted for available scholarships.</p>
+      </div>
+
+      <span class="count-badge">
+        {{ applications.length }} Total
+      </span>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      Loading applications...
+    </div>
+
+    <div class="empty-state"
+         *ngIf="!loading && applications.length === 0">
+      <h3>No applications found</h3>
+      <p>Candidate submissions will appear here once submitted.</p>
+    </div>
+
+    <div class="table-wrapper"
+         *ngIf="!loading && applications.length > 0">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Contact</th>
+            <th>Scholarship</th>
+            <th>Submitted</th>
+            <th>Video</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let application of applications">
+
+            <td>
+              <strong>
+                {{ application.candidate?.fullName || 'Unknown candidate' }}
+              </strong>
+              <small>
+                {{ application.candidate?.country || 'Country unavailable' }}
+              </small>
+            </td>
+
+            <td>
+              {{ application.candidate?.email || 'No email' }}
+              <small>
+                {{ application.candidate?.phoneNumber || 'No phone' }}
+              </small>
+            </td>
+
+            <td>
+              {{ application.scholarship?.title || 'Scholarship unavailable' }}
+            </td>
+
+            <td>
+              {{ application.submittedAt | date:'mediumDate' }}
+            </td>
+
+            <td>
+              <button
+                *ngIf="application.video"
+                class="video-button"
+                (click)="watchVideo(application)">
+                Watch Video
+              </button>
+
+              <span *ngIf="!application.video" class="muted">
+                Not submitted
+              </span>
+            </td>
+
+            <td>
+              <span class="status"
+                    [class.approved]="application.status === 'Approved'"
+                    [class.rejected]="application.status === 'Rejected'"
+                    [class.pending]="application.status === 'Pending'">
+                {{ application.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons"
+                   *ngIf="application.status === 'Pending'">
+
+                <button
+                  class="approve-button"
+                  (click)="reviewApplication(application, 'approve')">
+                  Approve
+                </button>
+
+                <button
+                  class="reject-button"
+                  (click)="reviewApplication(application, 'reject')">
+                  Reject
+                </button>
+
+              </div>
+
+              <span *ngIf="application.status !== 'Pending'">
+                Reviewed
+              </span>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <!-- Video player -->
+
+  <section class="content-section"
+           *ngIf="selectedVideoApplication">
+
+    <div class="section-header">
+      <div>
+        <h2>Candidate Video</h2>
+        <p>
+          {{ selectedVideoApplication.candidate?.fullName }}
+        </p>
+      </div>
+
+      <button class="close-button" (click)="closeVideo()">
+        Close Video
+      </button>
+    </div>
+
+    <div class="loading" *ngIf="videoLoading">
+      Loading candidate video...
+    </div>
+
+    <video
+      *ngIf="videoPlaybackUrl"
+      [src]="videoPlaybackUrl"
+      controls
+      playsinline
+      preload="metadata">
+    </video>
+
+  </section>
+
+  <!-- Application review -->
+
+  <section class="content-section review-section"
+           *ngIf="selectedApplication && applicationAction">
+
+    <div class="section-header">
+      <div>
+        <h2>
+          {{ applicationAction === 'approve'
+            ? 'Approve Application'
+            : 'Reject Application' }}
+        </h2>
+
+        <p>
+          Candidate:
+          {{ selectedApplication.candidate?.fullName }}
+        </p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="applicationNotes">Admin Notes</label>
+
+      <textarea
+        id="applicationNotes"
+        rows="4"
+        [(ngModel)]="applicationNotes"
+        placeholder="Enter review notes (optional)">
+      </textarea>
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        class="cancel-button"
+        (click)="cancelApplicationReview()">
+        Cancel
+      </button>
+
+      <button
+        [class.approve-button]="applicationAction === 'approve'"
+        [class.reject-button]="applicationAction === 'reject'"
+        [disabled]="processingApplication"
+        (click)="submitApplicationDecision()">
+
+        {{ processingApplication
+          ? 'Processing...'
+          : applicationAction === 'approve'
+            ? 'Confirm Approval'
+            : 'Confirm Rejection' }}
+
+      </button>
+
+    </div>
+
+  </section>
+
+</div>

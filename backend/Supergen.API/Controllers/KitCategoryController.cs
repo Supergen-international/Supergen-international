@@ -119,18 +119,47 @@ namespace Supergen.API.Controllers
             if (category == null)
                 return NotFound("Kit category not found.");
 
-            if (category.Kits.Any())
-                return BadRequest(
-                    "Cannot delete a category that contains kits.");
+            var kitIds = category.Kits.Select(kit => kit.Id).ToArray();
+            var kitCount = category.Kits.Count;
+            var orderItems = kitIds.Length == 0
+                ? new List<OrderItem>()
+                : await _context.OrderItems
+                    .Where(item => kitIds.Contains(item.KitId))
+                    .ToListAsync();
 
+            var affectedOrderIds = orderItems
+                .Select(item => item.OrderId)
+                .Distinct()
+                .ToArray();
+            var orders = affectedOrderIds.Length == 0
+                ? new List<Order>()
+                : await _context.Orders
+                    .Where(order => affectedOrderIds.Contains(order.Id))
+                    .ToListAsync();
+
+            foreach (var order in orders)
+            {
+                order.TotalAmount -= orderItems
+                    .Where(item => item.OrderId == order.Id)
+                    .Sum(item => item.Subtotal);
+                order.UpdatedAt = DateTime.UtcNow;
+            }
+
+            _context.OrderItems.RemoveRange(orderItems);
+            _context.Kits.RemoveRange(category.Kits);
             _context.KitCategories.Remove(category);
             await _context.SaveChangesAsync();
 
             await _activityLogService.LogAsync(
                 "Deleted Kit Category",
-                $"Deleted kit category: {category.Name}");
+                $"Deleted kit category: {category.Name}, {kitCount} kits, and {orderItems.Count} order lines.");
 
-            return Ok("Kit category deleted successfully.");
+            return Ok(new
+            {
+                message = "Kit category and assigned data deleted successfully.",
+                deletedKitCount = kitCount,
+                deletedOrderLineCount = orderItems.Count
+            });
         }
     }
 }

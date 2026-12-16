@@ -199,6 +199,8 @@
 
   <!-- Applications -->
 
+
+
   <section class="content-section" id="applications">
 
     <div class="section-header">
@@ -227,6 +229,7 @@
             <th>Scholarship</th>
             <th>Files / Video</th>
             <th>Submitted</th>
+              <th>Video</th>
             <th>Status</th>
             <th>Actions</th>
           </tr>
@@ -329,6 +332,34 @@
 
             <td>{{ application.submittedAt | date:'mediumDate' }}</td>
 
+            <td>{{ application.submittedAt | date:'mediumDate' }}</td>
+
+<!-- ADD THIS VIDEO CELL -->
+<td>
+  <button
+    *ngIf="application.video"
+    class="edit-button"
+    (click)="watchVideo(application)">
+    Watch Video
+  </button>
+
+  <span *ngIf="!application.video">
+    Not submitted
+  </span>
+</td>
+
+<!-- EXISTING STATUS CELL -->
+<td>
+  <span class="status"
+        [class.open]="application.status === 'Approved'"
+        [class.closed]="application.status === 'Rejected'"
+        [class.pending]="application.status === 'Pending'">
+    {{ application.status }}
+  </span>
+</td>
+
+
+
             <td>
               <span class="status"
                     [class.open]="application.status === 'Approved'"
@@ -368,6 +399,41 @@
     </div>
 
   </section>
+  <!-- Candidate Video Player -->
+
+<section
+  class="form-section"
+  *ngIf="selectedVideoApplication">
+
+  <div class="section-header">
+    <div>
+      <h2>Candidate Video</h2>
+      <p>
+        {{ selectedVideoApplication.candidate?.fullName }}
+      </p>
+    </div>
+
+    <button
+      class="close-button"
+      (click)="closeVideo()">
+      ✕
+    </button>
+  </div>
+
+  <div *ngIf="videoLoading" class="loading">
+    Loading candidate video...
+  </div>
+
+  <video
+    *ngIf="videoPlaybackUrl"
+    [src]="videoPlaybackUrl"
+    controls
+    playsinline
+    preload="metadata"
+    style="width: 100%; max-height: 500px; background: #000; border-radius: 10px;">
+  </video>
+
+</section>
 
   <!-- Application decision form -->
 

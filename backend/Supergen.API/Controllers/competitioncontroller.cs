@@ -150,29 +150,42 @@ namespace Supergen.API.Controllers
             return Ok("Competition updated successfully.");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var competition = await _context.Competitions
-                .Include(c => c.Matches)
-                .FirstOrDefaultAsync(c => c.Id == id);
+[HttpDelete("{id}")]
+public async Task<IActionResult> Delete(int id)
+{
+    var competition = await _context.Competitions
+        .Include(c => c.Matches)
+        .FirstOrDefaultAsync(c => c.Id == id);
 
-            if (competition == null)
-                return NotFound("Competition not found.");
+    if (competition == null)
+        return NotFound("Competition not found.");
 
-            if (competition.Matches.Any())
-                return BadRequest(
-                    "Cannot delete a competition that has matches.");
+    if (competition.Status != "Completed" &&
+        competition.Matches.Any())
+    {
+        return BadRequest(
+            "Cannot delete a competition with matches unless it is completed.");
+    }
 
-            _context.Competitions.Remove(competition);
-            await _context.SaveChangesAsync();
+    var competitionName = competition.Name;
 
-            await _activityLogService.LogAsync(
-                "Deleted Competition",
-                $"Deleted competition: {competition.Name}");
+    // Remove matches only when the competition is completed.
+    if (competition.Status == "Completed")
+    {
+        _context.Matches.RemoveRange(competition.Matches);
+    }
 
-            return Ok("Competition deleted successfully.");
-        }
+    _context.Competitions.Remove(competition);
+
+    await _context.SaveChangesAsync();
+
+    await _activityLogService.LogAsync(
+        "Deleted Competition",
+        $"Deleted competition: {competitionName}");
+
+    return Ok("Competition deleted successfully.");
+}
+
 
         [HttpPost("{competitionId}/teams/{teamId}")]
         public async Task<IActionResult> RegisterTeam(
