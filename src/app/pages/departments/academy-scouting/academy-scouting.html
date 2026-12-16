@@ -85,6 +85,53 @@
     </div>
   </section>
 
+  <!-- OPEN SCHOLARSHIPS -->
+  <section class="section scholarship-section">
+    <div class="section-heading">
+      <span class="section-label">CURRENT OPPORTUNITIES</span>
+      <h2>Scholarship <span>Opportunities</span></h2>
+      <p>Explore scholarships currently open to aspiring players.</p>
+    </div>
+
+    <p class="scholarship-message" *ngIf="scholarshipsLoading" role="status">
+      Loading scholarship opportunities...
+    </p>
+
+    <p class="scholarship-message scholarship-error"
+       *ngIf="scholarshipsError"
+       role="alert">
+      {{ scholarshipsError }}
+    </p>
+
+    <div class="scholarship-empty"
+         *ngIf="!scholarshipsLoading && !scholarshipsError && scholarships.length === 0">
+      <h3>No open scholarships right now</h3>
+      <p>Please check back later for new opportunities.</p>
+    </div>
+
+    <div class="scholarship-grid"
+         *ngIf="!scholarshipsLoading && scholarships.length > 0">
+      <article class="scholarship-card" *ngFor="let scholarship of scholarships">
+        <div class="scholarship-card-meta">
+          <span class="scholarship-open-label">Applications Open</span>
+          <span *ngIf="scholarship.deadline">
+            Deadline: {{ scholarship.deadline | date:'mediumDate' }}
+          </span>
+          <span *ngIf="!scholarship.deadline">No deadline listed</span>
+        </div>
+        <h3>{{ scholarship.title }}</h3>
+        <p>{{ scholarship.description }}</p>
+        <button
+          type="button"
+          class="scholarship-apply-button"
+          (click)="selectScholarship(scholarship.id)">
+          Apply for this scholarship
+          <span aria-hidden="true">→</span>
+        </button>
+      </article>
+    </div>
+  </section>
+
   <!-- SCOUTING -->
   <section class="scouting-section">
     <div class="scouting-content">
@@ -271,6 +318,21 @@
               </div>
 
               <div class="form-group full-width">
+                <label for="scholarshipId">Scholarship (Optional)</label>
+                <select
+                  id="scholarshipId"
+                  name="scholarshipId"
+                  [(ngModel)]="application.scholarshipId">
+                  <option [ngValue]="null">General academy application</option>
+                  <option
+                    *ngFor="let scholarship of scholarships"
+                    [ngValue]="scholarship.id">
+                    {{ scholarship.title }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
                 <label>Home Address (Optional)</label>
                 <textarea
                   name="homeAddress"
@@ -282,7 +344,7 @@
                 <label>Recent Player Photograph (Optional)</label>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept=".jpg,.jpeg,.png,.webp"
                   (change)="selectFile($event, 'profilePhoto')">
               </div>
             </div>
@@ -476,6 +538,17 @@
                   [(ngModel)]="application.highlightVideoUrl"
                   placeholder="https://...">
               </div>
+
+              <div class="form-group full-width">
+                <label>Upload a Highlight Video (Optional, up to 100 MB)</label>
+                <input
+                  type="file"
+                  accept=".mp4,.mov,.webm"
+                  (change)="selectVideoFile($event)">
+                <small *ngIf="selectedVideoFile">
+                  Selected: {{ selectedVideoFile.name }}
+                </small>
+              </div>
             </div>
           </div>
         }
@@ -538,7 +611,7 @@
                 <label>Birth Certificate or Proof of Age (Optional)</label>
                 <input
                   type="file"
-                  accept=".pdf,image/*"
+                  accept=".pdf,.jpg,.jpeg,.png,.webp"
                   (change)="selectFile($event, 'proofOfAge')">
               </div>
 
@@ -546,7 +619,7 @@
                 <label>Identification Document (Optional)</label>
                 <input
                   type="file"
-                  accept=".pdf,image/*"
+                  accept=".pdf,.jpg,.jpeg,.png,.webp"
                   (change)="selectFile($event, 'identificationDocument')">
               </div>
 
@@ -562,7 +635,7 @@
                 <label>Certificates or Awards (Optional)</label>
                 <input
                   type="file"
-                  accept=".pdf,image/*"
+                  accept=".pdf,.jpg,.jpeg,.png,.webp"
                   (change)="selectFile($event, 'certificates')">
               </div>
 
@@ -570,7 +643,7 @@
                 <label>Previous Club Recommendation Letter (Optional)</label>
                 <input
                   type="file"
-                  accept=".pdf,image/*"
+                  accept=".pdf,.jpg,.jpeg,.png,.webp"
                   (change)="selectFile($event, 'recommendationLetter')">
               </div>
 
@@ -578,7 +651,7 @@
                 <label>Medical Fitness Certificate (Optional)</label>
                 <input
                   type="file"
-                  accept=".pdf,image/*"
+                  accept=".pdf,.jpg,.jpeg,.png,.webp"
                   (change)="selectFile($event, 'medicalCertificate')">
               </div>
             </div>
@@ -609,6 +682,10 @@
                 <p><strong>City:</strong> {{ application.city }}</p>
                 <p><strong>Phone:</strong> {{ application.phoneNumber }}</p>
                 <p><strong>Email:</strong> {{ application.emailAddress }}</p>
+                <p>
+                  <strong>Scholarship:</strong>
+                  {{ selectedScholarshipTitle }}
+                </p>
               </div>
             </div>
 
@@ -664,6 +741,9 @@
                   @if (file.value) {
                     <p><strong>{{ file.key }}:</strong> {{ file.value.name }}</p>
                   }
+                }
+                @if (selectedVideoFile) {
+                  <p><strong>Highlight video upload:</strong> {{ selectedVideoFile.name }}</p>
                 }
               </div>
             </div>
@@ -755,9 +835,10 @@
             <button
               type="button"
               class="next-button submit-button"
+              [disabled]="submitting()"
               (click)="submitApplication()">
               <span class="ball-badge" aria-hidden="true">⚽</span>
-              Submit Application
+              {{ submitting() ? 'Submitting...' : 'Submit Application' }}
               <span aria-hidden="true">→</span>
             </button>
           }
@@ -771,9 +852,8 @@
         <span class="section-label">APPLICATION COMPLETED</span>
         <h3>Thank You, {{ application.fullName }}!</h3>
         <p>
-          Your application has been completed in this demonstration.
-          The online application system is not yet connected to the backend,
-          so your information has not been stored or sent to the academy.
+          Your application has been submitted successfully and is pending review.
+          Your reference number is {{ submissionId() }}.
         </p>
       </div>
     }

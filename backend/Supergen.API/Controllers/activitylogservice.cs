@@ -18,7 +18,10 @@ namespace Supergen.API.Services
             _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task LogAsync(string action, string? details = null)
+        public async Task LogAsync(
+            string action,
+            string? details = null,
+            CancellationToken cancellationToken = default)
         {
             var adminIdValue = _httpContextAccessor.HttpContext?
                 .User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -35,7 +38,7 @@ namespace Supergen.API.Services
             };
 
             _context.ActivityLogs.Add(log);
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
         }
     }
 }

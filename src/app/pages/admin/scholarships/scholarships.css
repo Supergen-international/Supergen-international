@@ -266,6 +266,42 @@ td small {
   height: 16px;
 }
 
+.application-details {
+  margin-top: 10px;
+  max-width: 360px;
+  white-space: normal;
+}
+
+.application-details summary {
+  color: #315ba8;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.application-details dl {
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+.application-details dt {
+  margin-top: 8px;
+  color: #59665d;
+  font-weight: 700;
+}
+
+.application-details dd {
+  margin: 3px 0 0;
+  color: #475467;
+  overflow-wrap: anywhere;
+}
+
+.form-help {
+  margin: -8px 0 18px;
+  color: #858e99;
+  font-size: 12px;
+}
+
 .form-actions {
   display: flex;
   justify-content: flex-end;

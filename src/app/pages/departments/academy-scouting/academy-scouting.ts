@@ -1,9 +1,19 @@
 
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+interface PublicScholarship {
+  id: number;
+  title: string;
+  description: string;
+  deadline: string | null;
+  createdAt: string;
+}
+
 interface PlayerApplication {
+  scholarshipId: number | null;
   // Step 1: Player information
   fullName: string;
   dateOfBirth: string;
@@ -48,6 +58,21 @@ interface PlayerApplication {
   privacyPolicyAgreement: boolean;
 }
 
+type DocumentField =
+  | 'profilePhoto'
+  | 'proofOfAge'
+  | 'identificationDocument'
+  | 'footballCV'
+  | 'certificates'
+  | 'recommendationLetter'
+  | 'medicalCertificate';
+
+interface ApplicationSubmissionResponse {
+  id: number;
+  status: string;
+  submittedAt: string;
+}
+
 @Component({
   selector: 'app-academy-scouting',
   standalone: true,
@@ -55,14 +80,40 @@ interface PlayerApplication {
   templateUrl: './academy-scouting.html',
   styleUrl: './academy-scouting.css'
 })
-export class AcademyScouting {
+export class AcademyScouting implements OnInit {
+  private readonly http = inject(HttpClient);
+
   currentStep = signal(1);
   submitted = signal(false);
   errorMessage = signal('');
+  submitting = signal(false);
+  submissionId = signal<number | null>(null);
+  scholarships: PublicScholarship[] = [];
+  scholarshipsLoading = true;
+  scholarshipsError = '';
 
   readonly totalSteps = 5;
+  selectedVideoFile: File | null = null;
+
+  ngOnInit(): void {
+    this.http.get<PublicScholarship[]>(
+      'http://localhost:5088/api/scholarships'
+    ).subscribe({
+      next: (scholarships) => {
+        this.scholarships = scholarships;
+        this.scholarshipsLoading = false;
+      },
+      error: (error) => {
+        console.error('Public scholarships could not be loaded:', error);
+        this.scholarshipsError =
+          'Scholarship opportunities could not be loaded. Please try again later.';
+        this.scholarshipsLoading = false;
+      }
+    });
+  }
 
   application: PlayerApplication = {
+    scholarshipId: null,
     fullName: '',
     dateOfBirth: '',
     gender: '',
@@ -112,6 +163,21 @@ export class AcademyScouting {
     medicalCertificate: null
   };
 
+  selectScholarship(id: number): void {
+    this.application.scholarshipId = id;
+    this.scrollToApplication();
+  }
+
+  get selectedScholarshipTitle(): string {
+    if (this.application.scholarshipId === null) {
+      return 'General academy application';
+    }
+
+    return this.scholarships.find(
+      scholarship => scholarship.id === this.application.scholarshipId
+    )?.title ?? 'Selected scholarship';
+  }
+
   // Scroll smoothly to the academy application form.
   scrollToApplication(): void {
     document.getElementById('academy-application')?.scrollIntoView({
@@ -150,11 +216,67 @@ export class AcademyScouting {
     return (this.currentStep() / this.totalSteps) * 100;
   }
 
-  selectFile(event: Event, field: string): void {
+  selectFile(event: Event, field: DocumentField): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
 
+    if (!file) {
+      this.selectedFiles[field] = null;
+      return;
+    }
+
+    if (file.size === 0 || file.size > 10 * 1024 * 1024) {
+      this.showError('Each supporting document must be no larger than 10 MB.');
+      input.value = '';
+      this.selectedFiles[field] = null;
+      return;
+    }
+
+    const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+    const allowedExtensions: Record<DocumentField, string[]> = {
+      profilePhoto: ['.jpg', '.jpeg', '.png', '.webp'],
+      proofOfAge: ['.pdf', '.jpg', '.jpeg', '.png', '.webp'],
+      identificationDocument: ['.pdf', '.jpg', '.jpeg', '.png', '.webp'],
+      footballCV: ['.pdf', '.doc', '.docx'],
+      certificates: ['.pdf', '.jpg', '.jpeg', '.png', '.webp'],
+      recommendationLetter: ['.pdf', '.jpg', '.jpeg', '.png', '.webp'],
+      medicalCertificate: ['.pdf', '.jpg', '.jpeg', '.png', '.webp']
+    };
+
+    if (!allowedExtensions[field].includes(extension)) {
+      this.showError('That document type is not supported.');
+      input.value = '';
+      this.selectedFiles[field] = null;
+      return;
+    }
+
     this.selectedFiles[field] = file;
+    this.errorMessage.set('');
+  }
+
+  selectVideoFile(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+
+    if (!file) {
+      this.selectedVideoFile = null;
+      return;
+    }
+
+    const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+    if (
+      file.size === 0 ||
+      file.size > 100 * 1024 * 1024 ||
+      !['.mp4', '.mov', '.webm'].includes(extension)
+    ) {
+      this.showError('Choose an MP4, MOV, or WebM video no larger than 100 MB.');
+      input.value = '';
+      this.selectedVideoFile = null;
+      return;
+    }
+
+    this.selectedVideoFile = file;
+    this.errorMessage.set('');
   }
 
   nextStep(): void {
@@ -312,11 +434,59 @@ export class AcademyScouting {
       return;
     }
 
-    // Frontend demonstration only. The application is not stored on a server yet.
-    console.log('Academy application:', this.application);
-    console.log('Selected supporting files:', this.selectedFiles);
+    const formData = new FormData();
+    for (const [key, value] of Object.entries(this.application)) {
+      if (value !== null) {
+        const fieldName = key[0].toUpperCase() + key.slice(1);
+        formData.append(fieldName, String(value));
+      }
+    }
 
-    this.submitted.set(true);
+    const formFileNames: Record<DocumentField, string> = {
+      profilePhoto: 'ProfilePhoto',
+      proofOfAge: 'ProofOfAge',
+      identificationDocument: 'IdentificationDocument',
+      footballCV: 'FootballCv',
+      certificates: 'Certificates',
+      recommendationLetter: 'RecommendationLetter',
+      medicalCertificate: 'MedicalCertificate'
+    };
+
+    for (const field of Object.keys(formFileNames) as DocumentField[]) {
+      const file = this.selectedFiles[field];
+      if (file) {
+        formData.append(formFileNames[field], file, file.name);
+      }
+    }
+
+    if (this.selectedVideoFile) {
+      formData.append(
+        'HighlightVideo',
+        this.selectedVideoFile,
+        this.selectedVideoFile.name
+      );
+    }
+
+    this.submitting.set(true);
+    this.http.post<ApplicationSubmissionResponse>(
+      'http://localhost:5088/api/applications',
+      formData
+    ).subscribe({
+      next: (response) => {
+        this.submissionId.set(response.id);
+        this.submitting.set(false);
+        this.submitted.set(true);
+      },
+      error: (error) => {
+        console.error('Application submission failed:', error);
+        this.submitting.set(false);
+        this.showError(
+          error.error?.detail ||
+          error.error?.title ||
+          'Your application could not be submitted. Please try again.'
+        );
+      }
+    });
   }
 
   private showError(message: string): false {

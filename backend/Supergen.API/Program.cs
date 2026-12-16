@@ -7,6 +7,7 @@ using Supergen.API.Data;
 using Supergen.API.Services;
 using Microsoft.AspNetCore.Identity;
 using Supergen.API.Models;
+using Supergen.API.Middleware;
 using Microsoft.OpenApi;
 
 
@@ -86,8 +87,11 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ActivityLogService>();
+builder.Services.AddScoped<IApplicationSubmissionService, ApplicationSubmissionService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -118,6 +122,9 @@ builder.Logging.AddFilter(
     LogLevel.Debug
 );
 var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 using (var scope = app.Services.CreateScope())
 {

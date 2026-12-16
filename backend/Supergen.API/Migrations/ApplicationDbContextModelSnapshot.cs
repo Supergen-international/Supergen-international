@@ -89,14 +89,99 @@ namespace Supergen.API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("AcademyRulesAgreement")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Achievements")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("AdminNotes")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("CandidateId")
                         .HasColumnType("int");
 
+                    b.Property<string>("City")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("ContactPermission")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("CountryOfResidence")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CurrentClub")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly?>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<string>("EmergencyContactNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ExistingInjuries")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FitnessLevel")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Gender")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("GuardianConsent")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("GuardianEmailAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GuardianFullName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GuardianPhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GuardianRelationship")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("Height")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<string>("HighlightVideoUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HomeAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("InformationAccuracy")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nationality")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhotographyConsent")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PreferredFoot")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PreferredPosition")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PreviousClubs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PreviousCompetitions")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PrivacyPolicyAgreement")
+                        .HasColumnType("bit");
+
                     b.Property<int?>("ScholarshipId")
                         .HasColumnType("int");
+
+                    b.Property<string>("SecondaryPosition")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -105,6 +190,13 @@ namespace Supergen.API.Migrations
                     b.Property<DateTime>("SubmittedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal?>("Weight")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<int?>("YearsOfExperience")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CandidateId");
@@ -112,6 +204,51 @@ namespace Supergen.API.Migrations
                     b.HasIndex("ScholarshipId");
 
                     b.ToTable("Applications");
+                });
+
+            modelBuilder.Entity("Supergen.API.Models.ApplicationDocument", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApplicationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("OriginalFileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationId", "DocumentType")
+                        .IsUnique();
+
+                    b.ToTable("ApplicationDocuments");
                 });
 
             modelBuilder.Entity("Supergen.API.Models.Candidate", b =>
@@ -605,6 +742,17 @@ namespace Supergen.API.Migrations
                     b.Navigation("Scholarship");
                 });
 
+            modelBuilder.Entity("Supergen.API.Models.ApplicationDocument", b =>
+                {
+                    b.HasOne("Supergen.API.Models.Application", "Application")
+                        .WithMany("Documents")
+                        .HasForeignKey("ApplicationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Application");
+                });
+
             modelBuilder.Entity("Supergen.API.Models.CompetitionTeam", b =>
                 {
                     b.HasOne("Supergen.API.Models.Competition", "Competition")
@@ -694,6 +842,8 @@ namespace Supergen.API.Migrations
 
             modelBuilder.Entity("Supergen.API.Models.Application", b =>
                 {
+                    b.Navigation("Documents");
+
                     b.Navigation("Video");
                 });
 

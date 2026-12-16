@@ -23,11 +23,12 @@ namespace Supergen.API.Controllers
             _environment = environment;
         }
 
-        // Get all uploaded videos
+        /// <summary>Returns uploaded videos and their associated applications.</summary>
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
         {
             var videos = await _context.Videos
+                .AsNoTracking()
                 .Include(v => v.Application)
                     .ThenInclude(a => a!.Candidate)
                 .Include(v => v.Application)
@@ -62,18 +63,20 @@ namespace Supergen.API.Controllers
                             }
                     }
                 })
-                .ToListAsync();
+                .ToListAsync(cancellationToken);
 
             return Ok(videos);
         }
 
-        // Get video metadata by ID
+        /// <summary>Returns metadata for one uploaded video.</summary>
         [HttpGet("{id:int}")]
-        public async Task<IActionResult> GetById(int id)
+        public async Task<IActionResult> GetById(
+            int id,
+            CancellationToken cancellationToken)
         {
             var video = await _context.Videos
-                .Include(v => v.Application)
-                .FirstOrDefaultAsync(v => v.Id == id);
+                .AsNoTracking()
+                .FirstOrDefaultAsync(v => v.Id == id, cancellationToken);
 
             if (video == null)
                 return NotFound(new { message = "Video not found." });
@@ -89,11 +92,15 @@ namespace Supergen.API.Controllers
             });
         }
 
-        // Stream video for admin review
+        /// <summary>Streams a private uploaded video to an authenticated reviewer.</summary>
         [HttpGet("{id:int}/stream")]
-        public async Task<IActionResult> Stream(int id)
+        public async Task<IActionResult> Stream(
+            int id,
+            CancellationToken cancellationToken)
         {
-            var video = await _context.Videos.FindAsync(id);
+            var video = await _context.Videos
+                .AsNoTracking()
+                .FirstOrDefaultAsync(v => v.Id == id, cancellationToken);
 
             if (video == null)
                 return NotFound(new { message = "Video not found." });
@@ -112,11 +119,15 @@ namespace Supergen.API.Controllers
                 "videos"
             );
 
-            var filePath = Path.GetFullPath(
-                Path.Combine(videoDirectory, video.FilePath)
-            );
+            var fullVideoDirectory = Path.GetFullPath(videoDirectory);
+            var filePath = Path.GetFullPath(Path.Combine(
+                fullVideoDirectory,
+                video.FilePath));
 
-            if (!System.IO.File.Exists(filePath))
+            if (!filePath.StartsWith(
+                    fullVideoDirectory + Path.DirectorySeparatorChar,
+                    StringComparison.OrdinalIgnoreCase) ||
+                !System.IO.File.Exists(filePath))
                 return NotFound(new { message = "Video file not found on the server." });
 
             return PhysicalFile(

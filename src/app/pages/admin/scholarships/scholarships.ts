@@ -46,6 +46,14 @@ export class Scholarships implements OnInit {
   applicationAction: 'approve' | 'reject' | null = null;
   processingApplication = false;
 
+  documentDownloadUrl(applicationId: number, documentId: number): string {
+    return `http://localhost:5088/api/admin/applications/${applicationId}/documents/${documentId}/download`;
+  }
+
+  videoStreamUrl(videoId: number): string {
+    return `http://localhost:5088/api/admin/videos/${videoId}/stream`;
+  }
+
   ngOnInit(): void {
     this.loadData();
   }

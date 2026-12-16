@@ -5,7 +5,10 @@
     <div>
       <p class="eyebrow">SUPERGEN ADMINISTRATION</p>
       <h1>Scholarship Management</h1>
-      <p>Manage scholarships and review candidate applications.</p>
+      <p>
+        Manage scholarships and review candidate applications. Open scholarships
+        are published automatically on the Academy &amp; Scouting page.
+      </p>
     </div>
 
     <button class="primary-button" (click)="openCreateForm()">
@@ -79,6 +82,9 @@
         />
         <label for="isOpen">Scholarship is open for applications</label>
       </div>
+      <p class="form-help">
+        Open scholarships appear automatically on the public Academy &amp; Scouting page.
+      </p>
 
       <div class="form-actions">
         <button
@@ -198,7 +204,7 @@
     <div class="section-header">
       <div>
         <h2>Candidate Applications</h2>
-        <p>Review applications submitted for your scholarships.</p>
+        <p>Review academy applications, applicant details, and submitted files.</p>
       </div>
 
       <span class="count-badge">
@@ -219,6 +225,7 @@
             <th>Candidate</th>
             <th>Contact</th>
             <th>Scholarship</th>
+            <th>Files / Video</th>
             <th>Submitted</th>
             <th>Status</th>
             <th>Actions</th>
@@ -235,6 +242,60 @@
               <small>
                 {{ application.candidate?.country || 'Country unavailable' }}
               </small>
+              <details class="application-details">
+                <summary>Applicant details</summary>
+                <dl>
+                  <dt>Date of birth / gender</dt>
+                  <dd>{{ application.profile.dateOfBirth || 'Not provided' }} /
+                    {{ application.profile.gender || 'Not provided' }}</dd>
+                  <dt>Nationality / residence</dt>
+                  <dd>{{ application.profile.nationality || 'Not provided' }} /
+                    {{ application.profile.countryOfResidence || 'Not provided' }}</dd>
+                  <dt>City / address</dt>
+                  <dd>{{ application.profile.city || 'Not provided' }} /
+                    {{ application.profile.homeAddress || 'Not provided' }}</dd>
+                  <dt>Guardian / emergency contact</dt>
+                  <dd>{{ application.profile.guardianFullName || 'Not provided' }}
+                    ({{ application.profile.guardianRelationship || 'Not provided' }}) /
+                    {{ application.profile.guardianPhoneNumber || 'Not provided' }} /
+                    {{ application.profile.emergencyContactNumber || 'Not provided' }}</dd>
+                  <dt>Playing profile</dt>
+                  <dd>
+                    {{ application.profile.preferredPosition || 'Not provided' }}
+                    {{ application.profile.secondaryPosition
+                      ? ' / ' + application.profile.secondaryPosition
+                      : '' }},
+                    {{ application.profile.preferredFoot || 'Foot not provided' }},
+                    {{ application.profile.yearsOfExperience ?? 'Experience not provided' }} years
+                  </dd>
+                  <dt>Club / previous clubs</dt>
+                  <dd>{{ application.profile.currentClub || 'Not provided' }} /
+                    {{ application.profile.previousClubs || 'Not provided' }}</dd>
+                  <dt>Competitions / achievements</dt>
+                  <dd>{{ application.profile.previousCompetitions || 'Not provided' }} /
+                    {{ application.profile.achievements || 'Not provided' }}</dd>
+                  <dt>Physical profile</dt>
+                  <dd>{{ application.profile.height ?? 'N/A' }} cm,
+                    {{ application.profile.weight ?? 'N/A' }} kg,
+                    {{ application.profile.fitnessLevel || 'Not provided' }}</dd>
+                  <dt>Injuries</dt>
+                  <dd>{{ application.profile.existingInjuries || 'None listed' }}</dd>
+                  <dt>Consents</dt>
+                  <dd>
+                    Accuracy {{ application.profile.informationAccuracy ? 'yes' : 'no' }},
+                    academy rules {{ application.profile.academyRulesAgreement ? 'yes' : 'no' }},
+                    contact {{ application.profile.contactPermission ? 'yes' : 'no' }},
+                    photography {{ application.profile.photographyConsent ? 'yes' : 'no' }},
+                    privacy {{ application.profile.privacyPolicyAgreement ? 'yes' : 'no' }}
+                  </dd>
+                </dl>
+                <a *ngIf="application.profile.highlightVideoUrl"
+                   [href]="application.profile.highlightVideoUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Open highlight video link
+                </a>
+              </details>
             </td>
 
             <td>
@@ -245,6 +306,26 @@
             </td>
 
             <td>{{ application.scholarship?.title || 'Scholarship deleted' }}</td>
+
+            <td>
+              <a *ngIf="application.video"
+                 [href]="videoStreamUrl(application.video.id)"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Watch {{ application.video.fileName }}
+              </a>
+              <span *ngIf="!application.video && !application.profile.highlightVideoUrl">
+                No video
+              </span>
+              <div *ngFor="let document of application.documents">
+                <a
+                  [href]="documentDownloadUrl(application.id, document.id)"
+                  [attr.download]="document.originalFileName">
+                  {{ document.documentType }}: {{ document.originalFileName }}
+                </a>
+              </div>
+              <span *ngIf="application.documents.length === 0">No documents</span>
+            </td>
 
             <td>{{ application.submittedAt | date:'mediumDate' }}</td>
 

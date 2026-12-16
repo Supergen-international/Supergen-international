@@ -26,6 +26,38 @@ export interface Application {
   adminNotes: string | null;
   submittedAt: string;
   candidate: Candidate | null;
+  profile: {
+    dateOfBirth: string | null;
+    gender: string | null;
+    nationality: string | null;
+    countryOfResidence: string | null;
+    city: string | null;
+    homeAddress: string | null;
+    guardianFullName: string | null;
+    guardianRelationship: string | null;
+    guardianPhoneNumber: string | null;
+    guardianEmailAddress: string | null;
+    emergencyContactNumber: string | null;
+    guardianConsent: boolean;
+    preferredPosition: string | null;
+    secondaryPosition: string | null;
+    preferredFoot: string | null;
+    currentClub: string | null;
+    previousClubs: string | null;
+    yearsOfExperience: number | null;
+    previousCompetitions: string | null;
+    achievements: string | null;
+    highlightVideoUrl: string | null;
+    height: number | null;
+    weight: number | null;
+    fitnessLevel: string | null;
+    existingInjuries: string | null;
+    informationAccuracy: boolean;
+    academyRulesAgreement: boolean;
+    contactPermission: boolean;
+    photographyConsent: boolean;
+    privacyPolicyAgreement: boolean;
+  };
   scholarship: {
     id: number;
     title: string;
@@ -36,6 +68,14 @@ export interface Application {
     contentType: string;
     fileSize: number;
   } | null;
+  documents: {
+    id: number;
+    documentType: string;
+    originalFileName: string;
+    contentType: string;
+    fileSize: number;
+    uploadedAt: string;
+  }[];
 }
 
 export interface ScholarshipRequest {

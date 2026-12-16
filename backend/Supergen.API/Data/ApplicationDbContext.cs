@@ -18,6 +18,8 @@ namespace Supergen.API.Data
 
         public DbSet<Application> Applications => Set<Application>();
 
+        public DbSet<ApplicationDocument> ApplicationDocuments => Set<ApplicationDocument>();
+
         public DbSet<Video> Videos => Set<Video>();
 
         public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
@@ -52,6 +54,46 @@ public DbSet<KitCategory> KitCategories => Set<KitCategory>();
                 .HasOne(a => a.Candidate)
                 .WithMany(c => c.Applications)
                 .HasForeignKey(a => a.CandidateId);
+
+            modelBuilder.Entity<ApplicationDocument>()
+                .HasOne(d => d.Application)
+                .WithMany(a => a.Documents)
+                .HasForeignKey(d => d.ApplicationId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ApplicationDocument>()
+                .HasIndex(d => new { d.ApplicationId, d.DocumentType })
+                .IsUnique();
+
+            modelBuilder.Entity<ApplicationDocument>()
+                .Property(d => d.DocumentType)
+                .HasMaxLength(50);
+
+            modelBuilder.Entity<ApplicationDocument>()
+                .Property(d => d.OriginalFileName)
+                .HasMaxLength(255);
+
+            modelBuilder.Entity<ApplicationDocument>()
+                .Property(d => d.FilePath)
+                .HasMaxLength(80);
+
+            modelBuilder.Entity<ApplicationDocument>()
+                .Property(d => d.ContentType)
+                .HasMaxLength(150);
+
+            modelBuilder.Entity<Application>()
+                .Property(a => a.Height)
+                .HasPrecision(5, 2);
+
+            modelBuilder.Entity<Application>()
+                .Property(a => a.Weight)
+                .HasPrecision(5, 2);
+
+            modelBuilder.Entity<Video>()
+                .HasOne(v => v.Application)
+                .WithOne(a => a.Video)
+                .HasForeignKey<Video>(v => v.ApplicationId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<ActivityLog>()
                 .HasOne(a => a.Admin)
