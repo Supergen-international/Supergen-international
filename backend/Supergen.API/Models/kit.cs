@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Supergen.API.Models
 {
     public class Kit
@@ -14,5 +16,8 @@ namespace Supergen.API.Models
         public KitCategory? Category { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
+
+        [JsonIgnore]
+        public int? LegacySportswearId { get; set; }
     }
 }

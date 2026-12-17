@@ -8,16 +8,18 @@ import { FriendlyGamesEventsCompetitions } from './pages/departments/friendly-ga
 import { InternationalRelations } from './pages/departments/international-relations/international-relations';
 import { CommercialSponsorship } from './pages/departments/commercial-sponsorship/commercial-sponsorship';
 import { ClubServices } from './pages/departments/club-services/club-services';
+
 import { adminAuthGuard } from './auth/admin-auth-guard';
 import { Applications } from './pages/admin/applications/applications';
 import { Login } from './pages/admin/login/login';
 import { Dashboard } from './pages/admin/dashboard/dashboard';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
 import { Scholarships } from './pages/admin/scholarships/scholarships';
-import { Kits } from './pages/admin/kits/kits';;
+import { Kits } from './pages/admin/kits/kits';
 import { Competitions } from './pages/admin/competitions/competitions';
 import { InternationalRelations as AdminInternationalRelations } from './pages/admin/international-relations/internationalrelations';
 import { Teams } from './pages/admin/teams/teams';
+
 export const routes: Routes = [
   {
     path: 'admin/login',
@@ -25,7 +27,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-     canActivate: [adminAuthGuard],
+    canActivate: [adminAuthGuard],
     component: AdminLayout,
     children: [
       {
@@ -37,28 +39,30 @@ export const routes: Routes = [
         redirectTo: 'dashboard',
         pathMatch: 'full'
       },
-       {
-      path: 'scholarships',
-      component: Scholarships
-    },
-       {
-         path: 'applications',
-         component: Applications
-       },
-       {
-         path: 'kits',
-         component: Kits
-       },
-          
-  {
-    path: 'teams',
-    component: Teams
-  },
-        { path: 'international-relations', component: AdminInternationalRelations },
-        {
-  path: 'competitions',
-  component: Competitions
-},
+      {
+        path: 'scholarships',
+        component: Scholarships
+      },
+      {
+        path: 'applications',
+        component: Applications
+      },
+      {
+        path: 'kits',
+        component: Kits
+      },
+      {
+        path: 'teams',
+        component: Teams
+      },
+      {
+        path: 'international-relations',
+        component: AdminInternationalRelations
+      },
+      {
+        path: 'competitions',
+        component: Competitions
+      }
     ]
   },
   {
@@ -89,9 +93,8 @@ export const routes: Routes = [
     path: 'departments/academy-scouting',
     component: AcademyScouting
   },
-
   {
     path: '**',
     redirectTo: ''
-  },
+  }
 ];

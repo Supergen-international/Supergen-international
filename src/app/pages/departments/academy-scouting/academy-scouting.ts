@@ -1,7 +1,13 @@
 
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  inject,
+  signal
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 interface PublicScholarship {
@@ -82,6 +88,7 @@ interface ApplicationSubmissionResponse {
 })
 export class AcademyScouting implements OnInit {
   private readonly http = inject(HttpClient);
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
   currentStep = signal(1);
   submitted = signal(false);
@@ -102,12 +109,14 @@ export class AcademyScouting implements OnInit {
       next: (scholarships) => {
         this.scholarships = scholarships;
         this.scholarshipsLoading = false;
+        this.changeDetectorRef.markForCheck();
       },
       error: (error) => {
         console.error('Public scholarships could not be loaded:', error);
         this.scholarshipsError =
           'Scholarship opportunities could not be loaded. Please try again later.';
         this.scholarshipsLoading = false;
+        this.changeDetectorRef.markForCheck();
       }
     });
   }

@@ -4,3 +4,65 @@ GET {{Supergen.API_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+### Public active Sportswear categories
+GET {{Supergen.API_HostAddress}}/api/categories
+Accept: application/json
+
+### Public active products
+GET {{Supergen.API_HostAddress}}/api/products
+Accept: application/json
+
+### Filter products by an active category
+GET {{Supergen.API_HostAddress}}/api/products?categoryId=1
+Accept: application/json
+
+### Get one active product
+GET {{Supergen.API_HostAddress}}/api/products/1
+Accept: application/json
+
+### Product not found or inactive
+GET {{Supergen.API_HostAddress}}/api/products/2147483647
+Accept: application/json
+
+### Obtain an antiforgery token before submitting an enquiry
+# @name csrf
+GET {{Supergen.API_HostAddress}}/api/admin/csrf
+Accept: application/json
+
+### Submit an enquiry (replace ProductId with an active product ID)
+POST {{Supergen.API_HostAddress}}/api/purchaserequests
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.token}}
+
+{
+  "customerName": "Alex Example",
+  "email": "alex@example.com",
+  "phone": "+15555550123",
+  "organization": "Example FC",
+  "productId": 1,
+  "quantity": 2,
+  "preferredSize": "Large",
+  "additionalRequirements": "Please contact me about team sizing."
+}
+
+### Invalid enquiry validation
+POST {{Supergen.API_HostAddress}}/api/purchaserequests
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf.response.body.token}}
+
+{
+  "customerName": "",
+  "email": "not-an-email",
+  "phone": "",
+  "productId": 0,
+  "quantity": 0
+}
+
+### Authenticated admin list of Sportswear enquiries
+GET {{Supergen.API_HostAddress}}/api/purchaserequests
+Accept: application/json
+
+### Authenticated admin enquiry details
+GET {{Supergen.API_HostAddress}}/api/purchaserequests/1
+Accept: application/json

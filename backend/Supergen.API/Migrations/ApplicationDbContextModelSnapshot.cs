@@ -432,6 +432,9 @@ namespace Supergen.API.Migrations
                     b.Property<bool>("IsPublished")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("LegacySportswearId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -450,6 +453,10 @@ namespace Supergen.API.Migrations
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("LegacySportswearId")
+                        .IsUnique()
+                        .HasFilter("[LegacySportswearId] IS NOT NULL");
+
                     b.ToTable("Kits");
                 });
 
@@ -464,11 +471,23 @@ namespace Supergen.API.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<int?>("LegacySportswearId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("LegacySportswearId")
+                        .IsUnique()
+                        .HasFilter("[LegacySportswearId] IS NOT NULL");
 
                     b.HasIndex("Name")
                         .IsUnique();
@@ -639,6 +658,72 @@ namespace Supergen.API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Scholarships");
+                });
+
+            modelBuilder.Entity("Supergen.API.Models.SportswearPurchaseRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AdditionalRequirements")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(320)
+                        .HasColumnType("nvarchar(320)");
+
+                    b.Property<int>("KitId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("LegacySportswearId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Organization")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("PreferredSize")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KitId");
+
+                    b.HasIndex("LegacySportswearId")
+                        .IsUnique()
+                        .HasFilter("[LegacySportswearId] IS NOT NULL");
+
+                    b.ToTable("SportswearPurchaseRequests");
                 });
 
             modelBuilder.Entity("Supergen.API.Models.Team", b =>
@@ -827,6 +912,17 @@ namespace Supergen.API.Migrations
                     b.Navigation("Kit");
 
                     b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("Supergen.API.Models.SportswearPurchaseRequest", b =>
+                {
+                    b.HasOne("Supergen.API.Models.Kit", "Kit")
+                        .WithMany()
+                        .HasForeignKey("KitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Kit");
                 });
 
             modelBuilder.Entity("Supergen.API.Models.Video", b =>
