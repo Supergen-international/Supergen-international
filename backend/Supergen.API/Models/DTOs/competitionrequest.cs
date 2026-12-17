@@ -30,5 +30,7 @@ namespace Supergen.API.Models.DTOs
         public string Status { get; set; } = "Upcoming";
 
         public bool IsPublished { get; set; } = false;
+
+        public List<int>? TeamIds { get; set; }
     }
 }

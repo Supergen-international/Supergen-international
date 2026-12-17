@@ -3,7 +3,13 @@ import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { finalize, timeout } from 'rxjs';
+import { finalize, switchMap, timeout } from 'rxjs';
+
+interface CompetitionTeam {
+  id: number;
+  name: string;
+  country: string;
+}
 
 interface Competition {
   id: number;
@@ -17,8 +23,17 @@ interface Competition {
   isPublished: boolean;
   createdAt?: string;
   updatedAt?: string | null;
+  teamIds: number[];
+  teams: CompetitionTeam[];
   teamCount: number;
   matchCount: number;
+}
+
+interface Team {
+  id: number;
+  name: string;
+  country: string;
+  isActive: boolean;
 }
 
 interface CompetitionRequest {
@@ -30,6 +45,7 @@ interface CompetitionRequest {
   endDate: string;
   status: string;
   isPublished: boolean;
+  teamIds: number[];
 }
 
 @Component({
@@ -44,8 +60,12 @@ export class Competitions implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   private apiUrl = 'http://localhost:5088/api/admin/competitions';
+  private teamsApiUrl = 'http://localhost:5088/api/admin/teams';
 
   competitions: Competition[] = [];
+  teams: Team[] = [];
+  teamLoading = false;
+  selectedTeamIds: number[] = [];
 
   loading = false;
   saving = false;
@@ -59,6 +79,7 @@ export class Competitions implements OnInit {
 
   ngOnInit(): void {
     this.loadCompetitions();
+    this.loadTeams();
   }
 
   private emptyForm() {
@@ -76,9 +97,7 @@ export class Competitions implements OnInit {
 
   loadCompetitions(): void {
     this.loading = true;
-    this.http.get<Competition[]>(this.apiUrl, {
-      withCredentials: true
-    }).pipe(
+    this.getCompetitions().pipe(
       timeout({ first: 15000 }),
       finalize(() => {
         this.loading = false;
@@ -94,9 +113,49 @@ export class Competitions implements OnInit {
     });
   }
 
+  private getCompetitions() {
+    return this.http.get<Competition[]>(this.apiUrl, {
+      withCredentials: true
+    });
+  }
+
+  loadTeams(): void {
+    this.teamLoading = true;
+    this.http.get<Team[]>(this.teamsApiUrl, {
+      withCredentials: true
+    }).pipe(
+      timeout({ first: 15000 }),
+      finalize(() => {
+        this.teamLoading = false;
+        this.cdr.detectChanges();
+      })
+    ).subscribe({
+      next: data => {
+        this.teams = data;
+      },
+      error: error => {
+        this.errorMessage = this.getError(error);
+      }
+    });
+  }
+
+  get selectableTeams(): Team[] {
+    return this.teams.filter(team =>
+      team.isActive || this.selectedTeamIds.includes(team.id)
+    );
+  }
+
+  toggleTeam(teamId: number, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.selectedTeamIds = checked
+      ? [...new Set([...this.selectedTeamIds, teamId])]
+      : this.selectedTeamIds.filter(id => id !== teamId);
+  }
+
   openCreateForm(): void {
     this.editingId = null;
     this.form = this.emptyForm();
+    this.selectedTeamIds = [];
     this.clearMessages();
     this.showForm = true;
   }
@@ -114,6 +173,7 @@ export class Competitions implements OnInit {
       status: competition.status,
       isPublished: competition.isPublished
     };
+    this.selectedTeamIds = [...(competition.teamIds ?? [])];
 
     this.clearMessages();
     this.showForm = true;
@@ -153,7 +213,8 @@ export class Competitions implements OnInit {
       startDate: start.toISOString(),
       endDate: end.toISOString(),
       status: this.form.status,
-      isPublished: this.form.isPublished
+      isPublished: this.form.isPublished,
+      teamIds: [...this.selectedTeamIds]
     };
 
     const id = this.editingId;
@@ -172,19 +233,24 @@ export class Competitions implements OnInit {
         });
 
     request.pipe(
+      switchMap(() => {
+        this.loading = true;
+        return this.getCompetitions().pipe(timeout({ first: 15000 }));
+      }),
       timeout({ first: 15000 }),
       finalize(() => {
         this.saving = false;
+        this.loading = false;
         this.cdr.detectChanges();
       })
     ).subscribe({
-      next: () => {
+      next: data => {
+        this.competitions = data;
         this.successMessage = isEditing
           ? 'Competition updated successfully.'
           : 'Competition created successfully.';
 
         this.cancelForm();
-        this.loadCompetitions();
       },
       error: error => {
         this.errorMessage = this.getError(error);
@@ -225,6 +291,7 @@ export class Competitions implements OnInit {
     this.showForm = false;
     this.editingId = null;
     this.form = this.emptyForm();
+    this.selectedTeamIds = [];
   }
 
   private toLocalDateTime(value: string): string {

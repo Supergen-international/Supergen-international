@@ -69,8 +69,13 @@
   <h3>Administration</h3>
 
   <div class="topbar-right">
-    <span>SUPERGEN 2020 INTERNATIONAL</span>
-    <button class="logout-btn" (click)="logout()">Logout</button>
+    <span class="organization-name">SUPERGEN 2020 INTERNATIONAL</span>
+    <button class="logout-btn" type="button" (click)="logout()">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+      </svg>
+      <span>Logout</span>
+    </button>
   </div>
 </header>
 

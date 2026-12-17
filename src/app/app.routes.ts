@@ -14,9 +14,10 @@ import { Login } from './pages/admin/login/login';
 import { Dashboard } from './pages/admin/dashboard/dashboard';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
 import { Scholarships } from './pages/admin/scholarships/scholarships';
-import { Kits } from './pages/admin/kits/kits';
+import { Kits } from './pages/admin/kits/kits';;
 import { Competitions } from './pages/admin/competitions/competitions';
 import { InternationalRelations as AdminInternationalRelations } from './pages/admin/international-relations/internationalrelations';
+import { Teams } from './pages/admin/teams/teams';
 export const routes: Routes = [
   {
     path: 'admin/login',
@@ -48,6 +49,11 @@ export const routes: Routes = [
          path: 'kits',
          component: Kits
        },
+          
+  {
+    path: 'teams',
+    component: Teams
+  },
         { path: 'international-relations', component: AdminInternationalRelations },
         {
   path: 'competitions',

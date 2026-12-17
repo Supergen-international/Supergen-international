@@ -30,25 +30,38 @@ namespace Supergen.API.Controllers
         public async Task<IActionResult> GetAll()
         {
             var competitions = await _context.Competitions
-                .Select(c => new
-                {
-                    c.Id,
-                    c.Name,
-                    c.Description,
-                    c.CompetitionType,
-                    c.Location,
-                    c.StartDate,
-                    c.EndDate,
-                    c.Status,
-                    c.IsPublished,
-                    c.CreatedAt,
-                    c.UpdatedAt,
-                    TeamCount = c.CompetitionTeams.Count,
-                    MatchCount = c.Matches.Count
-                })
+                .AsNoTracking()
+                .Include(c => c.CompetitionTeams)
+                    .ThenInclude(ct => ct.Team)
+                .Include(c => c.Matches)
                 .ToListAsync();
 
-            return Ok(competitions);
+            return Ok(competitions.Select(c => new
+            {
+                c.Id,
+                c.Name,
+                c.Description,
+                c.CompetitionType,
+                c.Location,
+                c.StartDate,
+                c.EndDate,
+                c.Status,
+                c.IsPublished,
+                c.CreatedAt,
+                c.UpdatedAt,
+                TeamIds = c.CompetitionTeams.Select(ct => ct.TeamId).ToArray(),
+                Teams = c.CompetitionTeams
+                    .Where(ct => ct.Team != null)
+                    .Select(ct => new
+                    {
+                        ct.Team!.Id,
+                        ct.Team.Name,
+                        ct.Team.Country
+                    })
+                    .ToArray(),
+                TeamCount = c.CompetitionTeams.Count,
+                MatchCount = c.Matches.Count
+            }));
         }
 
         [HttpGet("{id}")]
@@ -93,6 +106,11 @@ namespace Supergen.API.Controllers
             if (request.EndDate <= request.StartDate)
                 return BadRequest("End date must be after start date.");
 
+            var (teams, teamError) = await ValidateSelectedTeamsAsync(
+                request.TeamIds ?? new List<int>());
+            if (teamError != null)
+                return BadRequest(teamError);
+
             var competition = new Competition
             {
                 Name = request.Name,
@@ -102,7 +120,11 @@ namespace Supergen.API.Controllers
                 StartDate = request.StartDate,
                 EndDate = request.EndDate,
                 Status = request.Status,
-                IsPublished = request.IsPublished
+                IsPublished = request.IsPublished,
+                CompetitionTeams = teams.Select(team => new CompetitionTeam
+                {
+                    TeamId = team.Id
+                }).ToList()
             };
 
             _context.Competitions.Add(competition);
@@ -115,7 +137,7 @@ namespace Supergen.API.Controllers
             return CreatedAtAction(
                 nameof(GetById),
                 new { id = competition.Id },
-                competition);
+                new { id = competition.Id });
         }
 
         [HttpPut("{id}")]
@@ -123,13 +145,39 @@ namespace Supergen.API.Controllers
             int id,
             [FromBody] CompetitionRequest request)
         {
-            var competition = await _context.Competitions.FindAsync(id);
+            var competition = await _context.Competitions
+                .Include(c => c.CompetitionTeams)
+                .FirstOrDefaultAsync(c => c.Id == id);
 
             if (competition == null)
                 return NotFound("Competition not found.");
 
             if (request.EndDate <= request.StartDate)
                 return BadRequest("End date must be after start date.");
+
+            var currentTeamIds = competition.CompetitionTeams
+                .Select(ct => ct.TeamId)
+                .ToArray();
+            var (teams, teamError) = await ValidateSelectedTeamsAsync(
+                (IReadOnlyCollection<int>?)request.TeamIds ?? currentTeamIds,
+                currentTeamIds);
+            if (teamError != null)
+                return BadRequest(teamError);
+
+            var selectedTeamIds = teams.Select(team => team.Id).ToHashSet();
+            var removedTeamIds = currentTeamIds
+                .Where(teamId => !selectedTeamIds.Contains(teamId))
+                .ToArray();
+
+            if (removedTeamIds.Length > 0 &&
+                await _context.Matches.AnyAsync(match =>
+                    match.CompetitionId == id &&
+                    (removedTeamIds.Contains(match.HomeTeamId) ||
+                     removedTeamIds.Contains(match.AwayTeamId))))
+            {
+                return BadRequest(
+                    "A team cannot be removed from a competition after it has been assigned to a match.");
+            }
 
             competition.Name = request.Name;
             competition.Description = request.Description;
@@ -140,6 +188,21 @@ namespace Supergen.API.Controllers
             competition.Status = request.Status;
             competition.IsPublished = request.IsPublished;
             competition.UpdatedAt = DateTime.UtcNow;
+
+            _context.CompetitionTeams.RemoveRange(
+                competition.CompetitionTeams.Where(ct =>
+                    !selectedTeamIds.Contains(ct.TeamId)));
+
+            var existingTeamIds = currentTeamIds.ToHashSet();
+            foreach (var team in teams.Where(team =>
+                         !existingTeamIds.Contains(team.Id)))
+            {
+                competition.CompetitionTeams.Add(new CompetitionTeam
+                {
+                    CompetitionId = competition.Id,
+                    TeamId = team.Id
+                });
+            }
 
             await _context.SaveChangesAsync();
 
@@ -229,6 +292,34 @@ public async Task<IActionResult> Delete(int id)
                 $"Registered {team.Name} in competition: {competition.Name}");
 
             return Ok("Team registered in competition successfully.");
+        }
+
+        private async Task<(List<Team> Teams, string? Error)> ValidateSelectedTeamsAsync(
+            IReadOnlyCollection<int> teamIds,
+            IReadOnlyCollection<int>? alreadyRegisteredTeamIds = null)
+        {
+            var distinctTeamIds = teamIds.Distinct().ToArray();
+            if (distinctTeamIds.Length != teamIds.Count)
+                return (new List<Team>(), "Duplicate team selections are not allowed.");
+
+            var teams = await _context.Teams
+                .Where(team => distinctTeamIds.Contains(team.Id))
+                .ToListAsync();
+
+            if (teams.Count != distinctTeamIds.Length)
+                return (new List<Team>(), "One or more selected teams could not be found.");
+
+            var alreadyRegistered = alreadyRegisteredTeamIds?.ToHashSet()
+                ?? new HashSet<int>();
+            if (teams.Any(team =>
+                    !team.IsActive && !alreadyRegistered.Contains(team.Id)))
+            {
+                return (
+                    new List<Team>(),
+                    "Only active teams can be added to a competition.");
+            }
+
+            return (teams, null);
         }
     }
 }

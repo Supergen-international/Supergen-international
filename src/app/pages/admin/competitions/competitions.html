@@ -102,6 +102,39 @@
           </textarea>
         </div>
 
+        <div class="form-group full-width team-selection">
+          <label>Available Teams</label>
+          <p class="team-selection-help">
+            Select the active teams that will participate in this competition.
+          </p>
+
+          <div *ngIf="teamLoading" class="team-selection-state">
+            Loading available teams...
+          </div>
+
+          <div
+            *ngIf="!teamLoading && selectableTeams.length === 0"
+            class="team-selection-state">
+            No active teams are available. Add or activate teams in Team Management.
+          </div>
+
+          <div *ngIf="!teamLoading && selectableTeams.length > 0" class="team-options">
+            <label class="team-option" *ngFor="let team of selectableTeams">
+              <input
+                type="checkbox"
+                [checked]="selectedTeamIds.includes(team.id)"
+                (change)="toggleTeam(team.id, $event)">
+              <span>
+                <strong>{{ team.name }}</strong>
+                <small>
+                  {{ team.country }}
+                  <ng-container *ngIf="!team.isActive"> · Inactive (already registered)</ng-container>
+                </small>
+              </span>
+            </label>
+          </div>
+        </div>
+
         <div class="form-group full-width publish-option">
           <label>
             <input
@@ -172,7 +205,13 @@
 
             <td>{{ competition.endDate | date:'mediumDate' }}</td>
 
-            <td>{{ competition.teamCount }}</td>
+            <td>
+              <strong>{{ competition.teamCount }}</strong>
+              <small *ngFor="let team of competition.teams">
+                {{ team.name }} · {{ team.country }}
+              </small>
+              <small *ngIf="competition.teamCount === 0">No teams assigned</small>
+            </td>
 
             <td>{{ competition.matchCount }}</td>
 
