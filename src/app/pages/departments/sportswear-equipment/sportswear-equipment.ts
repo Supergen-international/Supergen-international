@@ -55,7 +55,7 @@ export class SportswearEquipment implements OnInit {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:5154/api';
+  private readonly apiUrl = 'http://localhost:5088/api';
 
   readonly selectedProduct = signal('');
 
@@ -119,7 +119,7 @@ export class SportswearEquipment implements OnInit {
               id: product.id,
               name: product.name,
               description: product.description,
-              image: product.imageUrl
+              image: this.productImageUrl(product.imageUrl)
             });
           }
         });
@@ -140,6 +140,14 @@ export class SportswearEquipment implements OnInit {
         this.isLoadingProducts.set(false);
       }
     });
+  }
+
+  private productImageUrl(imageUrl: string): string {
+    if (/^https?:\/\//i.test(imageUrl)) {
+      return imageUrl;
+    }
+
+    return `${this.apiUrl}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
   }
 
   // Open the product selection modal

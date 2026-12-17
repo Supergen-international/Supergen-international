@@ -74,6 +74,10 @@ builder.Services.AddAntiforgery(options =>
     options.Cookie.Path = "/";
 });
 builder.Services.AddScoped<AdminAuthService>();
+builder.Services.AddScoped<ISportswearCatalogService, SportswearCatalogService>();
+builder.Services.AddScoped<
+    ISportswearPurchaseRequestService,
+    SportswearPurchaseRequestService>();
 
 builder.Services.AddCors(options =>
 {
@@ -133,6 +137,8 @@ using (var scope = app.Services.CreateScope())
 
     var configuration = scope.ServiceProvider
         .GetRequiredService<IConfiguration>();
+
+    await context.Database.MigrateAsync();
 
     if (!await context.Admins.AnyAsync())
     {

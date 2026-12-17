@@ -158,17 +158,17 @@ namespace Supergen.API.Controllers
             if (kit == null)
                 return NotFound("Kit not found.");
 
-            if (await _context.OrderItems.AnyAsync(item => item.KitId == id))
-                return Conflict("Cannot delete a kit that is included in an order.");
-
-            _context.Kits.Remove(kit);
+            kit.IsAvailable = false;
+            kit.IsPublished = false;
+            kit.UpdatedAt = DateTime.UtcNow;
             await _context.SaveChangesAsync();
 
             await _activityLogService.LogAsync(
-                "Deleted Kit",
-                $"Deleted kit: {kit.Name}");
+                "Deactivated Kit",
+                $"Deactivated kit: {kit.Name}");
 
-            return Ok(new { message = "Kit deleted successfully." });
+            return Ok(
+                "Kit deactivated successfully. Existing orders and purchase requests were retained.");
         }
         [HttpPost("{id}/image")]
 [Consumes("multipart/form-data")]

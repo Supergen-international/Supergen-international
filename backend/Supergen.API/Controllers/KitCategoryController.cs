@@ -65,7 +65,8 @@ namespace Supergen.API.Controllers
             var category = new KitCategory
             {
                 Name = name,
-                Description = request.Description
+                Description = request.Description,
+                IsActive = request.IsActive ?? true
             };
 
             _context.KitCategories.Add(category);
@@ -99,6 +100,10 @@ namespace Supergen.API.Controllers
 
             category.Name = name;
             category.Description = request.Description;
+            if (request.IsActive.HasValue)
+            {
+                category.IsActive = request.IsActive.Value;
+            }
 
             await _context.SaveChangesAsync();
 

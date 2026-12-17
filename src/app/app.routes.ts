@@ -36,23 +36,26 @@ export const routes: Routes = [
         redirectTo: 'dashboard',
         pathMatch: 'full'
       },
-       {
-      path: 'scholarships',
-      component: Scholarships
-    },
-       {
+      {
+         path: 'scholarships',
+         component: Scholarships
+      },
+      {
          path: 'applications',
          component: Applications
-       },
-       {
+      },
+      {
          path: 'kits',
          component: Kits
-       },
-        { path: 'international-relations', component: AdminInternationalRelations },
-        {
-  path: 'competitions',
-  component: Competitions
-},
+      },
+      {
+         path: 'international-relations',
+         component: AdminInternationalRelations
+      },
+      {
+         path: 'competitions',
+         component: Competitions
+      },
     ]
   },
   {
