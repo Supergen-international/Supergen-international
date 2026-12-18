@@ -21,6 +21,8 @@ import { InternationalRelations as AdminInternationalRelations } from './pages/a
 import { Teams } from './pages/admin/teams/teams';
 import { ActivityLogs } from './pages/admin/activity-logs/activity-logs';
 import { Candidates } from './pages/admin/candidates/candidates';
+import { AdminOrders } from './pages/admin/orders/orders';
+import { Sponsorships } from './pages/admin/sponsorships/sponsorships';
 
 export const routes: Routes = [
   {
@@ -70,6 +72,8 @@ export const routes: Routes = [
         component: ActivityLogs
       },
       { path: 'candidates', component: Candidates },
+      { path: 'orders', component: AdminOrders },
+      { path: 'sponsorships', component: Sponsorships },
     ]
   },
   {

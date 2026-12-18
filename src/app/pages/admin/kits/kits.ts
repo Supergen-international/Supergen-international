@@ -116,9 +116,13 @@ export class Kits implements OnInit, OnDestroy {
   return this.kits.filter(kit => kit.isPublished).length;
 }
 
+  get activeKitCount(): number {
+    return this.kits.filter(kit => kit.isAvailable).length;
+  }
+
   get visibleKits(): Kit[] {
     return this.showUnavailableKits
-      ? this.kits
+      ? this.kits.filter(kit => !kit.isAvailable)
       : this.kits.filter(kit => kit.isAvailable);
   }
 
@@ -259,10 +263,10 @@ saveKit(): void {
   this.clearMessages();
 
   const request = editingKitId
-    ? this.http.put(`${this.kitUrl}/${editingKitId}`, payload, {
+    ? this.http.put<Kit>(`${this.kitUrl}/${editingKitId}`, payload, {
         withCredentials: true
       })
-    : this.http.post(this.kitUrl, payload, {
+    : this.http.post<Kit>(this.kitUrl, payload, {
         withCredentials: true
       });
 
@@ -273,16 +277,38 @@ saveKit(): void {
       this.cdr.markForCheck();
     })
   ).subscribe({
-    next: () => {
+    next: (savedKit: Kit) => {
+      this.saving = false;
       this.successMessage = editingKitId
         ? 'Kit updated successfully.'
         : 'Kit created successfully.';
 
+      const categoryName = this.categories.find(
+        category => category.id === Number(this.kitForm.categoryId)
+      )?.name ?? '';
+      const localKit: Kit = {
+        ...savedKit,
+        categoryName: savedKit.categoryName || categoryName,
+        imagePath: savedKit.imagePath ?? null,
+        updatedAt: savedKit.updatedAt ?? new Date().toISOString()
+      };
+
+      if (editingKitId) {
+        this.kits = this.kits.map(kit => kit.id === editingKitId ? {
+          ...kit,
+          ...localKit,
+          categoryName: localKit.categoryName || kit.categoryName,
+          imagePath: localKit.imagePath ?? kit.imagePath
+        } : kit);
+      } else {
+        this.kits = [localKit, ...this.kits];
+      }
+
       this.cancelKitForm();
-      this.loadKits();
       this.cdr.detectChanges();
     },
     error: error => {
+      this.saving = false;
       this.errorMessage = this.getError(error);
       this.cdr.markForCheck();
     }

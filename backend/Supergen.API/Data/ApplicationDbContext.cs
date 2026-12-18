@@ -20,6 +20,7 @@ namespace Supergen.API.Data
         public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
         public DbSet<Scholarship> Scholarships => Set<Scholarship>();
         public DbSet<InternationalPartner> InternationalPartners => Set<InternationalPartner>();
+        public DbSet<Sponsorship> Sponsorships => Set<Sponsorship>();
 
         public DbSet<Competition> Competitions { get; set; }
         public DbSet<Team> Teams { get; set; }

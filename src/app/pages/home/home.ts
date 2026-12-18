@@ -57,6 +57,15 @@ interface PublicPartner {
   websiteUrl: string | null;
 }
 
+interface PublicSponsorship {
+  id: number;
+  sponsorName: string;
+  sponsorshipType: string;
+  description: string;
+  websiteUrl: string | null;
+  logoPath: string | null;
+}
+
 interface PublicCompetition {
   id: number;
   name: string;
@@ -94,7 +103,10 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   readonly revealEnabled = signal(false);
   scholarships: PublicScholarship[] = [];
   partners: PublicPartner[] = [];
+  sponsorships: PublicSponsorship[] = [];
   competitions: PublicCompetition[] = [];
+  competitionsLoading = true;
+  competitionsError = false;
   scholarshipsLoading = true;
   partnersLoading = true;
   scholarshipsError = false;
@@ -109,6 +121,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       this.publicContentTimer = setInterval(() => this.refreshPublicContent(), 10000);
       this.competitionEventSource = new EventSource('http://localhost:5088/api/catalog/updates');
       this.competitionEventSource.addEventListener('competition-changed', () => this.refreshCompetitions());
+      this.competitionEventSource.addEventListener('sponsorship-changed', () => this.refreshSponsorships());
     }
   }
 
@@ -141,13 +154,29 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
           this.partnersError = true;
         }
       });
+
+    this.refreshSponsorships(cacheBust);
+  }
+
+  private refreshSponsorships(cacheBust = Date.now()): void {
+    this.http.get<PublicSponsorship[]>(`http://localhost:5088/api/sponsorships?t=${cacheBust}`)
+      .subscribe({ next: sponsorships => this.sponsorships = sponsorships,
+        error: error => console.error('Public sponsorships could not be loaded:', error) });
   }
 
   private refreshCompetitions(cacheBust = Date.now()): void {
     this.http.get<PublicCompetition[]>(`http://localhost:5088/api/competitions?t=${cacheBust}`)
       .subscribe({
-        next: competitions => this.competitions = competitions,
-        error: error => console.error('Public competitions could not be loaded:', error)
+        next: competitions => {
+          this.competitions = competitions;
+          this.competitionsLoading = false;
+          this.competitionsError = false;
+        },
+        error: error => {
+          console.error('Public competitions could not be loaded:', error);
+          this.competitionsLoading = false;
+          this.competitionsError = this.competitions.length === 0;
+        }
       });
   }
 

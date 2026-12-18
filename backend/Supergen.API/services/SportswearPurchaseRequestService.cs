@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Supergen.API.Data;
 using Supergen.API.Models;
 using Supergen.API.Models.DTOs;
+using Supergen.API.Services;
 
 namespace Supergen.API.Services
 {
@@ -10,10 +11,17 @@ namespace Supergen.API.Services
         : ISportswearPurchaseRequestService
     {
         private readonly ApplicationDbContext _context;
+        private readonly ActivityLogService _activityLogService;
+        private readonly CatalogChangeNotifier _catalogChangeNotifier;
 
-        public SportswearPurchaseRequestService(ApplicationDbContext context)
+        public SportswearPurchaseRequestService(
+            ApplicationDbContext context,
+            ActivityLogService activityLogService,
+            CatalogChangeNotifier catalogChangeNotifier)
         {
             _context = context;
+            _activityLogService = activityLogService;
+            _catalogChangeNotifier = catalogChangeNotifier;
         }
 
         public async Task<SportswearPurchaseRequestResponse> CreateAsync(
@@ -28,7 +36,7 @@ namespace Supergen.API.Services
                     kit.IsPublished &&
                     kit.Category != null &&
                     kit.Category.IsActive)
-                .Select(kit => new { kit.Id })
+                .Select(kit => new { kit.Id, kit.Name })
                 .FirstOrDefaultAsync(cancellationToken);
 
             if (product is null)
@@ -54,6 +62,11 @@ namespace Supergen.API.Services
 
             _context.SportswearPurchaseRequests.Add(purchaseRequest);
             await _context.SaveChangesAsync(cancellationToken);
+
+            await _activityLogService.LogPublicEventAsync(
+                "New Kit Order",
+                $"{purchaseRequest.CustomerName} requested {purchaseRequest.Quantity} × {product.Name} kit(s).");
+            _catalogChangeNotifier.NotifyOrderChanged();
 
             return new SportswearPurchaseRequestResponse(
                 purchaseRequest.Id,
@@ -82,6 +95,40 @@ namespace Supergen.API.Services
                 .FirstOrDefaultAsync(request => request.Id == id, cancellationToken);
 
             return request is null ? null : MapAdminRequest(request);
+        }
+
+        public async Task<AdminSportswearPurchaseRequestResponse?> UpdateAsync(
+            int id,
+            UpdateSportswearPurchaseRequest request,
+            CancellationToken cancellationToken)
+        {
+            var purchaseRequest = await _context.SportswearPurchaseRequests
+                .Include(item => item.Kit)
+                .FirstOrDefaultAsync(item => item.Id == id, cancellationToken);
+
+            if (purchaseRequest is null) return null;
+
+            var status = request.Status?.Trim() ?? string.Empty;
+            status = status.Length == 0
+                ? "Pending"
+                : char.ToUpperInvariant(status[0]) + status[1..].ToLowerInvariant();
+            if (status is not ("Pending" or "Approved" or "Rejected"))
+                throw new ValidationException("Order status must be Pending, Approved, or Rejected.");
+            if (request.Quantity < 1 || request.Quantity > 10000)
+                throw new ValidationException("Quantity must be between 1 and 10,000.");
+
+            purchaseRequest.Status = status;
+            purchaseRequest.Organization = CleanOptional(request.Organization) ?? string.Empty;
+            purchaseRequest.Quantity = request.Quantity;
+            purchaseRequest.PreferredSize = CleanOptional(request.PreferredSize) ?? string.Empty;
+            purchaseRequest.AdditionalRequirements = CleanOptional(request.AdditionalRequirements) ?? string.Empty;
+            await _context.SaveChangesAsync(cancellationToken);
+            await _activityLogService.LogAsync(
+                "Updated Kit Order",
+                $"Order #{purchaseRequest.Id} was updated to {status}.",
+                cancellationToken);
+            _catalogChangeNotifier.NotifyOrderChanged();
+            return MapAdminRequest(purchaseRequest);
         }
 
         private IQueryable<SportswearPurchaseRequest> GetRequestsQuery()

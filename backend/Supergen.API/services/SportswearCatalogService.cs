@@ -80,6 +80,7 @@ namespace Supergen.API.Services
                 product.Name,
                 product.Description,
                 product.ImagePath ?? string.Empty,
+                product.ImagePath ?? string.Empty,
                 product.CategoryId,
                 product.Category!.Name,
                 true);

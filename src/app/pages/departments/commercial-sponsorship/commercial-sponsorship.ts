@@ -1,28 +1,43 @@
-
-import { Component, signal } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+interface PublicSponsorship {
+  id: number; sponsorName: string; sponsorshipType: string; description: string;
+  websiteUrl: string | null; logoPath: string | null;
+}
+
 @Component({
-  selector: 'app-commercial-sponsorship',
-  standalone: true,
-  imports: [FormsModule, RouterLink],
-  templateUrl: './commercial-sponsorship.html',
+  selector: 'app-commercial-sponsorship', standalone: true,
+  imports: [CommonModule, RouterLink], templateUrl: './commercial-sponsorship.html',
   styleUrl: './commercial-sponsorship.css'
 })
-export class CommercialSponsorship {
-  readonly submitted = signal(false);
+export class CommercialSponsorship implements OnInit, OnDestroy {
+  private readonly http = inject(HttpClient);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private eventSource?: EventSource;
+  private timer?: ReturnType<typeof setInterval>;
+  sponsorships: PublicSponsorship[] = [];
 
-  submitEnquiry(form: NgForm): void {
-    if (form.invalid) {
-      form.control.markAllAsTouched();
-      return;
-    }
+  ngOnInit(): void {
+    this.loadSponsorships();
+    this.eventSource = new EventSource('http://localhost:5088/api/catalog/updates');
+    this.eventSource.addEventListener('sponsorship-changed', () => this.loadSponsorships());
+    this.timer = setInterval(() => this.loadSponsorships(), 3000);
+  }
 
-    // Frontend demonstration until the backend enquiry API is connected.
-    console.log('Commercial and Sponsorship enquiry:', form.value);
+  ngOnDestroy(): void {
+    this.eventSource?.close();
+    if (this.timer) clearInterval(this.timer);
+  }
 
-    this.submitted.set(true);
-    form.resetForm();
+  private loadSponsorships(): void {
+    this.http.get<PublicSponsorship[]>('http://localhost:5088/api/sponsorships', {
+      params: { _t: Date.now().toString() }
+    }).subscribe({
+      next: items => { this.sponsorships = items; this.cdr.markForCheck(); },
+      error: error => console.error('Public sponsorships could not be loaded:', error)
+    });
   }
 }

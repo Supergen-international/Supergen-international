@@ -24,7 +24,7 @@
   <section class="stats">
     <div class="stat-card">
       <span>Total Kits</span>
-      <strong>{{ kits.length }}</strong>
+      <strong>{{ activeKitCount }}</strong>
     </div>
 
     <div class="stat-card">
@@ -140,14 +140,14 @@
       <h2>Sports Kits & Equipment</h2>
       <label class="catalog-filter">
         <input type="checkbox" [(ngModel)]="showUnavailableKits">
-        Show removed kits
+        Show removed kits only
       </label>
     </div>
 
     <p *ngIf="loading">Loading kits...</p>
 
     <div class="empty-state" *ngIf="!loading && visibleKits.length === 0">
-      {{ showUnavailableKits ? 'No kits have been added yet.' : 'No active kits. Enable “Show removed kits” to view unavailable items.' }}
+      {{ showUnavailableKits ? 'No removed kits.' : 'No active kits. Enable “Show removed kits only” to view removed items.' }}
     </div>
 
     <div class="table-wrapper" *ngIf="!loading && visibleKits.length > 0">

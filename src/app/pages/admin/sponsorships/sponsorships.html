@@ -1,0 +1,15 @@
+﻿<section class="sponsors-admin">
+  <header class="head"><div><span>COMMERCIAL OPERATIONS</span><h1>Sponsorship Management</h1><p>Create and manage sponsors displayed on the public pages.</p></div><button class="primary" (click)="create()">+ Add Sponsorship</button></header>
+  <div class="notice error" *ngIf="error">{{ error }}</div><div class="notice success" *ngIf="success">{{ success }}</div>
+  <section class="editor" *ngIf="showForm"><h2>{{ editingId ? 'Edit Sponsorship' : 'Add Sponsorship' }}</h2>
+    <form (ngSubmit)="save()"><div class="fields">
+      <label>Sponsor name *<input name="sponsorName" [(ngModel)]="form.sponsorName" required maxlength="150"></label>
+      <label>Sponsorship type *<input name="sponsorshipType" [(ngModel)]="form.sponsorshipType" required maxlength="150" placeholder="Official kit partner"></label>
+      <label>Website<input name="websiteUrl" type="url" [(ngModel)]="form.websiteUrl" placeholder="https://example.com"></label>
+      <label class="wide">Description *<textarea name="description" [(ngModel)]="form.description" required maxlength="2000" rows="4"></textarea></label>
+      <label class="check"><input type="checkbox" name="isPublished" [(ngModel)]="form.isPublished"> Publish on website</label>
+    </div><div class="actions"><button type="button" class="secondary" (click)="cancel()">Cancel</button><button class="primary" [disabled]="saving">{{ saving ? 'Saving…' : editingId ? 'Save changes' : 'Create sponsorship' }}</button></div></form>
+  </section>
+  <p class="state" *ngIf="loading">Loading sponsorships…</p><p class="state" *ngIf="!loading && items.length === 0">No sponsorships yet. Add one to feature it on the website.</p>
+  <div class="cards" *ngIf="!loading && items.length"><article class="card" *ngFor="let item of items"><div class="card-head"><span>{{ item.sponsorshipType }}</span><b [class.unpublished]="!item.isPublished">{{ item.isPublished ? 'Published' : 'Draft' }}</b></div><h2>{{ item.sponsorName }}</h2><p>{{ item.description }}</p><a *ngIf="item.websiteUrl" [href]="item.websiteUrl" target="_blank" rel="noopener noreferrer">{{ item.websiteUrl }}</a><footer><small>{{ item.createdAt | date:'mediumDate' }}</small><div><button class="secondary" (click)="edit(item)">Edit</button><button class="danger" (click)="delete(item)">Delete</button></div></footer></article></div>
+</section>

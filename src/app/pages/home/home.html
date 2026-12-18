@@ -217,21 +217,31 @@
     <div class="section-shell">
       <div class="featured-competitions-heading reveal">
         <div>
-          <span class="section-label label-red">THE COMPETITION ARENA</span>
-          <h2>THE NEXT BIG KICKOFF</h2>
-          <p>Discover tournaments and football events announced by Supergen.</p>
+          <span class="section-label label-red">COMPETITIONS &amp; GAMES</span>
+          <h2>Where the next game begins</h2>
+          <p>Explore upcoming tournaments and football events from the SUPERGEN community.</p>
         </div>
         <a href="/departments/friendly-games-events-competitions#competitions" class="all-competitions-link">
           Explore all competitions <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <div class="featured-competition-empty" *ngIf="competitions.length === 0">
+      <div class="featured-competition-empty loading" *ngIf="competitionsLoading" role="status">
+        <span class="competition-state-icon" aria-hidden="true"></span>
+        <div><strong>Finding the next kickoff</strong><p>Loading the latest competitions and games…</p></div>
+      </div>
+
+      <div class="featured-competition-empty" *ngIf="!competitionsLoading && competitionsError">
+        <span class="competition-state-icon" aria-hidden="true"></span>
+        <div><strong>Competition updates are temporarily unavailable.</strong><p>Please visit the competitions page again shortly.</p></div>
+      </div>
+
+      <div class="featured-competition-empty" *ngIf="!competitionsLoading && !competitionsError && competitions.length === 0">
         <span aria-hidden="true">⚽</span>
         <div><strong>The fixture board is warming up.</strong><p>New competitions will appear here as soon as they’re announced.</p></div>
       </div>
 
-      <div class="featured-competitions-grid" *ngIf="competitions.length > 0">
+      <div class="featured-competitions-grid" *ngIf="!competitionsLoading && !competitionsError && competitions.length > 0">
         <article class="featured-competition-card" *ngFor="let competition of competitions | slice:0:3; let i = index">
           <div class="featured-competition-banner" [class]="'featured-competition-banner tone-' + (i % 3)">
             <span class="featured-competition-ball" aria-hidden="true">⚽</span>
@@ -284,6 +294,31 @@
             <span *ngIf="!scholarship.deadline">Applications currently open</span>
             <button type="button" class="opportunity-button" (click)="applyForScholarship(scholarship.id)">Apply now <span aria-hidden="true">→</span></button>
           </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Published sponsorships -->
+  <section class="sponsors-section" id="sponsorships">
+    <div class="section-shell">
+      <div class="section-heading reveal">
+        <span class="section-label label-yellow">POWERING THE GAME</span>
+        <h2>Our Sponsorships</h2>
+        <div class="tricolour-line center-line" aria-hidden="true"><span class="bg-green"></span><span class="bg-yellow"></span><span class="bg-red"></span></div>
+        <p>Meet the organisations helping us create lasting opportunities through football.</p>
+      </div>
+      <p class="sponsors-empty" *ngIf="sponsorships.length === 0">Our sponsorship partners will be announced here soon.</p>
+      <div class="sponsors-grid">
+        <article class="sponsor-card" *ngFor="let sponsor of sponsorships">
+          <div class="sponsor-card-top">
+            <div class="sponsor-mark" aria-hidden="true">{{ sponsor.sponsorName.slice(0, 2).toUpperCase() }}</div>
+            <span class="sponsor-endorsement">Official partner</span>
+          </div>
+          <span class="sponsor-type">{{ sponsor.sponsorshipType }}</span>
+          <h3>{{ sponsor.sponsorName }}</h3>
+          <p>{{ sponsor.description }}</p>
+          <a *ngIf="sponsor.websiteUrl" [href]="sponsor.websiteUrl" target="_blank" rel="noopener noreferrer">Visit sponsor ↗</a>
         </article>
       </div>
     </div>

@@ -13,6 +13,7 @@ namespace Supergen.API.Models.DTOs
         string Name,
         string Description,
         string ImageUrl,
+        string ImagePath,
         int CategoryId,
         string CategoryName,
         bool IsActive);

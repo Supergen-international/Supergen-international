@@ -99,6 +99,33 @@
   </div>
 </section>
 
+<!-- ADMIN MANAGED INTERNATIONAL PARTNERS -->
+<section class="partners-section" id="partners">
+  <div class="section-heading">
+    <span class="section-label">GLOBAL NETWORK</span>
+    <h2>International Relations Added by SUPERGEN</h2>
+    <p>Explore the clubs, organisations and partners in our growing international network.</p>
+  </div>
+  <p class="partner-state" *ngIf="partnersLoading" role="status">Loading our international network...</p>
+  <p class="partner-state error" *ngIf="!partnersLoading && partnersError" role="alert">Our partner network is temporarily unavailable.</p>
+  <p class="partner-state" *ngIf="!partnersLoading && !partnersError && partners.length === 0">New international relations will appear here soon.</p>
+  <div class="partner-grid" *ngIf="!partnersLoading && !partnersError && partners.length > 0">
+    <article class="partner-card" *ngFor="let partner of partners">
+      <div class="partner-logo" [class.has-logo]="partner.logoPath">
+        <img *ngIf="partner.logoPath" [src]="partnerLogoUrl(partner.logoPath)" [alt]="partner.organizationName + ' logo'">
+        <span *ngIf="!partner.logoPath" aria-hidden="true">{{ partner.organizationName.charAt(0) }}</span>
+      </div>
+      <div class="partner-content">
+        <span class="partner-type">{{ partner.partnershipType }}</span>
+        <h3>{{ partner.organizationName }}</h3>
+        <span class="partner-country">{{ partner.country }}</span>
+        <p>{{ partner.description }}</p>
+        <a *ngIf="partner.websiteUrl" [href]="partner.websiteUrl" target="_blank" rel="noopener noreferrer">Visit partner ?</a>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- ACTIVITIES -->
 <section class="activities-section">
   <div class="section-heading">
@@ -137,162 +164,5 @@
         connect and develop international relationships.
       </p>
     </article>
-  </div>
-</section>
-
-<!-- CONTACT / ENQUIRY -->
-<section class="contact-section" id="contact">
-  <div class="contact-container">
-    <div class="contact-info">
-      <span class="section-label">LET'S CONNECT</span>
-      <h2>Build International Football Connections With Us</h2>
-      <p>
-        Are you a football club, federation, organization or individual
-        interested in international collaboration? Send us an enquiry
-        and let's explore opportunities together.
-      </p>
-
-      <div class="contact-highlight">
-        <span>🌍</span>
-        <div>
-          <h3>Global Connections</h3>
-          <p>Building relationships beyond borders.</p>
-        </div>
-      </div>
-
-      <div class="contact-highlight">
-        <span>🤝</span>
-        <div>
-          <h3>Meaningful Partnerships</h3>
-          <p>Creating opportunities through cooperation.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="contact-form-wrapper">
-      @if (!submitted()) {
-        <form #enquiryForm="ngForm" (ngSubmit)="submitEnquiry(enquiryForm)">
-          <h3>International Partnership Enquiry</h3>
-          <p class="form-description">
-            Tell us a little about your interest in working with SUPERGEN.
-          </p>
-
-          <div class="form-group">
-            <label for="fullName">Full Name *</label>
-            <input
-              type="text"
-              id="fullName"
-              name="fullName"
-              ngModel
-              required
-              placeholder="Enter your full name"
-              #fullName="ngModel"
-            />
-            @if (fullName.invalid && fullName.touched) {
-              <small>Please enter your full name.</small>
-            }
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                ngModel
-                required
-                email
-                placeholder="Enter your email"
-                #email="ngModel"
-              />
-              @if (email.invalid && email.touched) {
-                <small>Please enter a valid email.</small>
-              }
-            </div>
-
-            <div class="form-group">
-              <label for="phone">Phone Number</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                ngModel
-                placeholder="Enter phone number"
-              />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="organization">Club / Organization</label>
-            <input
-              type="text"
-              id="organization"
-              name="organization"
-              ngModel
-              placeholder="Enter your club or organization"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="enquiryType">Enquiry Type *</label>
-            <select
-              id="enquiryType"
-              name="enquiryType"
-              ngModel
-              required
-              #enquiryType="ngModel"
-            >
-              <option value="" disabled selected>Select enquiry type</option>
-              <option value="International Club Connections">International Club Connections</option>
-              <option value="Cross-Border Transfer Support">Cross-Border Transfer Support</option>
-              <option value="Federation Partnerships">Federation Partnerships</option>
-              <option value="Exchange and Trial Programmes">Exchange and Trial Programmes</option>
-              <option value="International Procedures Guidance">International Procedures Guidance</option>
-              <option value="Other">Other</option>
-            </select>
-            @if (enquiryType.invalid && enquiryType.touched) {
-              <small>Please select an enquiry type.</small>
-            }
-          </div>
-
-          <div class="form-group">
-            <label for="message">Your Message *</label>
-            <textarea
-              id="message"
-              name="message"
-              ngModel
-              required
-              rows="5"
-              placeholder="Tell us about your international enquiry..."
-              #message="ngModel"
-            ></textarea>
-            @if (message.invalid && message.touched) {
-              <small>Please enter your message.</small>
-            }
-          </div>
-
-          <button type="submit" class="submit-button">
-            <span class="ball-badge" aria-hidden="true">⚽</span>
-            Send Enquiry
-            <span>→</span>
-          </button>
-        </form>
-      } @else {
-        <div class="success-message">
-          <div class="success-icon">✓</div>
-          <h3>Thank You for Your Interest!</h3>
-          <p>
-            Your enquiry has been submitted in this demonstration.
-            Our international relations team will be ready to connect
-            once the enquiry system is integrated.
-          </p>
-          <button type="button" class="submit-button" (click)="submitted.set(false)">
-            <span class="ball-badge" aria-hidden="true">⚽</span>
-            Send Another Enquiry
-          </button>
-        </div>
-      }
-    </div>
   </div>
 </section>

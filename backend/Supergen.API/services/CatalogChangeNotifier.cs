@@ -20,6 +20,21 @@ namespace Supergen.API.Services
             Notify("competition-changed");
         }
 
+        public void NotifyOrderChanged()
+        {
+            Notify("order-changed");
+        }
+
+        public void NotifyPartnerChanged()
+        {
+            Notify("partner-changed");
+        }
+
+        public void NotifySponsorshipChanged()
+        {
+            Notify("sponsorship-changed");
+        }
+
         private void Notify(string name)
         {
             var change = new CatalogChangeEvent(

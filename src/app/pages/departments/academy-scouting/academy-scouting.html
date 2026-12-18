@@ -85,35 +85,6 @@
     </div>
   </section>
 
-  <!-- ADMIN-MANAGED KIT CATEGORIES -->
-  <section class="section kit-category-section">
-    <div class="section-heading">
-      <span class="section-label">ACADEMY EQUIPMENT</span>
-      <h2>Explore Kit <span>Categories</span></h2>
-      <p>Browse the equipment categories currently available from Supergen.</p>
-    </div>
-
-    <p class="scholarship-message" *ngIf="kitCategoriesLoading" role="status">
-      Loading kit categories...
-    </p>
-    <p class="scholarship-message scholarship-error" *ngIf="kitCategoriesError" role="alert">
-      {{ kitCategoriesError }}
-    </p>
-    <p class="scholarship-message" *ngIf="!kitCategoriesLoading && !kitCategoriesError && kitCategories.length === 0">
-      New kit categories will appear here soon.
-    </p>
-
-    <div class="kit-category-grid" *ngIf="!kitCategoriesLoading && kitCategories.length > 0">
-      <article class="kit-category-card" *ngFor="let category of kitCategories">
-        <span class="kit-category-mark" aria-hidden="true">⚽</span>
-        <h3>{{ category.name }}</h3>
-        <p>{{ category.description || 'Browse kits and equipment in this category.' }}</p>
-        <a routerLink="/departments/sportswear-equipment" fragment="products">
-          Browse kits <span aria-hidden="true">→</span>
-        </a>
-      </article>
-    </div>
-  </section>
 
   <!-- OPEN SCHOLARSHIPS -->
   <section class="section scholarship-section">

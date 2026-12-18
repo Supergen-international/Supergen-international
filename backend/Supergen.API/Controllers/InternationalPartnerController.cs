@@ -18,15 +18,18 @@ namespace Supergen.API.Controllers
         private readonly ApplicationDbContext _context;
         private readonly ActivityLogService _activityLogService;
         private readonly IWebHostEnvironment _environment;
+        private readonly CatalogChangeNotifier _catalogChangeNotifier;
 
         public InternationalPartnerController(
             ApplicationDbContext context,
             ActivityLogService activityLogService,
-             IWebHostEnvironment environment)
+             IWebHostEnvironment environment,
+             CatalogChangeNotifier catalogChangeNotifier)
         {
             _context = context;
             _activityLogService = activityLogService;
             _environment = environment;
+            _catalogChangeNotifier = catalogChangeNotifier;
 
         }
 
@@ -84,6 +87,7 @@ namespace Supergen.API.Controllers
 
             _context.InternationalPartners.Add(partner);
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyPartnerChanged();
 
             await _activityLogService.LogAsync(
                 "Created International Partner",
@@ -124,6 +128,7 @@ namespace Supergen.API.Controllers
             partner.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyPartnerChanged();
 
             await _activityLogService.LogAsync(
                 "Updated International Partner",
@@ -142,6 +147,7 @@ namespace Supergen.API.Controllers
 
             _context.InternationalPartners.Remove(partner);
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyPartnerChanged();
 
             await _activityLogService.LogAsync(
                 "Deleted International Partner",
@@ -201,6 +207,7 @@ public async Task<IActionResult> UploadLogo(int id, IFormFile file)
     partner.UpdatedAt = DateTime.UtcNow;
 
     await _context.SaveChangesAsync();
+    _catalogChangeNotifier.NotifyPartnerChanged();
 
     await _activityLogService.LogAsync(
         "Uploaded Partner Logo",
@@ -247,6 +254,7 @@ public async Task<IActionResult> DeleteLogo(int id)
     partner.UpdatedAt = DateTime.UtcNow;
 
     await _context.SaveChangesAsync();
+    _catalogChangeNotifier.NotifyPartnerChanged();
 
     await _activityLogService.LogAsync(
         "Deleted Partner Logo",

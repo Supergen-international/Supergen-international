@@ -1,0 +1,31 @@
+﻿<section class="orders-page">
+  <header class="page-header">
+    <div><span class="eyebrow">OPERATIONS</span><h1>Kit Orders</h1><p>New sportswear purchase requests appear here automatically.</p></div>
+    <span class="order-count">{{ orders.length }} orders</span>
+  </header>
+  <p class="state" *ngIf="loading">Loading orders...</p>
+  <p class="state error" *ngIf="!loading && error">{{ error }}</p>
+  <p class="state" *ngIf="!loading && !error && orders.length === 0">No kit orders have been received yet.</p>
+  <div class="order-list" *ngIf="!loading && !error && orders.length > 0">
+    <article class="order-card" *ngFor="let order of orders">
+      <div class="order-top"><strong>Order #{{ order.id }}</strong><span class="status" [class.approved]="order.status === 'Approved'" [class.rejected]="order.status === 'Rejected'">{{ order.status }}</span></div>
+      <h2>{{ order.productName }}</h2>
+      <p class="customer">{{ order.customerName }} · {{ order.email }} · {{ order.phone }}</p>
+      <div class="order-meta" *ngIf="editingId !== order.id"><span>Quantity: {{ order.quantity }}</span><span *ngIf="order.preferredSize">Size: {{ order.preferredSize }}</span><span *ngIf="order.organization">{{ order.organization }}</span><time>{{ order.createdAtUtc | date:'medium' }}</time></div>
+      <div class="edit-grid" *ngIf="editingId === order.id">
+        <label>Status<select [(ngModel)]="order.status"><option>Pending</option><option>Approved</option><option>Rejected</option></select></label>
+        <label>Quantity<input type="number" min="1" [(ngModel)]="order.quantity"></label>
+        <label>Club / Organisation<input [(ngModel)]="order.organization"></label>
+        <label>Preferred size<input [(ngModel)]="order.preferredSize"></label>
+      </div>
+      <p class="requirements" *ngIf="order.additionalRequirements">{{ order.additionalRequirements }}</p>
+      <div class="order-actions">
+        <button type="button" class="approve" *ngIf="editingId !== order.id && order.status === 'Pending'" (click)="order.status = 'Approved'; save(order)">Approve</button>
+        <button type="button" class="reject" *ngIf="editingId !== order.id && order.status === 'Pending'" (click)="order.status = 'Rejected'; save(order)">Reject</button>
+        <button type="button" class="edit" *ngIf="editingId !== order.id" (click)="startEdit(order)">Edit</button>
+        <button type="button" class="approve" *ngIf="editingId === order.id" [disabled]="savingId === order.id" (click)="save(order)">{{ savingId === order.id ? 'Saving...' : 'Save changes' }}</button>
+        <button type="button" class="edit" *ngIf="editingId === order.id" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </article>
+  </div>
+</section>

@@ -73,5 +73,15 @@ namespace Supergen.API.Controllers
 
             return Ok(request);
         }
+
+        [HttpPatch("{id:int}")]
+        public async Task<ActionResult<AdminSportswearPurchaseRequestResponse>> Update(
+            int id,
+            [FromBody] UpdateSportswearPurchaseRequest request,
+            CancellationToken cancellationToken)
+        {
+            var updated = await _requestService.UpdateAsync(id, request, cancellationToken);
+            return updated is null ? NotFound() : Ok(updated);
+        }
     }
 }

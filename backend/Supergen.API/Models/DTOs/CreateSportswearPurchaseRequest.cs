@@ -50,4 +50,11 @@ namespace Supergen.API.Models.DTOs
         string AdditionalRequirements,
         string Status,
         DateTimeOffset CreatedAtUtc);
+
+    public sealed record UpdateSportswearPurchaseRequest(
+        string Status,
+        string? Organization,
+        int Quantity,
+        string? PreferredSize,
+        string? AdditionalRequirements);
 }

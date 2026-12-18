@@ -46,12 +46,19 @@
 
     <div class="offering-grid" *ngIf="!isLoadingProducts() && categories.length > 0">
       <article class="offering-card" *ngFor="let category of categories; let i = index">
-        <div class="offering-image kit-image"><span>{{ i + 1 | number:'2.0-0' }}</span></div>
+        <div class="offering-image kit-image">
+          <img
+            *ngIf="categoryPreviewImage(category.name)"
+            [src]="categoryPreviewImage(category.name)"
+            [alt]="category.name + ' kit preview'"
+            (error)="hideBrokenPreview($event)">
+          <span *ngIf="!categoryPreviewImage(category.name)">{{ i + 1 | number:'2.0-0' }}</span>
+        </div>
         <div class="offering-content">
           <h3>{{ category.name }}</h3>
           <p>{{ category.description || 'Browse the kits available in this category.' }}</p>
           <p class="category-kit-count">{{ products[category.name]?.length || 0 }} kits available</p>
-          <button type="button" class="sg-btn" [disabled]="!products[category.name]?.length" (click)="startEnquiry(category.name)">
+          <button type="button" class="sg-btn" (click)="startEnquiry(category.name)">
             <span class="ball-badge" aria-hidden="true">&#9917;</span>
             View Kits <span class="sg-btn-arrow">&#8594;</span>
           </button>
@@ -108,7 +115,7 @@
         @if (currentStep() === 1 && !submitted()) {
           <div class="product-selection">
 
-            <p class="selection-instruction">
+            <p class="selection-instruction" *ngIf="products[selectedProduct()]?.length">
               Select one or more products. Each product can have
               its own quantity.
             </p>
@@ -290,7 +297,7 @@
               </label>
 
               <label>
-                Club / Organisation
+                Club / Organisation (Optional)
                 <input
                   type="text"
                   name="organisation"
@@ -312,7 +319,7 @@
             </div>
 
             <label class="full-field">
-              Additional Requirements
+              Additional Requirements (Optional)
               <textarea
                 name="message"
                 ngModel

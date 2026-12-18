@@ -1,5 +1,5 @@
 
-import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -17,7 +17,8 @@ interface ApiProduct {
   id: number;
   name: string;
   description: string;
-  imageUrl: string;
+  imageUrl?: string | null;
+  imagePath?: string | null;
   categoryId: number;
   isActive: boolean;
 }
@@ -55,8 +56,10 @@ interface PurchaseRequest {
 export class SportswearEquipment implements OnInit, OnDestroy {
 
   private readonly http = inject(HttpClient);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   private readonly apiUrl = 'http://localhost:5088/api';
+  private readonly serverUrl = 'http://localhost:5088';
 
   readonly selectedProduct = signal('');
 
@@ -74,12 +77,13 @@ export class SportswearEquipment implements OnInit, OnDestroy {
   categories: Category[] = [];
   private catalogRefreshTimer: ReturnType<typeof setInterval> | undefined;
   private catalogRequestInFlight = false;
+  private catalogRefreshPending = false;
   private catalogEventSource: EventSource | undefined;
 
   ngOnInit(): void {
     this.loadProducts();
     this.connectCatalogEvents();
-    this.catalogRefreshTimer = setInterval(() => this.loadProducts(true), 30000);
+    this.catalogRefreshTimer = setInterval(() => this.loadProducts(true), 3000);
   }
 
   ngOnDestroy(): void {
@@ -94,6 +98,12 @@ export class SportswearEquipment implements OnInit, OnDestroy {
   private connectCatalogEvents(): void {
     this.catalogEventSource = new EventSource(`${this.apiUrl}/catalog/updates`);
     this.catalogEventSource.addEventListener('catalog-changed', () => {
+      // Queue the refresh if the initial catalog request is still running.
+      // This prevents a save event from being lost during page startup.
+      if (this.catalogRequestInFlight) {
+        this.catalogRefreshPending = true;
+        return;
+      }
       this.loadProducts(true);
     });
   }
@@ -143,12 +153,18 @@ export class SportswearEquipment implements OnInit, OnDestroy {
               id: product.id,
               name: product.name,
               description: product.description,
-              image: this.productImageUrl(product.imageUrl)
+              image: this.productImageUrl(product.imageUrl || product.imagePath || '')
             });
           }
         });
 
         this.isLoadingProducts.set(false);
+        this.cdr.markForCheck();
+
+        if (this.catalogRefreshPending) {
+          this.catalogRefreshPending = false;
+          queueMicrotask(() => this.loadProducts(true));
+        }
 
       },
 
@@ -163,16 +179,31 @@ export class SportswearEquipment implements OnInit, OnDestroy {
         }
 
         this.isLoadingProducts.set(false);
+        this.cdr.markForCheck();
+        if (this.catalogRefreshPending) {
+          this.catalogRefreshPending = false;
+          queueMicrotask(() => this.loadProducts(true));
+        }
       }
     });
   }
 
   private productImageUrl(imageUrl: string): string {
+    if (!imageUrl) return '';
     if (/^https?:\/\//i.test(imageUrl)) {
       return imageUrl;
     }
 
-    return `${this.apiUrl}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+    const separator = imageUrl.includes('?') ? '&' : '?';
+    return `${this.serverUrl}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}${separator}v=${Date.now()}`;
+  }
+
+  hideBrokenPreview(event: Event): void {
+    (event.target as HTMLImageElement).style.display = 'none';
+  }
+
+  categoryPreviewImage(categoryName: string): string {
+    return this.products[categoryName]?.find(product => Boolean(product.image))?.image || '';
   }
 
   // Open the product selection modal

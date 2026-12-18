@@ -14,5 +14,9 @@ namespace Supergen.API.Services
         Task<AdminSportswearPurchaseRequestResponse?> GetByIdAsync(
             int id,
             CancellationToken cancellationToken);
+        Task<AdminSportswearPurchaseRequestResponse?> UpdateAsync(
+            int id,
+            UpdateSportswearPurchaseRequest request,
+            CancellationToken cancellationToken);
     }
 }
