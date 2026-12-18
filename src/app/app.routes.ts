@@ -19,6 +19,8 @@ import { Kits } from './pages/admin/kits/kits';
 import { Competitions } from './pages/admin/competitions/competitions';
 import { InternationalRelations as AdminInternationalRelations } from './pages/admin/international-relations/internationalrelations';
 import { Teams } from './pages/admin/teams/teams';
+import { ActivityLogs } from './pages/admin/activity-logs/activity-logs';
+import { Candidates } from './pages/admin/candidates/candidates';
 
 export const routes: Routes = [
   {
@@ -62,7 +64,12 @@ export const routes: Routes = [
       {
         path: 'competitions',
         component: Competitions
-      }
+      },
+      {
+        path: 'activity-logs',
+        component: ActivityLogs
+      },
+      { path: 'candidates', component: Candidates },
     ]
   },
   {

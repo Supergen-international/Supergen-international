@@ -1,15 +1,17 @@
 
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
   Component,
   ElementRef,
   OnDestroy,
+  OnInit,
   PLATFORM_ID,
   inject,
   signal
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { Footer } from '../../components/footer/footer';
 import { Navbar } from '../../components/navbar/navbar';
 
@@ -38,25 +40,100 @@ export interface CorporatePillar {
   accent: CorporateAccent;
 }
 
+interface PublicScholarship {
+  id: number;
+  title: string;
+  description: string;
+  deadline: string | null;
+}
+
+interface PublicPartner {
+  id: number;
+  organizationName: string;
+  country: string;
+  description: string;
+  partnershipType: string;
+  logoPath: string | null;
+  websiteUrl: string | null;
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [Navbar, Footer],
+  imports: [CommonModule, Navbar, Footer],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home implements AfterViewInit, OnDestroy {
+export class Home implements OnInit, AfterViewInit, OnDestroy {
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly router = inject(Router);
+  private readonly http = inject(HttpClient);
 
   private observer: IntersectionObserver | null = null;
   private pointerStartX: number | null = null;
   private rotationTimer: ReturnType<typeof setInterval> | null = null;
+  private publicContentTimer: ReturnType<typeof setInterval> | null = null;
   private rotationPaused = false;
 
   readonly activeDepartmentIndex = signal(0);
   readonly revealEnabled = signal(false);
+  scholarships: PublicScholarship[] = [];
+  partners: PublicPartner[] = [];
+  scholarshipsLoading = true;
+  partnersLoading = true;
+  scholarshipsError = false;
+  partnersError = false;
+
+  ngOnInit(): void {
+    this.refreshPublicContent();
+
+    // Keep an already open landing page current after an admin publishes a
+    // scholarship or partner in another tab.
+    if (isPlatformBrowser(this.platformId)) {
+      this.publicContentTimer = setInterval(() => this.refreshPublicContent(), 10000);
+    }
+  }
+
+  private refreshPublicContent(): void {
+    const cacheBust = Date.now();
+
+    this.http.get<PublicScholarship[]>(`http://localhost:5088/api/scholarships?t=${cacheBust}`)
+      .subscribe({
+        next: scholarships => {
+          this.scholarships = scholarships;
+          this.scholarshipsLoading = false;
+          this.scholarshipsError = false;
+        },
+        error: () => {
+          this.scholarshipsLoading = false;
+          this.scholarshipsError = true;
+        }
+      });
+
+    this.http.get<PublicPartner[]>(`http://localhost:5088/api/international-partners?t=${cacheBust}`)
+      .subscribe({
+        next: partners => {
+          this.partners = partners;
+          this.partnersLoading = false;
+          this.partnersError = false;
+        },
+        error: () => {
+          this.partnersLoading = false;
+          this.partnersError = true;
+        }
+      });
+  }
+
+  applyForScholarship(id: number): void {
+    this.router.navigate(['/departments/academy-scouting'], {
+      queryParams: { scholarshipId: id }
+    });
+  }
+
+  partnerLogoUrl(path: string | null): string {
+    return path ? `http://localhost:5088${path}` : '';
+  }
 
   readonly highlights: CorporateHighlight[] = [
     { value: '08', label: 'Specialised Departments', accent: 'green' },
@@ -214,6 +291,11 @@ export class Home implements AfterViewInit, OnDestroy {
     if (this.rotationTimer !== null) {
       clearInterval(this.rotationTimer);
       this.rotationTimer = null;
+    }
+
+    if (this.publicContentTimer !== null) {
+      clearInterval(this.publicContentTimer);
+      this.publicContentTimer = null;
     }
   }
 

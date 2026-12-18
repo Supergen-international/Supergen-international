@@ -9,6 +9,7 @@ import {
   signal
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 
 interface PublicScholarship {
   id: number;
@@ -89,6 +90,7 @@ interface ApplicationSubmissionResponse {
 export class AcademyScouting implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private readonly route = inject(ActivatedRoute);
 
   currentStep = signal(1);
   submitted = signal(false);
@@ -103,11 +105,20 @@ export class AcademyScouting implements OnInit {
   selectedVideoFile: File | null = null;
 
   ngOnInit(): void {
+    const requestedScholarshipId = Number(
+      this.route.snapshot.queryParamMap.get('scholarshipId')
+    );
+
     this.http.get<PublicScholarship[]>(
       'http://localhost:5088/api/scholarships'
     ).subscribe({
       next: (scholarships) => {
         this.scholarships = scholarships;
+        if (Number.isInteger(requestedScholarshipId) && requestedScholarshipId > 0 &&
+            scholarships.some(scholarship => scholarship.id === requestedScholarshipId)) {
+          this.application.scholarshipId = requestedScholarshipId;
+          queueMicrotask(() => this.scrollToApplication());
+        }
         this.scholarshipsLoading = false;
         this.changeDetectorRef.markForCheck();
       },

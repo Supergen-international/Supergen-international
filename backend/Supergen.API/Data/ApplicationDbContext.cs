@@ -44,9 +44,10 @@ namespace Supergen.API.Data
                 .IsUnique();
 
             // Candidate configuration
-            modelBuilder.Entity<Candidate>()
-                .HasIndex(c => c.Email)
-                .IsUnique();
+           modelBuilder.Entity<Candidate>()
+    .Property(c => c.Status)
+    .HasMaxLength(20)
+    .HasDefaultValue("Active");
 
             // Application configuration
             modelBuilder.Entity<Application>()

@@ -99,7 +99,10 @@ export class ScholarshipService {
     'http://localhost:5088/api/admin/applications';
 
   getScholarships(): Observable<Scholarship[]> {
-    return this.http.get<Scholarship[]>(this.scholarshipUrl);
+    return this.http.get<Scholarship[]>(this.scholarshipUrl, {
+      params: { _t: Date.now().toString() },
+      withCredentials: true
+    });
   }
 
   getScholarship(id: number): Observable<Scholarship> {
@@ -141,7 +144,10 @@ export class ScholarshipService {
   }
 
   getApplications(): Observable<Application[]> {
-    return this.http.get<Application[]>(this.applicationUrl);
+    return this.http.get<Application[]>(this.applicationUrl, {
+      params: { _t: Date.now().toString() },
+      withCredentials: true
+    });
   }
 
   approveApplication(id: number, notes: string): Observable<any> {

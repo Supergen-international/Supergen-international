@@ -212,6 +212,71 @@
     </div>
   </section>
 
+  <!-- Scholarship opportunities -->
+  <section class="opportunities-section" id="scholarships">
+    <div class="section-shell">
+      <div class="section-heading reveal">
+        <span class="section-label label-yellow">ACADEMY OPPORTUNITIES</span>
+        <h2>OPEN SCHOLARSHIPS</h2>
+        <div class="tricolour-line center-line" aria-hidden="true">
+          <span class="bg-green"></span><span class="bg-yellow"></span><span class="bg-red"></span>
+        </div>
+        <p>Find your pathway into the SUPERGEN academy and submit your application directly.</p>
+      </div>
+
+      <div class="opportunity-state" *ngIf="scholarshipsLoading">Loading current opportunities...</div>
+      <div class="opportunity-state" *ngIf="!scholarshipsLoading && scholarshipsError">Opportunities are temporarily unavailable.</div>
+      <div class="opportunity-state" *ngIf="!scholarshipsLoading && !scholarshipsError && scholarships.length === 0">New opportunities will appear here soon.</div>
+
+      <div class="opportunity-grid" *ngIf="!scholarshipsLoading && scholarships.length">
+        <article class="opportunity-card" *ngFor="let scholarship of scholarships">
+          <span class="opportunity-kicker">SCHOLARSHIP · OPEN</span>
+          <h3>{{ scholarship.title }}</h3>
+          <p>{{ scholarship.description }}</p>
+          <div class="opportunity-footer">
+            <span *ngIf="scholarship.deadline">Apply by {{ scholarship.deadline | date:'mediumDate' }}</span>
+            <span *ngIf="!scholarship.deadline">Applications currently open</span>
+            <button type="button" class="opportunity-button" (click)="applyForScholarship(scholarship.id)">Apply now <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- International partners -->
+  <section class="partners-section" id="international-partners">
+    <div class="section-shell">
+      <div class="section-heading reveal">
+        <span class="section-label label-green">GLOBAL NETWORK</span>
+        <h2>INTERNATIONAL RELATIONS</h2>
+        <div class="tricolour-line center-line" aria-hidden="true">
+          <span class="bg-green"></span><span class="bg-yellow"></span><span class="bg-red"></span>
+        </div>
+        <p>Trusted relationships connecting football communities, clubs and organisations across borders.</p>
+      </div>
+
+      <div class="opportunity-state" *ngIf="partnersLoading">Loading our international network...</div>
+      <div class="opportunity-state" *ngIf="!partnersLoading && partnersError">Our partner network is temporarily unavailable.</div>
+      <div class="opportunity-state" *ngIf="!partnersLoading && !partnersError && partners.length === 0">Our international network is growing. Check back soon.</div>
+
+      <div class="partners-grid" *ngIf="!partnersLoading && partners.length">
+        <article class="partner-card" *ngFor="let partner of partners">
+          <div class="partner-logo" [class.has-logo]="partner.logoPath">
+            <img *ngIf="partner.logoPath" [src]="partnerLogoUrl(partner.logoPath)" [alt]="partner.organizationName + ' logo'">
+            <span *ngIf="!partner.logoPath" aria-hidden="true">{{ partner.organizationName.charAt(0) }}</span>
+          </div>
+          <div class="partner-content">
+            <span class="partner-type">{{ partner.partnershipType }}</span>
+            <h3>{{ partner.organizationName }}</h3>
+            <span class="partner-country">{{ partner.country }}</span>
+            <p>{{ partner.description }}</p>
+            <a *ngIf="partner.websiteUrl" [href]="partner.websiteUrl" target="_blank" rel="noopener noreferrer" class="partner-link">Visit partner <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Partnership CTA Banner -->
   <section class="cta-section">
     <div class="section-shell">

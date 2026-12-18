@@ -220,6 +220,19 @@ namespace Supergen.API.Controllers
                 ? null
                 : adminNotes.Trim();
 
+            if (status == "Approved")
+            {
+                var candidate = await _context.Candidates
+                    .FirstOrDefaultAsync(
+                        c => c.Id == application.CandidateId,
+                        cancellationToken);
+
+                if (candidate is not null)
+                {
+                    candidate.Status = "Active";
+                }
+            }
+
             await _context.SaveChangesAsync(cancellationToken);
             await _activityLogService.LogAsync(
                 $"{status} Application",

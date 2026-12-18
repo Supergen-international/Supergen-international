@@ -202,14 +202,26 @@ ngOnDestroy(): void {
       this.changeDetectorRef.markForCheck();
     })
   ).subscribe({
-    next: () => {
+    next: (scholarship) => {
+      const savedScholarship = scholarship as Scholarship;
+      const existingIndex = this.scholarships.findIndex(
+        item => item.id === savedScholarship.id
+      );
+
+      if (existingIndex >= 0) {
+        this.scholarships = this.scholarships.map((item, index) =>
+          index === existingIndex ? savedScholarship : item
+        );
+      } else {
+        this.scholarships = [savedScholarship, ...this.scholarships];
+      }
+
       this.successMessage = this.editingId !== null
         ? 'Scholarship updated successfully.'
         : 'Scholarship saved successfully.';
 
       this.showForm = false;
       this.resetForm();
-      this.loadData();
       this.changeDetectorRef.markForCheck();
     },
     error: (error) => {
@@ -232,7 +244,7 @@ ngOnDestroy(): void {
       .subscribe({
         next: (response) => {
           this.successMessage = response.message;
-          this.loadData();
+          this.scholarships = this.scholarships.filter(item => item.id !== scholarship.id);
           this.changeDetectorRef.markForCheck();
         },
         error: (error) => {
@@ -255,7 +267,11 @@ ngOnDestroy(): void {
           ? 'Scholarship closed successfully.'
           : 'Scholarship opened successfully.';
 
-        this.loadData();
+        this.scholarships = this.scholarships.map(item =>
+          item.id === scholarship.id
+            ? { ...item, isOpen: !scholarship.isOpen }
+            : item
+        );
         this.changeDetectorRef.markForCheck();
       },
       error: (error) => {

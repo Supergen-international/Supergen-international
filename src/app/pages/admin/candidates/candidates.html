@@ -1,0 +1,681 @@
+
+<div class="candidates-page">
+
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">SUPERGEN ADMINISTRATION</p>
+      <h1>Candidate Management</h1>
+      <p>Only applicants with an approved application appear here.</p>
+    </div>
+
+    <div class="header-actions">
+      <button class="refresh-button" (click)="loadCandidates()">
+        Refresh Candidates
+      </button>
+
+    </div>
+  </div>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Statistics -->
+
+  <section class="stats">
+
+    <div class="stat-card">
+      <span>Total Candidates</span>
+      <strong>{{ candidates.length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Active</span>
+      <strong>{{ activeCount }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Inactive</span>
+      <strong>{{ inactiveCount }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Completed</span>
+      <strong>{{ completedCount }}</strong>
+    </div>
+
+  </section>
+
+  <!-- Add / Edit Candidate -->
+
+  <section class="content-section form-section" *ngIf="showForm">
+
+    <div class="section-header">
+      <div>
+        <h2>{{ editingCandidate ? 'Edit Candidate' : 'Add New Candidate' }}</h2>
+        <p>Enter the candidate's personal information.</p>
+      </div>
+
+      <button class="close-button" (click)="cancelForm()">
+        Close
+      </button>
+    </div>
+
+    <form (ngSubmit)="saveCandidate()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            type="text"
+            name="fullName"
+            [(ngModel)]="form.fullName"
+            placeholder="Enter full name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="form.email"
+            placeholder="Enter email address"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <input
+            id="phoneNumber"
+            type="text"
+            name="phoneNumber"
+            [(ngModel)]="form.phoneNumber"
+            placeholder="Enter phone number"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country</label>
+          <input
+            id="country"
+            type="text"
+            name="country"
+            [(ngModel)]="form.country"
+            placeholder="Enter country"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="candidateStatus">Candidate Status</label>
+          <select
+            id="candidateStatus"
+            name="status"
+            [(ngModel)]="form.status"
+            required>
+
+            <option *ngFor="let status of statusOptions" [value]="status">
+              {{ status }}
+            </option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancelForm()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-button"
+          [disabled]="saving">
+
+          {{ saving
+            ? 'Saving...'
+            : editingCandidate
+              ? 'Update Candidate'
+              : 'Add Candidate' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <!-- Candidate List -->
+
+  <section class="content-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Registered Candidates</h2>
+        <p>Registered Candidates shows applicants with approved applications only.</p>
+      </div>
+
+      <span class="count-badge">
+        {{ filteredCandidates.length }} Candidates
+      </span>
+    </div>
+
+    <div class="search-wrapper">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Search by name, email, country or status...">
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      Loading candidates...
+    </div>
+
+    <div class="empty-state"
+         *ngIf="!loading && candidates.length === 0">
+
+      <h3>No candidates found</h3>
+      <p>Applicants will appear here after their application status is Approved.</p>
+
+    </div>
+
+    <div class="empty-state"
+         *ngIf="!loading && candidates.length > 0 && filteredCandidates.length === 0">
+
+      <h3>No matching candidates</h3>
+      <p>Try searching with another name, email, country or status.</p>
+
+    </div>
+
+    <div class="table-wrapper"
+         *ngIf="!loading && filteredCandidates.length > 0">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Contact</th>
+            <th>Country</th>
+            <th>Applications</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let candidate of filteredCandidates">
+
+            <td>
+              <strong>{{ candidate.fullName }}</strong>
+              <small>ID: {{ candidate.id }}</small>
+            </td>
+
+            <td>
+              {{ candidate.email }}
+              <small>{{ candidate.phoneNumber }}</small>
+            </td>
+
+            <td>{{ candidate.country }}</td>
+
+            <td>{{ candidate.totalApplications }}</td>
+
+            <td>
+              <div class="status-control">
+
+                <select
+                  [ngModel]="statusDrafts[candidate.id]"
+                  (ngModelChange)="statusDrafts[candidate.id] = $event">
+
+                  <option *ngFor="let status of statusOptions" [value]="status">
+                    {{ status }}
+                  </option>
+
+                </select>
+
+                <button
+                  class="status-save-button"
+                  [disabled]="statusDrafts[candidate.id] === candidate.status"
+                  (click)="updateStatus(candidate)">
+                  Save
+                </button>
+
+              </div>
+            </td>
+
+            <td>{{ candidate.createdAt | date:'mediumDate' }}</td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  class="view-button"
+                  (click)="viewCandidate(candidate)">
+                  View
+                </button>
+
+                <button
+                  class="edit-button"
+                  (click)="editCandidate(candidate)">
+                  Edit
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+ 
+<!-- Candidate Details Modal -->
+
+<div class="modal-overlay"
+     *ngIf="showDetailsModal"
+     (click)="closeDetails()">
+
+  <div class="candidate-modal"
+       (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">SUPERGEN CANDIDATE PROFILE</p>
+        <h2>Candidate Details</h2>
+        <p *ngIf="selectedCandidate">
+          {{ selectedCandidate.fullName }}
+        </p>
+      </div>
+
+      <button class="close-button"
+              (click)="closeDetails()">
+        Close
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="loading" *ngIf="loadingDetails">
+        Loading candidate information...
+      </div>
+
+      <div class="message error"
+           *ngIf="detailsErrorMessage">
+        {{ detailsErrorMessage }}
+      </div>
+
+      <ng-container *ngIf="selectedCandidate as candidate">
+
+        <!-- Basic Information -->
+
+        <section class="detail-section">
+
+          <h3>Personal Information</h3>
+
+          <div class="details-grid">
+
+            <div>
+              <span>Full Name</span>
+              <strong>{{ candidate.fullName }}</strong>
+            </div>
+
+            <div>
+              <span>Email</span>
+              <strong>{{ candidate.email }}</strong>
+            </div>
+
+            <div>
+              <span>Phone Number</span>
+              <strong>{{ candidate.phoneNumber }}</strong>
+            </div>
+
+            <div>
+              <span>Country</span>
+              <strong>{{ candidate.country }}</strong>
+            </div>
+
+            <div>
+              <span>Candidate Status</span>
+              <strong class="detail-status">
+                {{ candidate.status }}
+              </strong>
+            </div>
+
+            <div>
+              <span>Date Registered</span>
+              <strong>{{ candidate.createdAt | date:'mediumDate' }}</strong>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Application Information -->
+
+        <ng-container *ngFor="let application of candidate.applications">
+
+          <section class="detail-section">
+
+            <h3>Application Information</h3>
+
+            <div class="details-grid">
+
+              <div>
+                <span>Application ID</span>
+                <strong>#{{ application.id }}</strong>
+              </div>
+
+              <div>
+                <span>Application Status</span>
+                <strong class="detail-status">
+                  {{ application.status }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Submission Date</span>
+                <strong>
+                  {{ application.submittedAt | date:'mediumDate' }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Scholarship</span>
+                <strong>
+                  {{ application.scholarship?.title || 'Not specified' }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Date of Birth</span>
+                <strong>
+                  {{ application.dateOfBirth
+                    ? (application.dateOfBirth | date:'mediumDate')
+                    : 'Not provided' }}
+                </strong>
+              </div>
+
+              <div>
+                <span>Gender</span>
+                <strong>{{ application.gender || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Nationality</span>
+                <strong>{{ application.nationality || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Country of Residence</span>
+                <strong>{{ application.countryOfResidence || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>City</span>
+                <strong>{{ application.city || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Home Address</span>
+                <strong>{{ application.homeAddress || 'Not provided' }}</strong>
+              </div>
+
+            </div>
+
+            <div class="notes-box">
+              <span>Admin Notes</span>
+              <p>{{ application.adminNotes || 'No admin notes.' }}</p>
+            </div>
+
+          </section>
+
+          <!-- Guardian Information -->
+
+          <section class="detail-section">
+
+            <h3>Guardian Information</h3>
+
+            <div class="details-grid">
+
+              <div>
+                <span>Guardian Name</span>
+                <strong>{{ application.guardianFullName || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Relationship</span>
+                <strong>{{ application.guardianRelationship || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Guardian Phone</span>
+                <strong>{{ application.guardianPhoneNumber || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Guardian Email</span>
+                <strong>{{ application.guardianEmailAddress || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Emergency Contact</span>
+                <strong>{{ application.emergencyContactNumber || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Guardian Consent</span>
+                <strong>{{ application.guardianConsent ? 'Yes' : 'No' }}</strong>
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- Football Profile -->
+
+          <section class="detail-section">
+
+            <h3>Football Profile</h3>
+
+            <div class="details-grid">
+
+              <div>
+                <span>Preferred Position</span>
+                <strong>{{ application.preferredPosition || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Secondary Position</span>
+                <strong>{{ application.secondaryPosition || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Preferred Foot</span>
+                <strong>{{ application.preferredFoot || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Current Club</span>
+                <strong>{{ application.currentClub || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Years of Experience</span>
+                <strong>{{ application.yearsOfExperience ?? 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Previous Clubs</span>
+                <strong>{{ application.previousClubs || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Previous Competitions</span>
+                <strong>{{ application.previousCompetitions || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Achievements</span>
+                <strong>{{ application.achievements || 'Not provided' }}</strong>
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- Physical Profile -->
+
+          <section class="detail-section">
+
+            <h3>Physical & Fitness Information</h3>
+
+            <div class="details-grid">
+
+              <div>
+                <span>Height</span>
+                <strong>{{ application.height ?? 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Weight</span>
+                <strong>{{ application.weight ?? 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Fitness Level</span>
+                <strong>{{ application.fitnessLevel || 'Not provided' }}</strong>
+              </div>
+
+              <div>
+                <span>Existing Injuries</span>
+                <strong>{{ application.existingInjuries || 'None reported' }}</strong>
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- Videos -->
+
+          <section class="detail-section">
+
+            <h3>Videos & Supporting Documents</h3>
+
+            <div class="document-item"
+                 *ngIf="application.highlightVideoUrl">
+              <div>
+                <strong>Highlight Video</strong>
+                <small>Applicant-provided video link</small>
+              </div>
+
+              <a [href]="application.highlightVideoUrl"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                View Video
+              </a>
+            </div>
+
+            <div class="document-item"
+                 *ngIf="application.video">
+              <div>
+                <strong>{{ application.video.fileName }}</strong>
+                <small>
+                  Uploaded {{ application.video.uploadedAt | date:'mediumDate' }}
+                </small>
+              </div>
+              <span>Uploaded Video</span>
+            </div>
+
+            <div *ngFor="let document of application.documents"
+                 class="document-item">
+
+              <div>
+                <strong>{{ document.documentType }}</strong>
+                <small>{{ document.originalFileName }}</small>
+              </div>
+
+              <span>{{ document.fileSize / 1024 | number:'1.0-0' }} KB</span>
+
+            </div>
+
+            <p *ngIf="!application.highlightVideoUrl &&
+                     !application.video &&
+                     application.documents.length === 0">
+              No supporting videos or documents available.
+            </p>
+
+          </section>
+
+          <!-- Agreements -->
+
+          <section class="detail-section">
+
+            <h3>Applicant Agreements & Consents</h3>
+
+            <div class="agreement-list">
+
+              <div>
+                <span>Information Accuracy</span>
+                <strong>{{ application.informationAccuracy ? 'Accepted' : 'Not accepted' }}</strong>
+              </div>
+
+              <div>
+                <span>Academy Rules</span>
+                <strong>{{ application.academyRulesAgreement ? 'Accepted' : 'Not accepted' }}</strong>
+              </div>
+
+              <div>
+                <span>Contact Permission</span>
+                <strong>{{ application.contactPermission ? 'Accepted' : 'Not accepted' }}</strong>
+              </div>
+
+              <div>
+                <span>Photography Consent</span>
+                <strong>{{ application.photographyConsent ? 'Accepted' : 'Not accepted' }}</strong>
+              </div>
+
+              <div>
+                <span>Privacy Policy</span>
+                <strong>{{ application.privacyPolicyAgreement ? 'Accepted' : 'Not accepted' }}</strong>
+              </div>
+
+            </div>
+
+          </section>
+
+        </ng-container>
+
+      </ng-container>
+
+    </div>
+
+    <div class="modal-footer">
+      <button class="close-button"
+              (click)="closeDetails()">
+        Close Details
+      </button>
+    </div>
+
+  </div>
+
+</div>

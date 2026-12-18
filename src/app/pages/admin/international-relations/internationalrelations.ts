@@ -70,7 +70,8 @@ export class InternationalRelations implements OnInit {
     this.loading = true;
 
     this.http.get<InternationalPartner[]>(this.apiUrl, {
-      withCredentials: true
+      withCredentials: true,
+      params: { _t: Date.now().toString() }
     }).pipe(
       timeout({ first: 15000 }),
       finalize(() => {
@@ -207,7 +208,8 @@ savePartner(): void {
       if (this.selectedLogo) {
         this.uploadLogoAfterSave(partnerId, isEditing);
       } else {
-        this.finishSave(isEditing);
+        this.upsertPartner(partner, isEditing);
+        this.finishSave(isEditing, false);
       }
     },
     error: error => {
@@ -257,7 +259,14 @@ private uploadLogoAfterSave(
   });
 }
 
-private finishSave(isEditing: boolean): void {
+private upsertPartner(partner: InternationalPartner, isEditing: boolean): void {
+  const index = this.partners.findIndex(item => item.id === partner.id);
+  this.partners = index >= 0
+    ? this.partners.map((item, itemIndex) => itemIndex === index ? partner : item)
+    : [partner, ...this.partners];
+}
+
+private finishSave(isEditing: boolean, reload = true): void {
   this.successMessage = isEditing
     ? 'International partner updated successfully.'
     : 'International partner created successfully.';
@@ -265,7 +274,9 @@ private finishSave(isEditing: boolean): void {
   this.saving = false;
 
   this.cancelForm();
-  this.loadPartners();
+  if (reload) {
+    this.loadPartners();
+  }
 
   this.cdr.detectChanges();
 }
