@@ -4,12 +4,14 @@ import { HttpClient } from '@angular/common/http';
 import {
   ChangeDetectorRef,
   Component,
+  OnDestroy,
   OnInit,
   inject,
   signal
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 interface PublicScholarship {
   id: number;
@@ -17,6 +19,13 @@ interface PublicScholarship {
   description: string;
   deadline: string | null;
   createdAt: string;
+}
+
+interface PublicKitCategory {
+  id: number;
+  name: string;
+  description: string;
+  isActive: boolean;
 }
 
 interface PlayerApplication {
@@ -83,11 +92,11 @@ interface ApplicationSubmissionResponse {
 @Component({
   selector: 'app-academy-scouting',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './academy-scouting.html',
   styleUrl: './academy-scouting.css'
 })
-export class AcademyScouting implements OnInit {
+export class AcademyScouting implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
   private readonly route = inject(ActivatedRoute);
@@ -100,6 +109,12 @@ export class AcademyScouting implements OnInit {
   scholarships: PublicScholarship[] = [];
   scholarshipsLoading = true;
   scholarshipsError = '';
+  kitCategories: PublicKitCategory[] = [];
+  kitCategoriesLoading = true;
+  kitCategoriesError = '';
+  private kitCategoryRefreshTimer: ReturnType<typeof setInterval> | undefined;
+  private kitCategoryRequestInFlight = false;
+  private catalogEventSource: EventSource | undefined;
 
   readonly totalSteps = 5;
   selectedVideoFile: File | null = null;
@@ -127,6 +142,56 @@ export class AcademyScouting implements OnInit {
         this.scholarshipsError =
           'Scholarship opportunities could not be loaded. Please try again later.';
         this.scholarshipsLoading = false;
+        this.changeDetectorRef.markForCheck();
+      }
+    });
+
+    this.loadKitCategories();
+    this.connectCatalogEvents();
+    this.kitCategoryRefreshTimer = setInterval(
+      () => this.loadKitCategories(true),
+      30000
+    );
+  }
+
+  ngOnDestroy(): void {
+    if (this.kitCategoryRefreshTimer) {
+      clearInterval(this.kitCategoryRefreshTimer);
+      this.kitCategoryRefreshTimer = undefined;
+    }
+    this.catalogEventSource?.close();
+    this.catalogEventSource = undefined;
+  }
+
+  private connectCatalogEvents(): void {
+    this.catalogEventSource = new EventSource('http://localhost:5088/api/catalog/updates');
+    this.catalogEventSource.addEventListener('catalog-changed', () => {
+      this.loadKitCategories(true);
+    });
+  }
+
+  private loadKitCategories(silent = false): void {
+    if (this.kitCategoryRequestInFlight) return;
+    this.kitCategoryRequestInFlight = true;
+
+    this.http.get<PublicKitCategory[]>(
+      'http://localhost:5088/api/categories',
+      { params: { _t: Date.now().toString() } }
+    ).subscribe({
+      next: categories => {
+        this.kitCategoryRequestInFlight = false;
+        this.kitCategories = categories.filter(category => category.isActive);
+        this.kitCategoriesError = '';
+        this.kitCategoriesLoading = false;
+        this.changeDetectorRef.markForCheck();
+      },
+      error: error => {
+        this.kitCategoryRequestInFlight = false;
+        console.error('Public kit categories could not be loaded:', error);
+        if (!silent || this.kitCategories.length === 0) {
+          this.kitCategoriesError = 'Kit categories are temporarily unavailable.';
+        }
+        this.kitCategoriesLoading = false;
         this.changeDetectorRef.markForCheck();
       }
     });

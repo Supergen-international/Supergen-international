@@ -31,15 +31,18 @@ namespace Supergen.API.Services
         private readonly ApplicationDbContext _context;
         private readonly string _contentRootPath;
         private readonly ILogger<ApplicationSubmissionService> _logger;
+        private readonly ActivityLogService _activityLogService;
 
         public ApplicationSubmissionService(
             ApplicationDbContext context,
             IWebHostEnvironment environment,
-            ILogger<ApplicationSubmissionService> logger)
+            ILogger<ApplicationSubmissionService> logger,
+            ActivityLogService activityLogService)
         {
             _context = context;
             _contentRootPath = environment.ContentRootPath;
             _logger = logger;
+            _activityLogService = activityLogService;
         }
 
         public async Task<ApplicationSubmissionResponse> SubmitAsync(
@@ -162,6 +165,11 @@ namespace Supergen.API.Services
                 }
 
                 await _context.SaveChangesAsync(cancellationToken);
+
+                await _activityLogService.LogPublicEventAsync(
+                    "New Scholarship Application",
+                    $"{candidate.FullName} submitted application #{application.Id}",
+                    cancellationToken);
 
                 await transaction.CommitAsync(cancellationToken);
             }

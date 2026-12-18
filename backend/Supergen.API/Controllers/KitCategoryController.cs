@@ -17,13 +17,16 @@ namespace Supergen.API.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly ActivityLogService _activityLogService;
+        private readonly CatalogChangeNotifier _catalogChangeNotifier;
 
         public KitCategoryController(
             ApplicationDbContext context,
-            ActivityLogService activityLogService)
+            ActivityLogService activityLogService,
+            CatalogChangeNotifier catalogChangeNotifier)
         {
             _context = context;
             _activityLogService = activityLogService;
+            _catalogChangeNotifier = catalogChangeNotifier;
         }
 
         [HttpGet]
@@ -71,6 +74,7 @@ namespace Supergen.API.Controllers
 
             _context.KitCategories.Add(category);
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
                 "Created Kit Category",
@@ -106,6 +110,7 @@ namespace Supergen.API.Controllers
             }
 
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
                 "Updated Kit Category",
@@ -154,6 +159,7 @@ namespace Supergen.API.Controllers
             _context.Kits.RemoveRange(category.Kits);
             _context.KitCategories.Remove(category);
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
                 "Deleted Kit Category",

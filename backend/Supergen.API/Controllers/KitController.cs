@@ -18,16 +18,19 @@ namespace Supergen.API.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _environment;
         private readonly ActivityLogService _activityLogService;
+        private readonly CatalogChangeNotifier _catalogChangeNotifier;
 
         public KitController(
             ApplicationDbContext context,
             ActivityLogService activityLogService,
-            IWebHostEnvironment environment)
+            IWebHostEnvironment environment,
+            CatalogChangeNotifier catalogChangeNotifier)
 
         {
             _context = context;
             _activityLogService = activityLogService;
              _environment = environment;
+            _catalogChangeNotifier = catalogChangeNotifier;
         }
 
         [HttpGet]
@@ -109,6 +112,7 @@ namespace Supergen.API.Controllers
 
             _context.Kits.Add(kit);
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
                 "Created Kit",
@@ -142,6 +146,7 @@ namespace Supergen.API.Controllers
             kit.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
                 "Updated Kit",
@@ -162,13 +167,16 @@ namespace Supergen.API.Controllers
             kit.IsPublished = false;
             kit.UpdatedAt = DateTime.UtcNow;
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
                 "Deactivated Kit",
                 $"Deactivated kit: {kit.Name}");
 
-            return Ok(
-                "Kit deactivated successfully. Existing orders and purchase requests were retained.");
+            return Ok(new
+            {
+                message = "Kit deactivated successfully. Existing orders and purchase requests were retained."
+            });
         }
         [HttpPost("{id}/image")]
 [Consumes("multipart/form-data")]
@@ -223,6 +231,7 @@ public async Task<IActionResult> UploadImage(
     kit.UpdatedAt = DateTime.UtcNow;
 
     await _context.SaveChangesAsync();
+    _catalogChangeNotifier.NotifyCatalogChanged();
 
     await _activityLogService.LogAsync(
         "Uploaded Kit Image",
@@ -266,6 +275,7 @@ public async Task<IActionResult> DeleteImage(int id)
     kit.UpdatedAt = DateTime.UtcNow;
 
     await _context.SaveChangesAsync();
+    _catalogChangeNotifier.NotifyCatalogChanged();
 
     await _activityLogService.LogAsync(
         "Deleted Kit Image",

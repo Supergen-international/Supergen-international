@@ -27,17 +27,33 @@ namespace Supergen.API.Services
                 .User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (!int.TryParse(adminIdValue, out var adminId))
+            {
                 return;
+            }
 
-            var log = new ActivityLog
+            await AddLogAsync(adminId, action, details, cancellationToken);
+        }
+
+        public Task LogPublicEventAsync(
+            string action,
+            string? details = null,
+            CancellationToken cancellationToken = default) =>
+            AddLogAsync(null, action, details, cancellationToken);
+
+        private async Task AddLogAsync(
+            int? adminId,
+            string action,
+            string? details,
+            CancellationToken cancellationToken)
+        {
+            _context.ActivityLogs.Add(new ActivityLog
             {
                 AdminId = adminId,
                 Action = action,
                 Details = details,
                 Timestamp = DateTime.UtcNow
-            };
+            });
 
-            _context.ActivityLogs.Add(log);
             await _context.SaveChangesAsync(cancellationToken);
         }
     }

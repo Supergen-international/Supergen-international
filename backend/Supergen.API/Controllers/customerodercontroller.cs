@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Supergen.API.Data;
 using Supergen.API.Models;
 using Supergen.API.Models.DTOs;
+using Supergen.API.Services;
 
 namespace Supergen.API.Controllers
 {
@@ -13,10 +14,14 @@ namespace Supergen.API.Controllers
     public class CustomerOrderController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly ActivityLogService _activityLogService;
 
-        public CustomerOrderController(ApplicationDbContext context)
+        public CustomerOrderController(
+            ApplicationDbContext context,
+            ActivityLogService activityLogService)
         {
             _context = context;
+            _activityLogService = activityLogService;
         }
 
         // POST: api/orders
@@ -93,6 +98,10 @@ namespace Supergen.API.Controllers
             _context.Orders.Add(order);
 
             await _context.SaveChangesAsync();
+
+            await _activityLogService.LogPublicEventAsync(
+                "New Kit Order",
+                $"{order.CustomerName} placed order #{order.Id} for {order.Items.Sum(item => item.Quantity)} item(s).");
 
             return CreatedAtAction(
                 nameof(GetOrderConfirmation),

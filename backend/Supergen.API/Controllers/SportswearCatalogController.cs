@@ -7,14 +7,39 @@ namespace Supergen.API.Controllers
 {
     [ApiController]
     [AllowAnonymous]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     [Route("api")]
     public sealed class SportswearCatalogController : ControllerBase
     {
         private readonly ISportswearCatalogService _catalogService;
+        private readonly CatalogChangeNotifier _catalogChangeNotifier;
 
-        public SportswearCatalogController(ISportswearCatalogService catalogService)
+        public SportswearCatalogController(
+            ISportswearCatalogService catalogService,
+            CatalogChangeNotifier catalogChangeNotifier)
         {
             _catalogService = catalogService;
+            _catalogChangeNotifier = catalogChangeNotifier;
+        }
+
+        [HttpGet("catalog/updates")]
+        public async Task StreamCatalogUpdates(CancellationToken cancellationToken)
+        {
+            Response.StatusCode = StatusCodes.Status200OK;
+            Response.ContentType = "text/event-stream";
+            Response.Headers.CacheControl = "no-cache, no-store";
+            Response.Headers.Append("X-Accel-Buffering", "no");
+
+            await Response.WriteAsync("retry: 3000\n\n", cancellationToken);
+            await Response.Body.FlushAsync(cancellationToken);
+
+            await foreach (var change in _catalogChangeNotifier.Subscribe(cancellationToken))
+            {
+                await Response.WriteAsync(
+                    $"event: {change.Name}\ndata: {change.Id}\n\n",
+                    cancellationToken);
+                await Response.Body.FlushAsync(cancellationToken);
+            }
         }
 
         /// <summary>Returns active product categories for the public Sportswear catalog.</summary>

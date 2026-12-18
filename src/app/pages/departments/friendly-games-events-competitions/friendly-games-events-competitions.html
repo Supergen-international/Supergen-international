@@ -30,6 +30,83 @@
     </div>
   </section>
 
+  <!-- LIVE ADMIN-PUBLISHED COMPETITIONS -->
+  <section class="competition-arena" id="competitions">
+    <div class="arena-lights" aria-hidden="true"></div>
+    <div class="arena-heading">
+      <div>
+        <span class="arena-kicker"><i></i> THE COMPETITION ARENA</span>
+        <h2>Who’s ready <span>to play?</span></h2>
+        <p>Upcoming tournaments and football events announced by Supergen.</p>
+      </div>
+      <div class="arena-live-count" *ngIf="liveCompetitionCount > 0">
+        <span class="live-pulse"></span>
+        {{ liveCompetitionCount }} LIVE NOW
+      </div>
+    </div>
+
+    <p class="competition-state" *ngIf="competitionsLoading" role="status">
+      Checking the fixture board...
+    </p>
+    <p class="competition-state error" *ngIf="competitionsError" role="alert">
+      {{ competitionsError }}
+    </p>
+    <div class="competition-empty" *ngIf="!competitionsLoading && !competitionsError && competitions.length === 0">
+      <span class="empty-ball" aria-hidden="true">⚽</span>
+      <div>
+        <strong>The next kickoff is being planned.</strong>
+        <p>New competitions will appear here as soon as they’re announced.</p>
+      </div>
+    </div>
+
+    <div class="competition-grid" *ngIf="competitions.length > 0">
+      <article class="competition-card" *ngFor="let competition of competitions; let i = index">
+        <div class="competition-card-topline">
+          <span class="competition-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="competition-status" [ngClass]="competitionStatusClass(competition.status)">
+            <i></i>{{ competition.status }}
+          </span>
+        </div>
+
+        <div class="competition-type">{{ competition.competitionType }}</div>
+        <h3>{{ competition.name }}</h3>
+        <p class="competition-description">{{ competition.description }}</p>
+
+        <div class="competition-matchup" *ngIf="competition.teams.length > 0; else openEntry">
+          <div class="team-stack">
+            <span class="team-crest" *ngFor="let team of competition.teams | slice:0:4" [title]="team.name">
+              {{ team.name.slice(0, 1).toUpperCase() }}
+            </span>
+          </div>
+          <div class="team-copy">
+            <strong>{{ competition.teams.length }} {{ competition.teams.length === 1 ? 'team' : 'teams' }}</strong>
+            <span>{{ teamPreview(competition.teams) }}<ng-container *ngIf="remainingTeams(competition.teams) > 0"> + {{ remainingTeams(competition.teams) }} more</ng-container></span>
+          </div>
+          <span class="versus-mark" aria-hidden="true">VS</span>
+        </div>
+        <ng-template #openEntry>
+          <div class="competition-matchup open-entry">
+            <span class="open-entry-icon" aria-hidden="true">✦</span>
+            <div class="team-copy">
+              <strong>Open competition</strong>
+              <span>Team details coming soon</span>
+            </div>
+          </div>
+        </ng-template>
+
+        <div class="competition-details">
+          <span><i class="detail-icon location-icon" aria-hidden="true"></i>{{ competition.location }}</span>
+          <span><i class="detail-icon calendar-icon" aria-hidden="true"></i>{{ competition.startDate | date:'MMM d' }} – {{ competition.endDate | date:'MMM d, y' }}</span>
+        </div>
+
+        <div class="competition-card-footer">
+          <span>{{ competition.matchCount }} {{ competition.matchCount === 1 ? 'match' : 'matches' }} scheduled</span>
+          <span class="footer-ball" aria-hidden="true">⚽</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- SERVICES -->
   <section class="offerings-section" id="services">
     <div class="section-heading">
@@ -134,142 +211,6 @@
         <h3>Award and Trophy Events</h3>
         <p>Events celebrating football participation and achievement.</p>
       </article>
-    </div>
-  </section>
-
-  <!-- CONTACT / ENQUIRY -->
-  <section class="event-contact-section" id="event-enquiry">
-    <div class="contact-container">
-
-      <div class="contact-copy">
-        <span class="section-label">LET'S ORGANISE YOUR EVENT</span>
-        <h2>Planning a Match or Tournament?</h2>
-        <p>
-          Contact our team to discuss friendly matches,
-          tournaments, football festivals or other sporting events.
-        </p>
-
-        <ul>
-          <li>Friendly match organisation</li>
-          <li>Tournament planning and management</li>
-          <li>Event and fixture coordination</li>
-          <li>Team invitations and hosting</li>
-        </ul>
-      </div>
-
-      <div class="event-form-card">
-        @if (!submitted()) {
-          <h3>Send an Event Enquiry</h3>
-          <p>Share your details and tell us about your event.</p>
-
-          <form #eventForm="ngForm" (ngSubmit)="submitEnquiry(eventForm)">
-
-            <div class="form-group">
-              <label for="fullName">Full Name *</label>
-              <input
-                id="fullName"
-                name="fullName"
-                type="text"
-                ngModel
-                required
-                placeholder="Enter your full name"
-              >
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="email">Email Address *</label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  ngModel
-                  required
-                  email
-                  placeholder="Enter your email"
-                >
-              </div>
-
-              <div class="form-group">
-                <label for="phone">Phone Number *</label>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  ngModel
-                  required
-                  placeholder="Enter your phone"
-                >
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="organisation">Club / Organisation</label>
-              <input
-                id="organisation"
-                name="organisation"
-                type="text"
-                ngModel
-                placeholder="Enter your club or organisation"
-              >
-            </div>
-
-            <div class="form-group">
-              <label for="eventType">Enquiry Type *</label>
-              <select
-                id="eventType"
-                name="eventType"
-                ngModel
-                required
-              >
-                <option value="" disabled selected>Select event type</option>
-                <option>Friendly Match</option>
-                <option>Youth and Club Tournament</option>
-                <option>Football Festival</option>
-                <option>Award and Trophy Event</option>
-                <option>Other Event</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="message">Event Details *</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                ngModel
-                required
-                placeholder="Tell us about your event, teams and plans..."
-              ></textarea>
-            </div>
-
-            <button type="submit" class="event-submit-button">
-              <span class="ball-badge" aria-hidden="true">⚽</span>
-              Submit Enquiry
-              <span aria-hidden="true">→</span>
-            </button>
-          </form>
-        } @else {
-          <div class="success-message">
-            <span class="success-icon">✓</span>
-            <h3>Thank You!</h3>
-            <p>
-              Your enquiry has been received in this demonstration.
-              Please contact the SUPERGEN team directly to arrange
-              your event.
-            </p>
-            <button
-              type="button"
-              class="event-submit-button"
-              (click)="submitted.set(false)"
-            >
-              <span class="ball-badge" aria-hidden="true">⚽</span>
-              Send Another Enquiry
-            </button>
-          </div>
-        }
-      </div>
-
     </div>
   </section>
 

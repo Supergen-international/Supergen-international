@@ -17,13 +17,16 @@ namespace Supergen.API.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly ActivityLogService _activityLogService;
+        private readonly CatalogChangeNotifier _catalogChangeNotifier;
 
         public CompetitionController(
             ApplicationDbContext context,
-            ActivityLogService activityLogService)
+            ActivityLogService activityLogService,
+            CatalogChangeNotifier catalogChangeNotifier)
         {
             _context = context;
             _activityLogService = activityLogService;
+            _catalogChangeNotifier = catalogChangeNotifier;
         }
 
         [HttpGet]
@@ -129,6 +132,7 @@ namespace Supergen.API.Controllers
 
             _context.Competitions.Add(competition);
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCompetitionChanged();
 
             await _activityLogService.LogAsync(
                 "Created Competition",
@@ -205,6 +209,7 @@ namespace Supergen.API.Controllers
             }
 
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCompetitionChanged();
 
             await _activityLogService.LogAsync(
                 "Updated Competition",
@@ -241,6 +246,7 @@ public async Task<IActionResult> Delete(int id)
     _context.Competitions.Remove(competition);
 
     await _context.SaveChangesAsync();
+    _catalogChangeNotifier.NotifyCompetitionChanged();
 
     await _activityLogService.LogAsync(
         "Deleted Competition",
@@ -286,6 +292,7 @@ public async Task<IActionResult> Delete(int id)
             _context.CompetitionTeams.Add(registration);
 
             await _context.SaveChangesAsync();
+            _catalogChangeNotifier.NotifyCompetitionChanged();
 
             await _activityLogService.LogAsync(
                 "Registered Team",

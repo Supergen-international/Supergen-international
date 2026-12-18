@@ -57,6 +57,19 @@ interface PublicPartner {
   websiteUrl: string | null;
 }
 
+interface PublicCompetition {
+  id: number;
+  name: string;
+  description: string;
+  competitionType: string;
+  location: string;
+  startDate: string;
+  endDate: string;
+  status: string;
+  teams: { id: number; name: string; country: string; logoPath: string | null }[];
+  matchCount: number;
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -74,12 +87,14 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   private pointerStartX: number | null = null;
   private rotationTimer: ReturnType<typeof setInterval> | null = null;
   private publicContentTimer: ReturnType<typeof setInterval> | null = null;
+  private competitionEventSource: EventSource | null = null;
   private rotationPaused = false;
 
   readonly activeDepartmentIndex = signal(0);
   readonly revealEnabled = signal(false);
   scholarships: PublicScholarship[] = [];
   partners: PublicPartner[] = [];
+  competitions: PublicCompetition[] = [];
   scholarshipsLoading = true;
   partnersLoading = true;
   scholarshipsError = false;
@@ -92,11 +107,14 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     // scholarship or partner in another tab.
     if (isPlatformBrowser(this.platformId)) {
       this.publicContentTimer = setInterval(() => this.refreshPublicContent(), 10000);
+      this.competitionEventSource = new EventSource('http://localhost:5088/api/catalog/updates');
+      this.competitionEventSource.addEventListener('competition-changed', () => this.refreshCompetitions());
     }
   }
 
   private refreshPublicContent(): void {
     const cacheBust = Date.now();
+    this.refreshCompetitions(cacheBust);
 
     this.http.get<PublicScholarship[]>(`http://localhost:5088/api/scholarships?t=${cacheBust}`)
       .subscribe({
@@ -122,6 +140,14 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
           this.partnersLoading = false;
           this.partnersError = true;
         }
+      });
+  }
+
+  private refreshCompetitions(cacheBust = Date.now()): void {
+    this.http.get<PublicCompetition[]>(`http://localhost:5088/api/competitions?t=${cacheBust}`)
+      .subscribe({
+        next: competitions => this.competitions = competitions,
+        error: error => console.error('Public competitions could not be loaded:', error)
       });
   }
 
@@ -297,6 +323,9 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       clearInterval(this.publicContentTimer);
       this.publicContentTimer = null;
     }
+
+    this.competitionEventSource?.close();
+    this.competitionEventSource = null;
   }
 
   private startDepartmentRotation(): void {

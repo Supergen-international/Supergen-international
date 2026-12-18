@@ -6,6 +6,8 @@ describe('Home', () => {
   let fixture: ComponentFixture<Home>;
 
   beforeEach(async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+
     await TestBed.configureTestingModule({
       imports: [Home],
     }).compileComponents();
@@ -30,21 +32,12 @@ describe('Home', () => {
     expect(compiled.querySelectorAll('.department-card').length).toBe(8);
   });
 
-  it('should open and close department modal on Learn More click', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const firstButton = compiled.querySelector('.learn-more') as HTMLButtonElement;
-    firstButton.click();
-    fixture.detectChanges();
+  it('should select a department and ignore out-of-range indexes', () => {
+    component.selectDepartment(1);
+    expect(component.activeDepartmentIndex()).toBe(1);
 
-    expect(component.selectedDepartment()?.name).toBe('Football Management');
-    expect(compiled.querySelector('.modal-card h3')?.textContent).toBe('Football Management');
-
-    const closeButton = compiled.querySelector('.modal-close') as HTMLButtonElement;
-    closeButton.click();
-    fixture.detectChanges();
-
-    expect(component.selectedDepartment()).toBeNull();
-    expect(compiled.querySelector('.modal-card')).toBeNull();
+    component.selectDepartment(-1);
+    expect(component.activeDepartmentIndex()).toBe(1);
   });
 
   it('should show fallback markup when a department image fails to load', () => {

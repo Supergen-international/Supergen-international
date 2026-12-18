@@ -1,5 +1,5 @@
 
-import { Component, OnInit, inject,ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject,ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -34,18 +34,21 @@ interface Kit {
   templateUrl: './kits.html',
   styleUrl: './kits.css'
 })
-export class Kits implements OnInit {
+export class Kits implements OnInit, OnDestroy {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
 
   private kitUrl = 'http://localhost:5088/api/admin/kits';
   private categoryUrl = 'http://localhost:5088/api/admin/kit-categories';
+  private refreshTimer: ReturnType<typeof setInterval> | undefined;
+  private catalogEventSource: EventSource | undefined;
 
 
 
   kits: Kit[] = [];
   categories: KitCategory[] = [];
   deletingCategoryIds = new Set<number>();
+  showUnavailableKits = false;
 
   loading = false;
   saving = false;
@@ -113,19 +116,43 @@ export class Kits implements OnInit {
   return this.kits.filter(kit => kit.isPublished).length;
 }
 
+  get visibleKits(): Kit[] {
+    return this.showUnavailableKits
+      ? this.kits
+      : this.kits.filter(kit => kit.isAvailable);
+  }
+
   ngOnInit(): void {
     this.loadData();
+    this.connectCatalogEvents();
+    this.refreshTimer = setInterval(() => this.loadData(true), 30000);
   }
 
-  loadData(): void {
-    this.loadKits();
-    this.loadCategories();
+  ngOnDestroy(): void {
+    if (this.refreshTimer) {
+      clearInterval(this.refreshTimer);
+      this.refreshTimer = undefined;
+    }
+    this.catalogEventSource?.close();
+    this.catalogEventSource = undefined;
+  }
+
+  private connectCatalogEvents(): void {
+    this.catalogEventSource = new EventSource('http://localhost:5088/api/catalog/updates');
+    this.catalogEventSource.addEventListener('catalog-changed', () => this.loadData(true));
+  }
+
+  loadData(silent = false): void {
+    this.loadKits(silent);
+    this.loadCategories(silent);
   }
 
 
-private loadKits(): void {
-  this.loading = true;
-  this.errorMessage = '';
+private loadKits(silent = false): void {
+  if (!silent) {
+    this.loading = true;
+    this.errorMessage = '';
+  }
 
   this.http.get<Kit[]>(this.kitUrl, {
     withCredentials: true
@@ -141,7 +168,7 @@ private loadKits(): void {
       this.cdr.detectChanges();
     },
     error: error => {
-      this.errorMessage = this.getError(error);
+      if (!silent) this.errorMessage = this.getError(error);
       this.cdr.detectChanges();
     }
   });
@@ -149,7 +176,7 @@ private loadKits(): void {
 
 
 
-private loadCategories(): void {
+private loadCategories(silent = false): void {
   this.http.get<KitCategory[]>(this.categoryUrl, {
     withCredentials: true
   }).pipe(
@@ -160,7 +187,7 @@ private loadCategories(): void {
       this.cdr.detectChanges();
     },
     error: error => {
-      this.errorMessage = this.getError(error);
+      if (!silent) this.errorMessage = this.getError(error);
       this.cdr.detectChanges();
     }
   });
@@ -272,13 +299,16 @@ deleteKit(id: number): void {
   this.clearMessages();
 
   this.http.delete(`${this.kitUrl}/${id}`, {
-    withCredentials: true
+    withCredentials: true,
+    responseType: 'text'
   }).pipe(
     timeout({ first: 15000 })
   ).subscribe({
     next: () => {
-      this.kits = this.kits.filter(kit => kit.id !== id);
-      this.successMessage = 'Kit deleted successfully.';
+      this.kits = this.kits.map(kit => kit.id === id
+        ? { ...kit, isAvailable: false, isPublished: false }
+        : kit);
+      this.successMessage = 'Kit removed from the public catalog. Existing order history was retained.';
       this.cdr.detectChanges();
     },
     error: error => {
@@ -346,7 +376,8 @@ deleteKit(id: number): void {
     this.clearMessages();
 
     this.http.delete(`${this.kitUrl}/${kitId}/image`, {
-      withCredentials: true
+      withCredentials: true,
+      responseType: 'text'
     }).pipe(
       timeout({ first: 15000 })
     ).subscribe({
@@ -480,7 +511,8 @@ deleteCategory(id: number): void {
   this.cdr.detectChanges();
 
   this.http.delete(`${this.categoryUrl}/${id}`, {
-    withCredentials: true
+    withCredentials: true,
+    responseType: 'text'
   }).pipe(
     timeout({ first: 15000 }),
     finalize(() => {

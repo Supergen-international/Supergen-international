@@ -44,6 +44,19 @@
   margin-bottom: 25px;
 }
 
+.catalog-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #637168;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.catalog-filter input {
+  accent-color: #267345;
+}
+
 .stat-card {
   padding: 20px;
   border-radius: 10px;

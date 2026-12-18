@@ -240,7 +240,8 @@
 
                 <select
                   [ngModel]="statusDrafts[candidate.id]"
-                  (ngModelChange)="statusDrafts[candidate.id] = $event">
+                  (ngModelChange)="setStatusDraft(candidate, $event)"
+                  [disabled]="updatingStatusIds.has(candidate.id)">
 
                   <option *ngFor="let status of statusOptions" [value]="status">
                     {{ status }}
@@ -250,9 +251,9 @@
 
                 <button
                   class="status-save-button"
-                  [disabled]="statusDrafts[candidate.id] === candidate.status"
+                  [disabled]="statusDrafts[candidate.id] === candidate.status || updatingStatusIds.has(candidate.id)"
                   (click)="updateStatus(candidate)">
-                  Save
+                  {{ updatingStatusIds.has(candidate.id) ? 'Saving...' : 'Save' }}
                 </button>
 
               </div>

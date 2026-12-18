@@ -95,6 +95,7 @@ builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ActivityLogService>();
+builder.Services.AddSingleton<CatalogChangeNotifier>();
 builder.Services.AddScoped<IApplicationSubmissionService, ApplicationSubmissionService>();
 
 builder.Services.AddEndpointsApiExplorer();

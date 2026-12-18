@@ -4,7 +4,7 @@ namespace Supergen.API.Models
     {
         public int Id { get; set; }
 
-        public int AdminId { get; set; }
+        public int? AdminId { get; set; }
 
         public string Action { get; set; } = string.Empty;
 

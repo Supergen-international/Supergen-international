@@ -17,7 +17,67 @@
       <span>ADMIN WORKSPACE</span>
       <strong>{{ today | date:'EEEE, MMMM d, y' }}</strong>
     </div>
+
+    <div class="notification-menu">
+      <button
+        type="button"
+        class="notification-button"
+        [class.has-unread]="unreadNotificationCount > 0"
+        [attr.aria-expanded]="notificationsOpen"
+        aria-label="Open notifications"
+        (click)="toggleNotifications()"
+      >
+        <span class="bell-icon" [class.ringing]="bellRinging" aria-hidden="true">&#128276;</span>
+        <span *ngIf="unreadNotificationCount > 0" class="notification-count">
+          {{ unreadNotificationCount > 9 ? '9+' : unreadNotificationCount }}
+        </span>
+      </button>
+
+      <div *ngIf="notificationsOpen" class="notification-popover">
+        <div class="notification-heading">
+          <div>
+            <span>ACTIVITY ALERTS</span>
+            <strong>Recent activity</strong>
+          </div>
+          <button type="button" aria-label="Close notifications" (click)="closeNotifications()">×</button>
+        </div>
+
+        <div *ngIf="notificationsLoading" class="notification-state">Checking for new activity...</div>
+        <div *ngIf="!notificationsLoading && notifications.length === 0" class="notification-state">
+          No recent activity.
+        </div>
+        <div *ngIf="!notificationsLoading && notifications.length > 0" class="notification-list">
+          <article *ngFor="let notification of notifications" class="notification-item">
+            <span class="notification-dot" [class.unread]="notification.id > lastSeenActivityId"></span>
+            <div>
+              <strong>{{ notification.action }}</strong>
+              <p>{{ notification.details || 'New activity was recorded.' }}</p>
+              <time>{{ notification.timestamp | date:'MMM d, h:mm a' }}</time>
+            </div>
+          </article>
+        </div>
+        <a class="notification-footer" routerLink="/admin/activity-logs" (click)="closeNotifications()">
+          View all activity logs <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
   </header>
+
+  <button
+    *ngIf="importantActivityMessage"
+    type="button"
+    class="important-activity-toast"
+    aria-live="polite"
+    (click)="openImportantActivity()"
+  >
+    <span class="toast-bell" aria-hidden="true">&#128276;</span>
+    <span class="toast-copy">
+      <strong>New activity needs your attention</strong>
+      <span>{{ importantActivityMessage }}</span>
+      <small>Open notifications</small>
+    </span>
+    <span class="toast-close" aria-hidden="true">×</span>
+  </button>
 
   <div *ngIf="loading" class="state-card loading-message" aria-live="polite">
     <span class="loading-indicator"></span>

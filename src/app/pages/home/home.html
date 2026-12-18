@@ -212,6 +212,52 @@
     </div>
   </section>
 
+  <!-- Featured competitions are live from the admin published feed -->
+  <section class="featured-competitions-section" id="competitions">
+    <div class="section-shell">
+      <div class="featured-competitions-heading reveal">
+        <div>
+          <span class="section-label label-red">THE COMPETITION ARENA</span>
+          <h2>THE NEXT BIG KICKOFF</h2>
+          <p>Discover tournaments and football events announced by Supergen.</p>
+        </div>
+        <a href="/departments/friendly-games-events-competitions#competitions" class="all-competitions-link">
+          Explore all competitions <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="featured-competition-empty" *ngIf="competitions.length === 0">
+        <span aria-hidden="true">⚽</span>
+        <div><strong>The fixture board is warming up.</strong><p>New competitions will appear here as soon as they’re announced.</p></div>
+      </div>
+
+      <div class="featured-competitions-grid" *ngIf="competitions.length > 0">
+        <article class="featured-competition-card" *ngFor="let competition of competitions | slice:0:3; let i = index">
+          <div class="featured-competition-banner" [class]="'featured-competition-banner tone-' + (i % 3)">
+            <span class="featured-competition-ball" aria-hidden="true">⚽</span>
+            <span class="featured-competition-status" [ngClass]="competition.status.toLowerCase()">
+              <i></i>{{ competition.status }}
+            </span>
+            <span class="featured-competition-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          </div>
+          <div class="featured-competition-content">
+            <span class="featured-competition-type">{{ competition.competitionType }}</span>
+            <h3>{{ competition.name }}</h3>
+            <p>{{ competition.description }}</p>
+            <div class="featured-competition-meta">
+              <span><b aria-hidden="true">⌖</b>{{ competition.location }}</span>
+              <span><b aria-hidden="true">◷</b>{{ competition.startDate | date:'MMM d' }} – {{ competition.endDate | date:'MMM d, y' }}</span>
+            </div>
+            <div class="featured-competition-footer">
+              <span>{{ competition.teams.length }} {{ competition.teams.length === 1 ? 'team' : 'teams' }} · {{ competition.matchCount }} {{ competition.matchCount === 1 ? 'match' : 'matches' }}</span>
+              <span class="kickoff-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Scholarship opportunities -->
   <section class="opportunities-section" id="scholarships">
     <div class="section-shell">

@@ -102,7 +102,8 @@ namespace Supergen.API.Data
             modelBuilder.Entity<ActivityLog>()
                 .HasOne(a => a.Admin)
                 .WithMany()
-                .HasForeignKey(a => a.AdminId);
+                .HasForeignKey(a => a.AdminId)
+                .OnDelete(DeleteBehavior.SetNull);
 
             // Kit and KitCategory relationship
             modelBuilder.Entity<Kit>()

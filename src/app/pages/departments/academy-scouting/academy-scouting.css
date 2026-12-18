@@ -119,6 +119,70 @@
   padding: 85px 9%;
 }
 
+.kit-category-section {
+  background: #f6f8f5;
+}
+
+.kit-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.kit-category-card {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  border: 1px solid #e2e9e2;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(22, 55, 34, 0.05);
+}
+
+.kit-category-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: #edf5ee;
+  font-size: 21px;
+}
+
+.kit-category-card h3 {
+  margin: 17px 0 7px;
+  color: #173d25;
+  font-size: 18px;
+}
+
+.kit-category-card p {
+  flex: 1;
+  margin: 0 0 18px;
+  color: #758078;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.kit-category-card a {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 13px;
+  border-top: 1px solid #edf1ed;
+  color: #287343;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.kit-category-card a:hover {
+  color: #174f2d;
+}
+
 .section-heading {
   max-width: 750px;
   margin: 0 auto 42px;

@@ -136,15 +136,21 @@
 
   <!-- KITS TABLE -->
   <section class="content-section">
-    <h2>Sports Kits & Equipment</h2>
+    <div class="section-header">
+      <h2>Sports Kits & Equipment</h2>
+      <label class="catalog-filter">
+        <input type="checkbox" [(ngModel)]="showUnavailableKits">
+        Show removed kits
+      </label>
+    </div>
 
     <p *ngIf="loading">Loading kits...</p>
 
-    <div class="empty-state" *ngIf="!loading && kits.length === 0">
-      No kits have been added yet.
+    <div class="empty-state" *ngIf="!loading && visibleKits.length === 0">
+      {{ showUnavailableKits ? 'No kits have been added yet.' : 'No active kits. Enable “Show removed kits” to view unavailable items.' }}
     </div>
 
-    <div class="table-wrapper" *ngIf="!loading && kits.length > 0">
+    <div class="table-wrapper" *ngIf="!loading && visibleKits.length > 0">
       <table>
         <thead>
           <tr>
@@ -160,7 +166,7 @@
         </thead>
 
         <tbody>
-          <tr *ngFor="let kit of kits">
+          <tr *ngFor="let kit of visibleKits">
             <td>
               <img
                 *ngIf="kit.imagePath"

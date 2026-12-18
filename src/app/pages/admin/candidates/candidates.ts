@@ -1,5 +1,5 @@
 
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -16,29 +16,23 @@ interface Candidate {
   totalApplications: number;
 }
 
-
-
-
 interface CandidateApplication {
   id: number;
   status: string;
   adminNotes: string | null;
   submittedAt: string;
-
   dateOfBirth: string | null;
   gender: string | null;
   nationality: string | null;
   countryOfResidence: string | null;
   city: string | null;
   homeAddress: string | null;
-
   guardianFullName: string | null;
   guardianRelationship: string | null;
   guardianPhoneNumber: string | null;
   guardianEmailAddress: string | null;
   emergencyContactNumber: string | null;
   guardianConsent: boolean;
-
   preferredPosition: string | null;
   secondaryPosition: string | null;
   preferredFoot: string | null;
@@ -47,24 +41,20 @@ interface CandidateApplication {
   yearsOfExperience: number | null;
   previousCompetitions: string | null;
   achievements: string | null;
-
   highlightVideoUrl: string | null;
   height: number | null;
   weight: number | null;
   fitnessLevel: string | null;
   existingInjuries: string | null;
-
   informationAccuracy: boolean;
   academyRulesAgreement: boolean;
   contactPermission: boolean;
   photographyConsent: boolean;
   privacyPolicyAgreement: boolean;
-
   scholarship: {
     id: number;
     title: string;
   } | null;
-
   video: {
     id: number;
     fileName: string;
@@ -72,7 +62,6 @@ interface CandidateApplication {
     fileSize: number;
     uploadedAt: string;
   } | null;
-
   documents: {
     id: number;
     documentType: string;
@@ -87,26 +76,24 @@ interface CandidateDetails extends Candidate {
   applications: CandidateApplication[];
 }
 
-
 @Component({
   selector: 'app-candidates',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './candidates.html',
   styleUrl: './candidates.css'
-  
 })
 export class Candidates implements OnInit, OnDestroy {
   private http = inject(HttpClient);
+  private cdr = inject(ChangeDetectorRef);
 
   private apiUrl = 'http://localhost:5088/api/admin/candidates';
 
   candidates: Candidate[] = [];
-
   selectedCandidate: CandidateDetails | null = null;
 
   showDetailsModal = false;
-detailsErrorMessage = '';
+  detailsErrorMessage = '';
 
   loading = false;
   loadingDetails = false;
@@ -123,14 +110,11 @@ detailsErrorMessage = '';
   private refreshTimer: ReturnType<typeof setInterval> | undefined;
   private candidatesRequestInFlight = false;
 
-  statusOptions = [
-    'Active',
-    'Inactive',
-    'Completed',
-    'Rejected'
-  ];
+  statusOptions = ['Active', 'Inactive', 'Completed', 'Rejected'];
 
   statusDrafts: { [id: number]: string } = {};
+  readonly updatingStatusIds = new Set<number>();
+  private readonly dirtyStatusDraftIds = new Set<number>();
 
   form = {
     fullName: '',
@@ -142,7 +126,18 @@ detailsErrorMessage = '';
 
   ngOnInit(): void {
     this.loadCandidates();
-    this.refreshTimer = setInterval(() => this.loadCandidates(true), 5000);
+
+    // Automatically check for newly approved candidates.
+    this.refreshTimer = setInterval(() => {
+      this.loadCandidates(true);
+    }, 5000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.refreshTimer) {
+      clearInterval(this.refreshTimer);
+      this.refreshTimer = undefined;
+    }
   }
 
   get filteredCandidates(): Candidate[] {
@@ -178,6 +173,7 @@ detailsErrorMessage = '';
     if (this.candidatesRequestInFlight) return;
 
     this.candidatesRequestInFlight = true;
+
     if (!silent) {
       this.loading = true;
       this.errorMessage = '';
@@ -186,40 +182,42 @@ detailsErrorMessage = '';
     this.http.get<Candidate[]>(this.apiUrl, {
       withCredentials: true
     })
-      .pipe(
-        timeout(10000),
-        finalize(() => {
-          this.loading = false;
-          this.candidatesRequestInFlight = false;
-        })
-      )
-      .subscribe({
-        next: data => {
-          this.candidates = data;
-          this.errorMessage = '';
+    .pipe(
+      timeout(10000),
+      finalize(() => {
+        this.loading = false;
+        this.candidatesRequestInFlight = false;
+        this.cdr.markForCheck();
+      })
+    )
+    .subscribe({
+      next: (data: Candidate[]) => {
+        this.candidates = [...(data || [])];
 
-          this.candidates.forEach(candidate => {
+        this.candidates.forEach(candidate => {
+          if (!this.dirtyStatusDraftIds.has(candidate.id)) {
             this.statusDrafts[candidate.id] = candidate.status;
-          });
-        },
-        error: err => {
-          this.errorMessage = err.name === 'TimeoutError'
-            ? 'Candidate loading timed out. Retrying automatically.'
-            : err.error?.message || 'Unable to load candidates. Retrying automatically.';
-        }
-      });
-  }
+          }
+        });
 
-  ngOnDestroy(): void {
-    if (this.refreshTimer) {
-      clearInterval(this.refreshTimer);
-      this.refreshTimer = undefined;
-    }
+        this.errorMessage = '';
+        this.cdr.markForCheck();
+      },
+      error: err => {
+        if (!silent) {
+          this.errorMessage =
+            err.name === 'TimeoutError'
+              ? 'The server took too long to respond.'
+              : err.error?.message || 'Unable to load candidates.';
+        }
+
+        this.cdr.markForCheck();
+      }
+    });
   }
 
   openAddForm(): void {
     this.resetForm();
-
     this.editingCandidate = false;
     this.showForm = true;
     this.selectedCandidate = null;
@@ -277,7 +275,10 @@ detailsErrorMessage = '';
 
     request.pipe(
       timeout(15000),
-      finalize(() => this.saving = false)
+      finalize(() => {
+        this.saving = false;
+        this.cdr.markForCheck();
+      })
     ).subscribe({
       next: () => {
         this.successMessage = this.editingCandidate
@@ -287,10 +288,12 @@ detailsErrorMessage = '';
         this.showForm = false;
         this.resetForm();
         this.loadCandidates();
+        this.cdr.markForCheck();
       },
       error: err => {
         this.errorMessage =
           err.error?.message || 'Unable to save candidate.';
+        this.cdr.markForCheck();
       }
     });
   }
@@ -324,70 +327,102 @@ detailsErrorMessage = '';
     this.openEditForm(candidate);
   }
 
- 
-viewCandidate(candidate: Candidate): void {
-  this.selectedCandidate = null;
-  this.showDetailsModal = true;
-  this.loadingDetails = true;
-  this.detailsErrorMessage = '';
-  this.clearMessages();
+  viewCandidate(candidate: Candidate): void {
+    this.selectedCandidate = null;
+    this.showDetailsModal = true;
+    this.loadingDetails = true;
+    this.detailsErrorMessage = '';
+    this.clearMessages();
 
-  this.http.get<CandidateDetails>(
-    `${this.apiUrl}/${candidate.id}`,
-    { withCredentials: true }
-  )
+    this.http.get<CandidateDetails>(
+      `${this.apiUrl}/${candidate.id}`,
+      { withCredentials: true }
+    )
     .pipe(
       timeout(15000),
-      finalize(() => this.loadingDetails = false)
+      finalize(() => {
+        this.loadingDetails = false;
+        this.cdr.markForCheck();
+      })
     )
     .subscribe({
       next: data => {
         this.selectedCandidate = data;
+        this.cdr.markForCheck();
       },
       error: err => {
         this.detailsErrorMessage =
           err.error?.message || 'Unable to load candidate details.';
+        this.cdr.markForCheck();
       }
     });
-}
+  }
 
-closeDetails(): void {
-  this.showDetailsModal = false;
-  this.selectedCandidate = null;
-  this.detailsErrorMessage = '';
-}
+  closeDetails(): void {
+    this.showDetailsModal = false;
+    this.selectedCandidate = null;
+    this.detailsErrorMessage = '';
+  }
 
   updateStatus(candidate: Candidate): void {
     const newStatus = this.statusDrafts[candidate.id];
 
-    if (!newStatus || newStatus === candidate.status) return;
+    if (!newStatus || newStatus === candidate.status || this.updatingStatusIds.has(candidate.id)) return;
 
     const previousStatus = candidate.status;
+    this.updatingStatusIds.add(candidate.id);
+    this.errorMessage = '';
 
-    this.http.patch(
+    this.http.patch<{ status: string }>(
       `${this.apiUrl}/${candidate.id}/status`,
       { status: newStatus },
       { withCredentials: true }
     )
-      .pipe(timeout(15000))
-      .subscribe({
-        next: () => {
-          candidate.status = newStatus;
-          this.statusDrafts[candidate.id] = newStatus;
+    .pipe(
+      timeout(15000),
+      finalize(() => {
+        this.updatingStatusIds.delete(candidate.id);
+        this.cdr.markForCheck();
+      })
+    )
+    .subscribe({
+      next: response => {
+        const savedStatus = response.status || newStatus;
+        candidate.status = savedStatus;
+        this.statusDrafts[candidate.id] = savedStatus;
+        this.dirtyStatusDraftIds.delete(candidate.id);
 
-          if (this.selectedCandidate?.id === candidate.id) {
-            this.selectedCandidate.status = newStatus;
-          }
-
-          this.successMessage = 'Candidate status updated successfully.';
-          this.errorMessage = '';
-        },
-        error: err => {
-          this.statusDrafts[candidate.id] = previousStatus;
-          this.errorMessage =
-            err.error?.message || 'Unable to update candidate status.';
+        const currentCandidate = this.candidates.find(item => item.id === candidate.id);
+        if (currentCandidate) {
+          currentCandidate.status = savedStatus;
         }
-      });
+
+        if (this.selectedCandidate?.id === candidate.id) {
+          this.selectedCandidate.status = savedStatus;
+        }
+
+        this.successMessage = 'Candidate status updated successfully.';
+        this.errorMessage = '';
+        this.cdr.markForCheck();
+      },
+      error: err => {
+        this.statusDrafts[candidate.id] = previousStatus;
+        this.dirtyStatusDraftIds.delete(candidate.id);
+        this.errorMessage =
+          err.error?.message || 'Unable to update candidate status.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  setStatusDraft(candidate: Candidate, status: string): void {
+    this.statusDrafts[candidate.id] = status;
+
+    if (status === candidate.status) {
+      this.dirtyStatusDraftIds.delete(candidate.id);
+    } else {
+      this.dirtyStatusDraftIds.add(candidate.id);
+    }
   }
 
   private clearMessages(): void {

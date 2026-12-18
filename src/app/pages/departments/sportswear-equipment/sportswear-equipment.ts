@@ -1,5 +1,6 @@
 
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -47,11 +48,11 @@ interface PurchaseRequest {
 @Component({
   selector: 'app-sportswear-equipment',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './sportswear-equipment.html',
   styleUrl: './sportswear-equipment.css'
 })
-export class SportswearEquipment implements OnInit {
+export class SportswearEquipment implements OnInit, OnDestroy {
 
   private readonly http = inject(HttpClient);
 
@@ -68,40 +69,63 @@ export class SportswearEquipment implements OnInit {
   readonly isSubmitting = signal(false);
   readonly errorMessage = signal('');
 
-  readonly products: Record<string, SampleProduct[]> = {
-    'Home Kits': [],
-    'Away Kits': [],
-    'Training Kits': [],
-    'Training Gear': [],
-    'Match Equipment': []
-  };
+  readonly products: Record<string, SampleProduct[]> = {};
 
-  private categories: Category[] = [];
+  categories: Category[] = [];
+  private catalogRefreshTimer: ReturnType<typeof setInterval> | undefined;
+  private catalogRequestInFlight = false;
+  private catalogEventSource: EventSource | undefined;
 
   ngOnInit(): void {
     this.loadProducts();
+    this.connectCatalogEvents();
+    this.catalogRefreshTimer = setInterval(() => this.loadProducts(true), 30000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.catalogRefreshTimer) {
+      clearInterval(this.catalogRefreshTimer);
+      this.catalogRefreshTimer = undefined;
+    }
+    this.catalogEventSource?.close();
+    this.catalogEventSource = undefined;
+  }
+
+  private connectCatalogEvents(): void {
+    this.catalogEventSource = new EventSource(`${this.apiUrl}/catalog/updates`);
+    this.catalogEventSource.addEventListener('catalog-changed', () => {
+      this.loadProducts(true);
+    });
   }
 
   // Load categories and products from the backend
-  loadProducts(): void {
-    this.isLoadingProducts.set(true);
-    this.errorMessage.set('');
+  loadProducts(silent = false): void {
+    if (this.catalogRequestInFlight) return;
+    this.catalogRequestInFlight = true;
+
+    if (!silent) {
+      this.isLoadingProducts.set(true);
+      this.errorMessage.set('');
+    }
 
     forkJoin({
       categories: this.http.get<Category[]>(
-        `${this.apiUrl}/categories`
+        `${this.apiUrl}/categories`,
+        { params: { _t: Date.now().toString() } }
       ),
       products: this.http.get<ApiProduct[]>(
-        `${this.apiUrl}/products`
+        `${this.apiUrl}/products`,
+        { params: { _t: Date.now().toString() } }
       )
     }).subscribe({
       next: (result) => {
-        this.categories = result.categories;
+        this.catalogRequestInFlight = false;
+        this.errorMessage.set('');
+        this.categories = result.categories.filter(category => category.isActive !== false);
 
         // Clear existing product lists
-        Object.keys(this.products).forEach(category => {
-          this.products[category] = [];
-        });
+        Object.keys(this.products).forEach(category => delete this.products[category]);
+        this.categories.forEach(category => this.products[category.name] = []);
 
         // Match products to their categories
         result.products.forEach(product => {
@@ -126,16 +150,17 @@ export class SportswearEquipment implements OnInit {
 
         this.isLoadingProducts.set(false);
 
-        console.log('Categories loaded:', this.categories);
-        console.log('Products loaded:', this.products);
       },
 
       error: (error) => {
+        this.catalogRequestInFlight = false;
         console.error('Could not load products:', error);
 
-        this.errorMessage.set(
-          'Unable to load products. Please check that the backend is running.'
-        );
+        if (!silent || this.categories.length === 0) {
+          this.errorMessage.set(
+            'Unable to load products. Please check that the backend is running.'
+          );
+        }
 
         this.isLoadingProducts.set(false);
       }

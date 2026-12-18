@@ -40,113 +40,23 @@
       </p>
     </div>
 
-    <div class="offering-grid">
+    <p *ngIf="isLoadingProducts()" class="catalog-state" role="status">Loading categories and kits...</p>
+    <p *ngIf="!isLoadingProducts() && errorMessage()" class="catalog-state error-message" role="alert">{{ errorMessage() }}</p>
+    <p *ngIf="!isLoadingProducts() && !errorMessage() && categories.length === 0" class="catalog-state">New kit categories will appear here soon.</p>
 
-      <!-- HOME KITS -->
-      <article class="offering-card">
-        <div class="offering-image kit-image">
-          <span>01</span>
-        </div>
+    <div class="offering-grid" *ngIf="!isLoadingProducts() && categories.length > 0">
+      <article class="offering-card" *ngFor="let category of categories; let i = index">
+        <div class="offering-image kit-image"><span>{{ i + 1 | number:'2.0-0' }}</span></div>
         <div class="offering-content">
-          <h3>Home Kits</h3>
-          <p>
-            Home-match jerseys, shorts and complete
-            football uniforms for clubs and teams.
-          </p>
-          <button type="button" class="sg-btn"
-            (click)="startEnquiry('Home Kits')">
-            <span class="ball-badge" aria-hidden="true">
-              ⚽
-            </span>
-            Buy Now <span class="sg-btn-arrow">→</span>
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.description || 'Browse the kits available in this category.' }}</p>
+          <p class="category-kit-count">{{ products[category.name]?.length || 0 }} kits available</p>
+          <button type="button" class="sg-btn" [disabled]="!products[category.name]?.length" (click)="startEnquiry(category.name)">
+            <span class="ball-badge" aria-hidden="true">&#9917;</span>
+            View Kits <span class="sg-btn-arrow">&#8594;</span>
           </button>
         </div>
       </article>
-
-      <!-- AWAY KITS -->
-      <article class="offering-card">
-        <div class="offering-image away-image">
-          <span>02</span>
-        </div>
-        <div class="offering-content">
-          <h3>Away Kits</h3>
-          <p>
-            Alternative team uniforms designed for
-            away matches and competitions.
-          </p>
-          <button type="button" class="sg-btn"
-            (click)="startEnquiry('Away Kits')">
-            <span class="ball-badge" aria-hidden="true">
-              ⚽
-            </span>
-            Buy Now <span class="sg-btn-arrow">→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- TRAINING KITS -->
-      <article class="offering-card">
-        <div class="offering-image training-kit-image">
-          <span>03</span>
-        </div>
-        <div class="offering-content">
-          <h3>Training Kits</h3>
-          <p>
-            Football training uniforms for players,
-            clubs and sports academies.
-          </p>
-          <button type="button" class="sg-btn"
-            (click)="startEnquiry('Training Kits')">
-            <span class="ball-badge" aria-hidden="true">
-              ⚽
-            </span>
-            Buy Now <span class="sg-btn-arrow">→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- TRAINING GEAR -->
-      <article class="offering-card">
-        <div class="offering-image training-image">
-          <span>04</span>
-        </div>
-        <div class="offering-content">
-          <h3>Training Gear</h3>
-          <p>
-            Training accessories and equipment
-            for football practice and preparation.
-          </p>
-          <button type="button" class="sg-btn"
-            (click)="startEnquiry('Training Gear')">
-            <span class="ball-badge" aria-hidden="true">
-              ⚽
-            </span>
-            Buy Now <span class="sg-btn-arrow">→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MATCH EQUIPMENT -->
-      <article class="offering-card">
-        <div class="offering-image equipment-image">
-          <span>05</span>
-        </div>
-        <div class="offering-content">
-          <h3>Match Equipment</h3>
-          <p>
-            Football equipment and accessories
-            for matches and organised competitions.
-          </p>
-          <button type="button" class="sg-btn"
-            (click)="startEnquiry('Match Equipment')">
-            <span class="ball-badge" aria-hidden="true">
-              ⚽
-            </span>
-            Buy Now <span class="sg-btn-arrow">→</span>
-          </button>
-        </div>
-      </article>
-
     </div>
   </section>
 
