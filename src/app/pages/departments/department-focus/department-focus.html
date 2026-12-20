@@ -1,0 +1,21 @@
+<main class="focus-page">
+  <section class="focus-hero">
+    <div class="hero-inner">
+      <span class="eyebrow">{{ content.label }}</span>
+      <h1>{{ content.title }}</h1>
+      <p class="subtitle">{{ content.subtitle }}</p>
+      <a class="cta" href="#services">Explore our services <span>→</span></a>
+    </div>
+  </section>
+  <section class="intro wrap">
+    <span class="eyebrow green">WHAT WE DO</span>
+    <h2>Built around the needs of modern football</h2>
+    <p>{{ content.intro }}</p>
+  </section>
+  <section id="services" class="services">
+    <div class="wrap"><span class="eyebrow green">OUR SERVICES</span><h2>Practical support with a clear purpose</h2>
+      <div class="service-grid"><article *ngFor="let service of content.services; let i = index"><span class="number">0{{ i + 1 }}</span><h3>{{ service[0] }}</h3><p>{{ service[1] }}</p></article></div>
+    </div>
+  </section>
+  <section class="contact wrap"><div><span class="eyebrow green">START A CONVERSATION</span><h2>Ready to move your football project forward?</h2><p>Tell us what you are working towards and our department will help you identify the right next step.</p></div><a class="cta dark" routerLink="/">Contact SUPERGEN <span>→</span></a></section>
+</main>

@@ -8,6 +8,7 @@ import { FriendlyGamesEventsCompetitions } from './pages/departments/friendly-ga
 import { InternationalRelations } from './pages/departments/international-relations/international-relations';
 import { CommercialSponsorship } from './pages/departments/commercial-sponsorship/commercial-sponsorship';
 import { ClubServices } from './pages/departments/club-services/club-services';
+import { DepartmentFocus } from './pages/departments/department-focus/department-focus';
 
 import { adminAuthGuard } from './auth/admin-auth-guard';
 import { Applications } from './pages/admin/applications/applications';
@@ -99,6 +100,16 @@ export const routes: Routes = [
   {
     path: 'departments/club-services',
     component: ClubServices
+  },
+  {
+    path: 'departments/football-management',
+    component: DepartmentFocus,
+    data: { type: 'management' }
+  },
+  {
+    path: 'departments/sports-technology',
+    component: DepartmentFocus,
+    data: { type: 'technology' }
   },
   {
     path: 'departments/academy-scouting',

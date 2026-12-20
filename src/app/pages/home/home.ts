@@ -466,6 +466,8 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
 
   openDepartment(department: Department): void {
     const routes: Record<string, string> = {
+      'Football Management': '/departments/football-management',
+      'Sports Technology': '/departments/sports-technology',
       'Sportswear & Equipment': '/departments/sportswear-equipment',
       'Friendly Games, Events & Competitions':
         '/departments/friendly-games-events-competitions',
