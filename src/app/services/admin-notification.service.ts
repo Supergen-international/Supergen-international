@@ -2,7 +2,7 @@ import { Injectable, NgZone, OnDestroy, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Subscription, timer } from 'rxjs';
 
-export interface AdminNotification { id: number; action: string; details: string | null; timestamp: string; }
+export interface AdminNotification { id: number; action: string; details: string | null; timestamp: string; admin?: unknown; }
 
 @Injectable({ providedIn: 'root' })
 export class AdminNotificationService implements OnDestroy {
@@ -12,6 +12,7 @@ export class AdminNotificationService implements OnDestroy {
   private subscription?: Subscription;
   private latestId = 0;
   private lastToastId = 0;
+  private initialized = false;
   private toastTimer?: ReturnType<typeof setTimeout>;
   notifications: AdminNotification[] = [];
   unreadCount = 0;
@@ -45,27 +46,32 @@ export class AdminNotificationService implements OnDestroy {
   private load(): void {
     this.http.get<AdminNotification[]>(this.apiUrl, { withCredentials: true, params: { _t: Date.now().toString() } }).subscribe({
       next: entries => {
-        const visible = (entries || [])
-          .filter(entry => this.isAllowed(entry.action) && this.isIncoming(entry.action))
-          .sort((a, b) => b.id - a.id)
-          .slice(0, 12);
-        const previousLatest = this.latestId;
-        this.notifications = visible;
-        this.latestId = visible[0]?.id ?? this.latestId;
-        const seen = Number(localStorage.getItem(this.seenKey()) || 0);
-        this.refreshUnreadCounts();
-        this.changed.update(value => value + 1);
-        const newest = visible.find(entry => entry.id > Math.max(previousLatest, seen));
-        if (newest && newest.id > this.lastToastId) {
-          this.lastToastId = newest.id;
-          // Assign on the next turn so the shared layout renders the toast
-          // independently of any bell interaction.
-          this.zone.run(() => {
+        this.zone.run(() => {
+          const visible = (entries || [])
+            .filter(entry => this.isAllowed(entry.action) && this.isIncoming(entry))
+            .sort((a, b) => b.id - a.id)
+            .slice(0, 12);
+          const previousLatest = this.latestId;
+          this.notifications = visible;
+          this.latestId = visible[0]?.id ?? this.latestId;
+          const seen = Number(localStorage.getItem(this.seenKey()) || 0);
+          this.refreshUnreadCounts();
+          this.changed.update(value => value + 1);
+          // Load the existing activity list as the baseline. Only submissions
+          // received after the admin page is already open should pop a toast.
+          if (!this.initialized) {
+            this.initialized = true;
+            this.lastToastId = this.latestId;
+            return;
+          }
+          const newest = visible.find(entry => entry.id > Math.max(previousLatest, seen));
+          if (newest && newest.id > this.lastToastId) {
+            this.lastToastId = newest.id;
             this.toast = { ...newest };
-          });
-          if (this.toastTimer) clearTimeout(this.toastTimer);
-          this.toastTimer = setTimeout(() => this.zone.run(() => this.dismissToast()), 5000);
-        }
+            if (this.toastTimer) clearTimeout(this.toastTimer);
+            this.toastTimer = setTimeout(() => this.zone.run(() => this.dismissToast()), 5000);
+          }
+        });
       },
       error: () => { /* Keep management pages usable if notifications are unavailable. */ }
     });
@@ -110,8 +116,9 @@ export class AdminNotificationService implements OnDestroy {
     return false;
   }
 
-  private isIncoming(action: string): boolean {
-    const value = action.toLowerCase();
-    return !(/^(approved|rejected|changed candidate status|updated candidate|updated application)/.test(value));
+  private isIncoming(entry: AdminNotification): boolean {
+    // Public submissions are logged without an Admin relation. Admin reviews
+    // and edits carry the acting admin, regardless of their action wording.
+    return entry.admin == null;
   }
 }

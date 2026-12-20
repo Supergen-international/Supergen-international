@@ -76,7 +76,7 @@
   <div class="topbar-right">
     <span class="organization-name">SUPERGEN 2020 INTERNATIONAL</span>
     <div class="admin-notification-wrap">
-      <button class="notification-button" type="button" (click)="notifications.toggle()" [attr.aria-label]="notifications.unreadCount ? notifications.unreadCount + ' unread notifications' : 'Open notifications'">
+      <button class="notification-button" type="button" [attr.data-version]="notifications.changed()" (click)="notifications.toggle()" [attr.aria-label]="notifications.unreadCount ? notifications.unreadCount + ' unread notifications' : 'Open notifications'">
         <span aria-hidden="true">🔔</span>
         <b *ngIf="notifications.unreadCount">{{ notifications.unreadCount > 9 ? '9+' : notifications.unreadCount }}</b>
       </button>

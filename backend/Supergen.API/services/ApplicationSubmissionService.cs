@@ -108,12 +108,11 @@ namespace Supergen.API.Services
                 };
 
                 _context.Candidates.Add(candidate);
+                candidate.FullName = request.FullName.Trim();
+                candidate.Email = normalizedEmail;
+                candidate.PhoneNumber = request.PhoneNumber.Trim();
+                candidate.Country = request.CountryOfResidence.Trim();
             }
-
-            candidate.FullName = request.FullName.Trim();
-            candidate.Email = normalizedEmail;
-            candidate.PhoneNumber = request.PhoneNumber.Trim();
-            candidate.Country = request.CountryOfResidence.Trim();
 
             // Step 6: Check that the selected scholarship is still open.
             if (request.ScholarshipId.HasValue)

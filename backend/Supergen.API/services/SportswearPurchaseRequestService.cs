@@ -13,15 +13,18 @@ namespace Supergen.API.Services
         private readonly ApplicationDbContext _context;
         private readonly ActivityLogService _activityLogService;
         private readonly CatalogChangeNotifier _catalogChangeNotifier;
+        private readonly ClientEmailService _clientEmailService;
 
         public SportswearPurchaseRequestService(
             ApplicationDbContext context,
             ActivityLogService activityLogService,
-            CatalogChangeNotifier catalogChangeNotifier)
+            CatalogChangeNotifier catalogChangeNotifier,
+            ClientEmailService clientEmailService)
         {
             _context = context;
             _activityLogService = activityLogService;
             _catalogChangeNotifier = catalogChangeNotifier;
+            _clientEmailService = clientEmailService;
         }
 
         public async Task<SportswearPurchaseRequestResponse> CreateAsync(
@@ -126,6 +129,11 @@ namespace Supergen.API.Services
             await _activityLogService.LogAsync(
                 "Updated Kit Order",
                 $"Order #{purchaseRequest.Id} was updated to {status}.",
+                cancellationToken);
+            await _clientEmailService.SendOrderStatusAsync(
+                purchaseRequest.Email,
+                purchaseRequest.Kit?.Name ?? "your kit order",
+                status,
                 cancellationToken);
             _catalogChangeNotifier.NotifyOrderChanged();
             return MapAdminRequest(purchaseRequest);

@@ -17,15 +17,18 @@ namespace Supergen.API.Controllers
         private readonly ApplicationDbContext _context;
         private readonly ActivityLogService _activityLogService;
         private readonly IWebHostEnvironment _environment;
+        private readonly ClientEmailService _clientEmailService;
 
         public ApplicationController(
             ApplicationDbContext context,
             ActivityLogService activityLogService,
-            IWebHostEnvironment environment)
+            IWebHostEnvironment environment,
+            ClientEmailService clientEmailService)
         {
             _context = context;
             _activityLogService = activityLogService;
             _environment = environment;
+            _clientEmailService = clientEmailService;
         }
 
         /// <summary>Returns all applications and applicant review information.</summary>
@@ -220,13 +223,11 @@ namespace Supergen.API.Controllers
                 ? null
                 : adminNotes.Trim();
 
+            var candidate = await _context.Candidates
+                .FirstOrDefaultAsync(c => c.Id == application.CandidateId, cancellationToken);
+
             if (status == "Approved")
             {
-                var candidate = await _context.Candidates
-                    .FirstOrDefaultAsync(
-                        c => c.Id == application.CandidateId,
-                        cancellationToken);
-
                 if (candidate is not null)
                 {
                     candidate.Status = "Active";
@@ -237,6 +238,18 @@ namespace Supergen.API.Controllers
             await _activityLogService.LogAsync(
                 $"{status} Application",
                 $"{status} application ID: {application.Id}",
+                cancellationToken);
+
+            var scholarshipTitle = await _context.Scholarships
+                .Where(s => s.Id == application.ScholarshipId)
+                .Select(s => s.Title)
+                .FirstOrDefaultAsync(cancellationToken) ?? "your scholarship application";
+            await _clientEmailService.SendApplicationStatusAsync(
+                candidate?.Email,
+                candidate?.FullName ?? "Candidate",
+                scholarshipTitle,
+                status,
+                application.AdminNotes,
                 cancellationToken);
 
             return Ok(new { message = $"Application {status.ToLowerInvariant()} successfully." });
