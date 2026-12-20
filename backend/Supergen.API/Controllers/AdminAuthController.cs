@@ -64,7 +64,8 @@ namespace Supergen.API.Controllers
                 {
                     admin.Id,
                     admin.FullName,
-                    admin.Email
+                    admin.Email,
+                    admin.Role
                 }
             });
         }

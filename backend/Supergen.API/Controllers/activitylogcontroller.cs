@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Supergen.API.Data;
+using System.Security.Claims;
 
 namespace Supergen.API.Controllers
 {
@@ -23,7 +24,20 @@ namespace Supergen.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var logs = await _context.ActivityLogs
+            Response.Headers.CacheControl = "no-store, no-cache, must-revalidate";
+            Response.Headers.Pragma = "no-cache";
+            var query = _context.ActivityLogs.AsQueryable();
+            var role = User.FindFirstValue(ClaimTypes.Role)?.ToLowerInvariant() ?? "administrator";
+            if (role.Contains("academy") || role.Contains("scholarship"))
+                query = query.Where(log => log.Action.Contains("Application") || log.Action.Contains("Candidate") || log.Action.Contains("Scholarship"));
+            else if (role.Contains("operation") || role.Contains("sport"))
+                query = query.Where(log => log.Action.Contains("Kit") || log.Action.Contains("Order") || log.Action.Contains("Competition") || log.Action.Contains("Team") || log.Action.Contains("Match"));
+            else if (role.Contains("relation") || role.Contains("sponsor"))
+                query = query.Where(log => log.Action.Contains("International") || log.Action.Contains("Sponsor"));
+            else if (role != "administrator" && role != "admin" && role != "super admin")
+                query = query.Where(log => false);
+
+            var logs = await query
                 .Include(log => log.Admin)
                 .OrderByDescending(log => log.Timestamp)
                 .Select(log => new

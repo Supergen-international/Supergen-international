@@ -1,6 +1,7 @@
 
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { UserAuthService } from '../../../auth/user-auth.service';
 import {
   ChangeDetectorRef,
   Component,
@@ -91,6 +92,7 @@ interface ApplicationSubmissionResponse {
 })
 export class AcademyScouting implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
+  private readonly userAuth = inject(UserAuthService);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
   private readonly route = inject(ActivatedRoute);
 
@@ -206,6 +208,7 @@ export class AcademyScouting implements OnInit, OnDestroy {
 
   // Scroll smoothly to the academy application form.
   scrollToApplication(): void {
+    if (!this.userAuth.requireSignIn('/departments/academy-scouting')) return;
     document.getElementById('academy-application')?.scrollIntoView({
       behavior: 'smooth',
       block: 'start'
@@ -439,6 +442,7 @@ export class AcademyScouting implements OnInit, OnDestroy {
   }
 
   submitApplication(): void {
+    if (!this.userAuth.requireSignIn('/departments/academy-scouting')) return;
     this.errorMessage.set('');
 
     if (
@@ -467,6 +471,9 @@ export class AcademyScouting implements OnInit, OnDestroy {
         formData.append(fieldName, String(value));
       }
     }
+
+    const signedInEmail = this.userAuth.currentEmail();
+    if (signedInEmail) formData.set('EmailAddress', signedInEmail);
 
     const formFileNames: Record<DocumentField, string> = {
       profilePhoto: 'ProfilePhoto',
@@ -499,6 +506,13 @@ export class AcademyScouting implements OnInit, OnDestroy {
       formData
     ).subscribe({
       next: (response) => {
+        this.userAuth.rememberTracking({
+          id: response.id,
+          type: 'Scholarship application',
+          title: this.selectedScholarshipTitle,
+          status: 'Pending',
+          createdAt: response.submittedAt
+        });
         this.submissionId.set(response.id);
         this.submitting.set(false);
         this.submitted.set(true);

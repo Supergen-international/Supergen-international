@@ -38,11 +38,9 @@ namespace Supergen.API.Controllers
         // through each application's linked candidate record.
         private IQueryable<Candidate> GetApprovedApplicants()
         {
-            return _context.Applications
+            return _context.Candidates
                 .AsNoTracking()
-                .Where(a => a.Status == "Approved")
-                .Select(a => a.Candidate!)
-                .Distinct();
+                .Where(c => c.Applications.Any(a => a.Status == "Approved"));
         }
 
         // GET: api/admin/candidates
@@ -50,19 +48,23 @@ namespace Supergen.API.Controllers
         public async Task<IActionResult> GetAll(
             CancellationToken cancellationToken)
         {
+            // Return one row per candidate. Their approved applications are
+            // loaded only when the admin opens the details view.
             var candidates = await GetApprovedApplicants()
-                .OrderByDescending(c => c.CreatedAt)
-                .Select(c => new
+                .OrderByDescending(c => c.Applications
+                    .Where(a => a.Status == "Approved")
+                    .Max(a => a.SubmittedAt))
+                .Select(a => new
                 {
-                    c.Id,
-                    c.FullName,
-                    c.Email,
-                    c.PhoneNumber,
-                    c.Country,
-                    c.Status,
-                    c.CreatedAt,
-                    TotalApplications = c.Applications.Count(a =>
-                        a.Status == "Approved")
+                    a.Id,
+                    a.FullName,
+                    a.Email,
+                    a.PhoneNumber,
+                    a.Country,
+                    a.Status,
+                    a.CreatedAt,
+                    TotalApplications = a.Applications.Count(application =>
+                        application.Status == "Approved")
                 })
                 .ToListAsync(cancellationToken);
 

@@ -74,7 +74,8 @@ get rejectedCount(): number {
       )
       .subscribe({
         next: (data) => {
-          this.applications = data;
+          this.applications = [...(data || [])].sort((a, b) =>
+            this.createdAtValue(b.submittedAt) - this.createdAtValue(a.submittedAt));
           this.cdr.markForCheck();
         },
         error: (error) => {
@@ -82,6 +83,11 @@ get rejectedCount(): number {
           this.errorMessage = this.getError(error);
         }
       });
+  }
+
+  private createdAtValue(value: string): number {
+    const timestamp = Date.parse(value);
+    return Number.isNaN(timestamp) ? 0 : timestamp;
   }
 
   reviewApplication(

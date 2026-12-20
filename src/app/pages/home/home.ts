@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Footer } from '../../components/footer/footer';
 import { Navbar } from '../../components/navbar/navbar';
+import { UserAuthService } from '../../auth/user-auth.service';
 
 export type CorporateAccent = 'green' | 'yellow' | 'red';
 
@@ -91,6 +92,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly router = inject(Router);
   private readonly http = inject(HttpClient);
+  private readonly userAuth = inject(UserAuthService);
 
   private observer: IntersectionObserver | null = null;
   private pointerStartX: number | null = null;
@@ -181,6 +183,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   }
 
   applyForScholarship(id: number): void {
+    if (!this.userAuth.requireSignIn('/departments/academy-scouting?scholarshipId=' + id)) return;
     this.router.navigate(['/departments/academy-scouting'], {
       queryParams: { scholarshipId: id }
     });

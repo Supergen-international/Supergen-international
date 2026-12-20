@@ -55,6 +55,29 @@
         <a href="/#about" [class.is-active]="activeSection() === 'about'" (click)="selectSection('about')">About Us</a>
         <a href="/#departments" [class.is-active]="activeSection() === 'departments'" (click)="selectSection('departments')">Our Departments</a>
         <a href="/#contact" [class.is-active]="activeSection() === 'contact'" (click)="selectSection('contact')">Contact Us</a>
+        @if (!userAuth.signedIn()) {
+          <a href="/login" class="nav-login" (click)="closeMenu()">Sign in / Register</a>
+        } @else {
+          <span class="nav-user-status">Signed in</span>
+          <div class="client-notification-wrap" [attr.data-version]="statusNotifications.changed()">
+            <button type="button" class="client-notification-button" (click)="statusNotifications.togglePanel()" aria-label="Open notifications">
+              <span aria-hidden="true">🔔</span>
+              <b *ngIf="statusNotifications.unreadCount">{{ statusNotifications.unreadCount > 9 ? '9+' : statusNotifications.unreadCount }}</b>
+            </button>
+            <div class="client-notification-panel" *ngIf="statusNotifications.panelOpen">
+              <div class="client-notification-heading"><strong>Notifications</strong><button type="button" (click)="statusNotifications.togglePanel()">×</button></div>
+              <p *ngIf="!statusNotifications.notifications.length" class="client-notification-empty">No new notifications.</p>
+              <article *ngFor="let notification of statusNotifications.notifications" class="client-notification-item">
+                <strong>Status updated</strong>
+                <p>{{ notification.message }}</p>
+                <time>{{ notification.createdAt | date:'short' }}</time>
+              </article>
+              <a class="client-notification-track-link" href="/tracking" (click)="statusNotifications.togglePanel()">View Track Status</a>
+            </div>
+          </div>
+          <a href="/tracking" class="nav-login" (click)="closeMenu()">Track status</a>
+          <button type="button" class="nav-login nav-logout" (click)="logout()">Log out</button>
+        }
 
         <a href="/#contact" class="nav-cta" (click)="selectSection('contact')">
           <span class="nav-ball" aria-hidden="true">
@@ -73,3 +96,9 @@
   </nav>
 
 </header>
+
+<div class="client-status-toast" *ngIf="statusNotifications.message" role="status" aria-live="polite">
+  <span class="client-status-toast-icon" aria-hidden="true">✓</span>
+  <div><strong>Status updated</strong><p>{{ statusNotifications.message }}</p></div>
+  <button type="button" aria-label="Dismiss notification" (click)="statusNotifications.dismiss()">×</button>
+</div>

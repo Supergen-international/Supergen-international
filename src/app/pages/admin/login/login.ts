@@ -11,6 +11,7 @@ interface AdminLoginResponse {
     id: number;
     fullName: string;
     email: string;
+    role: string;
   };
 }
 
@@ -29,6 +30,9 @@ export class Login {
   password = '';
   errorMessage = '';
   isLoading = false;
+  showPassword = false;
+
+  togglePassword(): void { this.showPassword = !this.showPassword; }
 
   private apiUrl = 'http://localhost:5088/api/admin/login';
   private csrfUrl = 'http://localhost:5088/api/admin/csrf';

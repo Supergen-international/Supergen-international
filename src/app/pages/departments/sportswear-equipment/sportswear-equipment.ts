@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
+import { UserAuthService } from '../../../auth/user-auth.service';
 
 interface Category {
   id: number;
@@ -57,6 +58,7 @@ export class SportswearEquipment implements OnInit, OnDestroy {
 
   private readonly http = inject(HttpClient);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly userAuth = inject(UserAuthService);
 
   private readonly apiUrl = 'http://localhost:5088/api';
   private readonly serverUrl = 'http://localhost:5088';
@@ -208,6 +210,7 @@ export class SportswearEquipment implements OnInit, OnDestroy {
 
   // Open the product selection modal
   startEnquiry(category: string): void {
+    if (!this.userAuth.requireSignIn('/departments/sportswear-equipment')) return;
     this.selectedProduct.set(category);
     this.selectedItems.set([]);
     this.currentStep.set(1);
@@ -304,6 +307,7 @@ export class SportswearEquipment implements OnInit, OnDestroy {
 
   // Submit one purchase request for each selected product
   submitEnquiry(form: NgForm): void {
+    if (!this.userAuth.requireSignIn('/departments/sportswear-equipment')) return;
     const selected = this.selectedItems();
 
     if (form.invalid || selected.length === 0) {
@@ -317,7 +321,7 @@ export class SportswearEquipment implements OnInit, OnDestroy {
     const submissions = selected.map(product => {
       const request: PurchaseRequest = {
         customerName: form.value.fullName,
-        email: form.value.email,
+        email: this.userAuth.currentEmail() || form.value.email,
         phone: form.value.phone,
         organization: form.value.organisation || '',
         productId: product.item.id,
@@ -326,7 +330,7 @@ export class SportswearEquipment implements OnInit, OnDestroy {
         additionalRequirements: form.value.message || ''
       };
 
-      return this.http.post(
+      return this.http.post<{ id: number; status: string; createdAtUtc: string }>(
         `${this.apiUrl}/purchaserequests`,
         request
       );
@@ -338,6 +342,14 @@ export class SportswearEquipment implements OnInit, OnDestroy {
     forkJoin(submissions).subscribe({
       next: (responses) => {
         console.log('Purchase requests saved:', responses);
+        responses.forEach((response, index) => this.userAuth.rememberTracking({
+          id: response.id,
+          type: 'Order',
+          title: selected[index]?.item.name || 'Sportswear order',
+          status: response.status,
+          createdAt: response.createdAtUtc,
+          quantity: selected[index]?.quantity
+        }));
 
         this.isSubmitting.set(false);
         this.submitted.set(true);

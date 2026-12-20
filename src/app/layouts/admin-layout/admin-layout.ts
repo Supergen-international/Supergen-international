@@ -1,22 +1,28 @@
 
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { switchMap } from 'rxjs';
+import { AdminNotificationService } from '../../services/admin-notification.service';
 
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.css'
 })
-export class AdminLayout {
+export class AdminLayout implements OnInit, OnDestroy {
 constructor(
   private router: Router,
-  private http: HttpClient
+  private http: HttpClient,
+  public notifications: AdminNotificationService
 ) {}
+
+ngOnInit(): void { this.notifications.start(); }
+ngOnDestroy(): void { this.notifications.stop(); }
 
 logout(): void {
   this.http.get<{ token: string }>('http://localhost:5088/api/admin/csrf')

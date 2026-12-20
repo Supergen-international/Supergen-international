@@ -1,0 +1,39 @@
+.tracking-page
+{min-height:100vh;background:#f4f8f4;padding:70px 22px}
+.tracking-shell{max-width:900px;margin:auto}
+.tracking-notification{position:fixed;z-index:20;top:24px;right:24px;display:flex;align-items:flex-start;gap:12px;width:min(390px,calc(100vw - 40px));padding:15px 16px;background:#123b24;color:#fff;border-left:4px solid #e8c547;border-radius:10px;box-shadow:0 14px 35px #123b2450}.tracking-notification-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e8c547;color:#123b24;font-weight:900}.tracking-notification strong{font-size:13px}.tracking-notification p{margin:4px 0 0;color:#dce6df;font-size:12px;line-height:1.4}.tracking-notification button{margin-left:auto;border:0;background:transparent;color:#dce6df;font-size:20px;line-height:1;cursor:pointer}
+.eyebrow{color:#168044;font-size:11px;font-weight:900;letter-spacing:1.8px}
+.tracking-shell h1{color:#123b24;font-size:36px;margin:8px 0}
+.intro{color:#66756b;margin-bottom:30px}.tracking-list{display:grid;gap:13px}
+.tracking-card{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;padding:22px 24px;border:1px solid #dfe9e1;border-radius:12px;box-shadow:0 8px 22px #123b2409}
+.type{color:#168044;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.tracking-card h2{color:#123b24;font-size:18px;margin:7px 0}
+.tracking-card p{color:#77857b;font-size:12px;margin:0}
+.status{padding:7px 11px;border-radius:999px;background:#edf2ee;color:#34513e;font-size:11px;font-weight:900}
+.status.approved,.status.fulfilled,
+.status.completed{background:#e3f4e8;color:#176b3a}
+.status.rejected,
+.status.cancelled{background:#fae8e7;color:#a62d2d}
+.state{padding:35px;background:#fff;border-radius:12px;color:#66756b}
+.error{color:#a62d2d}@media(max-width:600px){.tracking-card{align-items:flex-start;flex-direction:column}
+.tracking-shell h1{font-size:30px}}
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  margin-bottom: 28px;
+  background: #123b24;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.back-button:hover {
+  background: #168044;
+  transform: translateY(-2px);
+}

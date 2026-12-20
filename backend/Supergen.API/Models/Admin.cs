@@ -10,6 +10,8 @@ namespace Supergen.API.Models
 
         public string PasswordHash { get; set; } = string.Empty;
 
+        public string Role { get; set; } = "Administrator";
+
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }

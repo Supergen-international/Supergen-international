@@ -44,6 +44,11 @@ namespace Supergen.API.Data
                 .HasIndex(a => a.Email)
                 .IsUnique();
 
+            modelBuilder.Entity<Admin>()
+                .Property(a => a.Role)
+                .HasMaxLength(50)
+                .HasDefaultValue("Administrator");
+
             // Candidate configuration
            modelBuilder.Entity<Candidate>()
     .Property(c => c.Status)

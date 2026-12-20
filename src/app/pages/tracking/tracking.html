@@ -1,0 +1,23 @@
+<main class="tracking-page"><section class="tracking-shell"><p class="eyebrow">CLIENT PORTAL</p>
+<div class="tracking-notification" *ngIf="statusNotification" role="status" aria-live="polite">
+  <span class="tracking-notification-icon" aria-hidden="true">✓</span>
+  <div><strong>Status updated</strong><p>{{ statusNotification }}</p></div>
+  <button type="button" aria-label="Dismiss notification" (click)="statusNotification = ''">×</button>
+</div>
+<h1>Track your progress</h1><p class="intro">Follow your sportswear orders and scholarship applications as their status changes.</p>
+<button class="back-button" (click)="goToDashboard()">
+  ← Back to Dashboard
+</button>
+<div *ngIf="loading" class="state">Loading your activity…</div>
+<div *ngIf="!loading && error" class="state error">{{ error }}</div>
+<div *ngIf="!loading && !error && items.length === 0" class="state">No orders or scholarship applications found yet.</div>
+<div class="tracking-list" *ngIf="!loading && !error"><article class="tracking-card" *ngFor="let item of items"><div>
+    <span class="type">{{ item.type }}</span>
+    <h2>{{ item.title }}</h2>
+    <p>Reference #{{ item.id }} · {{ item.createdAt | date:'mediumDate' }}<span *ngIf="item.quantity"> · Quantity {{ item.quantity }}</span></p>
+    <p class="review-reason" *ngIf="item.type === 'Scholarship application'">
+        <strong>Review reason:</strong> {{ item.reason || 'No review reason provided.' }}
+    </p>
+</div>
+<span class="status" [ngClass]="statusClass(item.status)">{{ item.status }}</span>
+</article></div></section></main>

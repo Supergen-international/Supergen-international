@@ -192,7 +192,11 @@ export class Candidates implements OnInit, OnDestroy {
     )
     .subscribe({
       next: (data: Candidate[]) => {
-        this.candidates = [...(data || [])];
+        // The table represents candidates, so one candidate ID can only occupy
+        // one row. Their applications remain available in the details view.
+        this.candidates = Array.from(
+          new Map((data || []).map(candidate => [candidate.id, candidate])).values()
+        );
 
         this.candidates.forEach(candidate => {
           if (!this.dirtyStatusDraftIds.has(candidate.id)) {

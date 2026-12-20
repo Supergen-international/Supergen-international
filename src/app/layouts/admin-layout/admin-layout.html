@@ -14,16 +14,19 @@
 
       <p class="menu-label">MANAGEMENT</p>
 
-      <a routerLink="/admin/scholarships" routerLinkActive="active">
+      <a routerLink="/admin/scholarships" routerLinkActive="active" (click)="notifications.markSectionRead('applications')">
         Scholarships
+        <b class="nav-notification-count" *ngIf="notifications.unreadFor('applications')">+{{ notifications.unreadFor('applications') }}</b>
       </a>
 
-      <a routerLink="/admin/applications" routerLinkActive="active">
+      <a routerLink="/admin/applications" routerLinkActive="active" (click)="notifications.markSectionRead('applications')">
         Applications
+        <b class="nav-notification-count" *ngIf="notifications.unreadFor('applications')">+{{ notifications.unreadFor('applications') }}</b>
       </a>
 
-      <a routerLink="/admin/candidates" routerLinkActive="active">
+      <a routerLink="/admin/candidates" routerLinkActive="active" (click)="notifications.markSectionRead('applications')">
         Candidates
+        <b class="nav-notification-count" *ngIf="notifications.unreadFor('applications')">+{{ notifications.unreadFor('applications') }}</b>
       </a>
 
 
@@ -33,24 +36,29 @@
         Kit Management
       </a>
 
-      <a routerLink="/admin/orders" routerLinkActive="active">
+      <a routerLink="/admin/orders" routerLinkActive="active" (click)="notifications.markSectionRead('orders')">
         Orders
+        <b class="nav-notification-count" *ngIf="notifications.unreadFor('orders')">+{{ notifications.unreadFor('orders') }}</b>
       </a>
 
-     <a routerLink="/admin/international-relations" routerLinkActive="active">
+     <a routerLink="/admin/international-relations" routerLinkActive="active" (click)="notifications.markSectionRead('international')">
   International Relations
+  <b class="nav-notification-count" *ngIf="notifications.unreadFor('international')">+{{ notifications.unreadFor('international') }}</b>
 </a>
 
-      <a routerLink="/admin/sponsorships" routerLinkActive="active">
+      <a routerLink="/admin/sponsorships" routerLinkActive="active" (click)="notifications.markSectionRead('sponsorships')">
         Sponsorships
+        <b class="nav-notification-count" *ngIf="notifications.unreadFor('sponsorships')">+{{ notifications.unreadFor('sponsorships') }}</b>
       </a>
 
-      <a routerLink="/admin/competitions" routerLinkActive="active">
+      <a routerLink="/admin/competitions" routerLinkActive="active" (click)="notifications.markSectionRead('competitions')">
         Competitions
+        <b class="nav-notification-count" *ngIf="notifications.unreadFor('competitions')">+{{ notifications.unreadFor('competitions') }}</b>
       </a>
 
-      <a routerLink="/admin/teams" routerLinkActive="active">
+      <a routerLink="/admin/teams" routerLinkActive="active" (click)="notifications.markSectionRead('teams')">
         Teams
+        <b class="nav-notification-count" *ngIf="notifications.unreadFor('teams')">+{{ notifications.unreadFor('teams') }}</b>
       </a>
 
       <p class="menu-label">SYSTEM</p>
@@ -67,6 +75,21 @@
 
   <div class="topbar-right">
     <span class="organization-name">SUPERGEN 2020 INTERNATIONAL</span>
+    <div class="admin-notification-wrap">
+      <button class="notification-button" type="button" (click)="notifications.toggle()" [attr.aria-label]="notifications.unreadCount ? notifications.unreadCount + ' unread notifications' : 'Open notifications'">
+        <span aria-hidden="true">🔔</span>
+        <b *ngIf="notifications.unreadCount">{{ notifications.unreadCount > 9 ? '9+' : notifications.unreadCount }}</b>
+      </button>
+      <div class="admin-notification-panel" *ngIf="notifications.open">
+        <div class="notification-panel-heading"><strong>Notifications</strong><button type="button" (click)="notifications.close()">×</button></div>
+        <p *ngIf="!notifications.notifications.length" class="notification-empty">No notifications for your role.</p>
+        <article *ngFor="let notification of notifications.notifications" class="admin-notification-item">
+          <strong>{{ notification.action }}</strong>
+          <p>{{ notification.details || 'New management activity.' }}</p>
+          <time>{{ notification.timestamp | date:'short' }}</time>
+        </article>
+      </div>
+    </div>
     <button class="logout-btn" type="button" (click)="logout()">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
@@ -75,6 +98,11 @@
     </button>
   </div>
 </header>
+
+<div class="admin-notification-toast" [attr.data-version]="notifications.changed()" *ngIf="notifications.toast">
+  <strong>{{ notifications.toast.action }}</strong>
+  <span>{{ notifications.toast.details || 'New management activity.' }}</span>
+</div>
 
     <section class="page-content">
       <router-outlet></router-outlet>

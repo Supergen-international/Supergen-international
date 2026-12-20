@@ -43,7 +43,8 @@ namespace Supergen.API.Services
             {
                 new Claim(ClaimTypes.NameIdentifier, admin.Id.ToString()),
                 new Claim(ClaimTypes.Name, admin.FullName),
-                new Claim(ClaimTypes.Email, admin.Email)
+                new Claim(ClaimTypes.Email, admin.Email),
+                new Claim(ClaimTypes.Role, string.IsNullOrWhiteSpace(admin.Role) ? "Administrator" : admin.Role)
             };
 
             var credentials = new SigningCredentials(

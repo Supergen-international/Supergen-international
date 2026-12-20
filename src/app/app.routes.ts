@@ -23,8 +23,12 @@ import { ActivityLogs } from './pages/admin/activity-logs/activity-logs';
 import { Candidates } from './pages/admin/candidates/candidates';
 import { AdminOrders } from './pages/admin/orders/orders';
 import { Sponsorships } from './pages/admin/sponsorships/sponsorships';
+import { UserLogin } from './pages/login/login';
+import { Tracking } from './pages/tracking/tracking';
 
 export const routes: Routes = [
+  { path: 'login', component: UserLogin },
+  { path: 'tracking', component: Tracking },
   {
     path: 'admin/login',
     component: Login

@@ -84,6 +84,11 @@
   box-shadow: 0 0 0 3px #b69b321a;
 }
 
+.password-field { position: relative; }
+.password-field input { width: 100%; padding-right: 46px; box-sizing: border-box; }
+.eye-button { width: auto; position: absolute; right: 5px; top: 50%; transform: translateY(-50%); margin: 0; padding: 7px; border: 0; background: transparent; color: #527060; font-size: 18px; line-height: 1; cursor: pointer; }
+.eye-button:hover { color: #168044; }
+
 button {
   width: 100%;
   padding: 14px;
