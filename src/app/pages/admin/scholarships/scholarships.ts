@@ -35,6 +35,7 @@ export class Scholarships implements OnInit,OnDestroy {
 selectedVideoApplication: Application | null = null;
 videoPlaybackUrl: SafeUrl | null = null;
 private videoObjectUrl: string | null = null;
+private refreshTimer: ReturnType<typeof setInterval> | undefined;
 
 videoLoading = false;
 watchVideo(application: Application): void {
@@ -84,6 +85,10 @@ closeVideo(): void {
 }
 
 ngOnDestroy(): void {
+  if (this.refreshTimer) {
+    clearInterval(this.refreshTimer);
+    this.refreshTimer = undefined;
+  }
   this.closeVideo();
 }
 
@@ -120,11 +125,14 @@ ngOnDestroy(): void {
 
   ngOnInit(): void {
     this.loadData();
+    this.refreshTimer = setInterval(() => this.loadData(true), 5000);
   }
 
-  loadData(): void {
-    this.loading = true;
-    this.errorMessage = '';
+  loadData(silent = false): void {
+    if (!silent) {
+      this.loading = true;
+      this.errorMessage = '';
+    }
 
     this.scholarshipService.getScholarships().subscribe({
       next: (data) => {

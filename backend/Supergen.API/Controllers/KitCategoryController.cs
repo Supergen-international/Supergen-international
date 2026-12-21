@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -54,8 +53,7 @@ namespace Supergen.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(
-            KitCategoryRequest request)
+        public async Task<IActionResult> Create(KitCategoryRequest request)
         {
             var name = request.Name.Trim();
 
@@ -74,6 +72,7 @@ namespace Supergen.API.Controllers
 
             _context.KitCategories.Add(category);
             await _context.SaveChangesAsync();
+
             _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
@@ -85,10 +84,10 @@ namespace Supergen.API.Controllers
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(
-            int id, KitCategoryRequest request)
+            int id,
+            KitCategoryRequest request)
         {
-            var category = await _context.KitCategories
-                .FindAsync(id);
+            var category = await _context.KitCategories.FindAsync(id);
 
             if (category == null)
                 return NotFound("Kit category not found.");
@@ -104,12 +103,12 @@ namespace Supergen.API.Controllers
 
             category.Name = name;
             category.Description = request.Description;
+
             if (request.IsActive.HasValue)
-            {
                 category.IsActive = request.IsActive.Value;
-            }
 
             await _context.SaveChangesAsync();
+
             _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
@@ -122,60 +121,103 @@ namespace Supergen.API.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var category = await _context.KitCategories
-                .Include(c => c.Kits)
-                .FirstOrDefaultAsync(c => c.Id == id);
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync();
 
-            if (category == null)
-                return NotFound("Kit category not found.");
+            string categoryName;
+            int kitCount;
 
-            var kitIds = category.Kits.Select(kit => kit.Id).ToArray();
-            var kitCount = category.Kits.Count;
-            var purchaseRequests = kitIds.Length == 0
-                ? new List<SportswearPurchaseRequest>()
-                : await _context.SportswearPurchaseRequests
-                    .Where(request => kitIds.Contains(request.KitId))
-                    .ToListAsync();
-            var orderItems = kitIds.Length == 0
-                ? new List<OrderItem>()
-                : await _context.OrderItems
-                    .Where(item => kitIds.Contains(item.KitId))
-                    .ToListAsync();
-
-            var affectedOrderIds = orderItems
-                .Select(item => item.OrderId)
-                .Distinct()
-                .ToArray();
-            var orders = affectedOrderIds.Length == 0
-                ? new List<Order>()
-                : await _context.Orders
-                    .Where(order => affectedOrderIds.Contains(order.Id))
-                    .ToListAsync();
-
-            foreach (var order in orders)
+            try
             {
-                order.TotalAmount -= orderItems
-                    .Where(item => item.OrderId == order.Id)
-                    .Sum(item => item.Subtotal);
-                order.UpdatedAt = DateTime.UtcNow;
+                var category = await _context.KitCategories
+                    .Include(c => c.Kits)
+                    .FirstOrDefaultAsync(c => c.Id == id);
+
+                if (category == null)
+                    return NotFound("Kit category not found.");
+
+                categoryName = category.Name;
+
+                var kits = category.Kits.ToList();
+                kitCount = kits.Count;
+
+                var kitNames = kits.ToDictionary(
+                    kit => kit.Id,
+                    kit => kit.Name);
+
+                var kitIds = kitNames.Keys.ToArray();
+
+                if (kitIds.Length > 0)
+                {
+                    // Preserve historical order items.
+                    var orderItems = await _context.OrderItems
+                        .Where(item =>
+                            item.KitId.HasValue &&
+                            kitIds.Contains(item.KitId.Value))
+                        .ToListAsync();
+
+                    foreach (var item in orderItems)
+                    {
+                        if (string.IsNullOrWhiteSpace(item.KitName) &&
+                            item.KitId.HasValue &&
+                            kitNames.TryGetValue(
+                                item.KitId.Value,
+                                out var kitName))
+                        {
+                            item.KitName = kitName;
+                        }
+
+                        item.KitId = null;
+                    }
+
+                    // Preserve historical customer purchase requests.
+                    var purchaseRequests =
+                        await _context.SportswearPurchaseRequests
+                            .Where(request =>
+                                request.KitId.HasValue &&
+                                kitIds.Contains(request.KitId.Value))
+                            .ToListAsync();
+
+                    foreach (var request in purchaseRequests)
+                    {
+                        if (string.IsNullOrWhiteSpace(request.KitName) &&
+                            request.KitId.HasValue &&
+                            kitNames.TryGetValue(
+                                request.KitId.Value,
+                                out var kitName))
+                        {
+                            request.KitName = kitName;
+                        }
+
+                        request.KitId = null;
+                    }
+
+                    // Delete the kits, but keep their historical records.
+                    _context.Kits.RemoveRange(kits);
+                }
+
+                _context.KitCategories.Remove(category);
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
             }
 
-            _context.OrderItems.RemoveRange(orderItems);
-            _context.SportswearPurchaseRequests.RemoveRange(purchaseRequests);
-            _context.Kits.RemoveRange(category.Kits);
-            _context.KitCategories.Remove(category);
-            await _context.SaveChangesAsync();
             _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
                 "Deleted Kit Category",
-                $"Deleted kit category: {category.Name}, {kitCount} kits, and {orderItems.Count} order lines.");
+                $"Deleted category: {categoryName}, {kitCount} kits. " +
+                "Historical orders and purchase requests preserved.");
 
             return Ok(new
             {
-                message = "Kit category and assigned data deleted successfully.",
-                deletedKitCount = kitCount,
-                deletedOrderLineCount = orderItems.Count
+                message = "Category and assigned kits deleted successfully. Historical records were preserved.",
+                deletedKitCount = kitCount
             });
         }
     }

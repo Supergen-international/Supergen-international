@@ -96,7 +96,8 @@ namespace Supergen.API.Services
 
             var candidate = await _context.Candidates
                 .FirstOrDefaultAsync(
-                    c => c.Email.ToUpper() == normalizedEmail,
+                    c => c.Email.ToUpper() == normalizedEmail &&
+                         c.FullName.ToUpper() == request.FullName.Trim().ToUpper(),
                     cancellationToken);
 
             if (candidate is null)

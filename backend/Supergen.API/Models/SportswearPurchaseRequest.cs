@@ -1,3 +1,4 @@
+
 using System.Text.Json.Serialization;
 
 namespace Supergen.API.Models
@@ -14,10 +15,9 @@ namespace Supergen.API.Models
 
         public string Organization { get; set; } = string.Empty;
 
-        public int KitId { get; set; }
-
         public Kit? Kit { get; set; }
 
+        // Historical product name
         public int Quantity { get; set; }
 
         public string PreferredSize { get; set; } = string.Empty;
@@ -27,6 +27,10 @@ namespace Supergen.API.Models
         public string Status { get; set; } = "Pending";
 
         public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+
+        public int? KitId { get; set; }
+
+        public string KitName { get; set; } = string.Empty;
 
         [JsonIgnore]
         public int? LegacySportswearId { get; set; }

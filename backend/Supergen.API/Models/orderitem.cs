@@ -4,10 +4,11 @@ namespace Supergen.API.Models
     {
         public int Id { get; set; }
 
+        public int? KitId { get; set; }
+
         public int OrderId { get; set; }
         public Order? Order { get; set; }
 
-        public int KitId { get; set; }
         public Kit? Kit { get; set; }
 
         public string KitName { get; set; } = string.Empty;

@@ -74,6 +74,10 @@ export class SportswearEquipment implements OnInit, OnDestroy {
   readonly isLoadingProducts = signal(false);
   readonly isSubmitting = signal(false);
   readonly errorMessage = signal('');
+  customerName = '';
+  customerEmail = '';
+  emailConfirmed = false;
+  private confirmedEmail = '';
 
   readonly products: Record<string, SampleProduct[]> = {};
 
@@ -218,6 +222,10 @@ export class SportswearEquipment implements OnInit, OnDestroy {
     this.currentStep.set(1);
     this.submitted.set(false);
     this.errorMessage.set('');
+    this.customerName = this.userAuth.currentName();
+    this.customerEmail = this.userAuth.currentEmail();
+    this.emailConfirmed = false;
+    this.confirmedEmail = '';
     this.showEnquiryModal.set(true);
 
     if (this.isLoadingProducts()) {
@@ -305,9 +313,23 @@ export class SportswearEquipment implements OnInit, OnDestroy {
     this.submitted.set(false);
     this.errorMessage.set('');
     this.isSubmitting.set(false);
+    this.emailConfirmed = false;
+    this.confirmedEmail = '';
   }
 
   // Submit one purchase request for each selected product
+  onEmailChanged(email: string): void {
+    if (email.trim().toLowerCase() !== this.confirmedEmail) {
+      this.emailConfirmed = false;
+    }
+  }
+
+  confirmEmail(): void {
+    this.confirmedEmail = this.emailConfirmed
+      ? this.customerEmail.trim().toLowerCase()
+      : '';
+  }
+
   submitEnquiry(form: NgForm): void {
     if (!this.userAuth.requireSignIn('/departments/sportswear-equipment')) return;
     const selected = this.selectedItems();
@@ -320,10 +342,17 @@ export class SportswearEquipment implements OnInit, OnDestroy {
       return;
     }
 
+    if (!this.emailConfirmed || this.confirmedEmail !== form.value.email.trim().toLowerCase()) {
+      this.errorMessage.set('Please confirm that this is your email address.');
+      return;
+    }
+
+    this.userAuth.updateCurrentEmail(form.value.email);
+
     const submissions = selected.map(product => {
       const request: PurchaseRequest = {
-        customerName: form.value.fullName,
-        email: this.userAuth.currentEmail() || form.value.email,
+        customerName: this.userAuth.currentName() || form.value.fullName,
+        email: form.value.email.trim(),
         phone: form.value.phone,
         organization: form.value.organisation || '',
         productId: product.item.id,

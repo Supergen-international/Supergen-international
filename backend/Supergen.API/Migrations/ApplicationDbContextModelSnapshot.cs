@@ -611,7 +611,7 @@ namespace Supergen.API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("KitId")
+                    b.Property<int?>("KitId")
                         .HasColumnType("int");
 
                     b.Property<string>("KitName")
@@ -742,8 +742,12 @@ namespace Supergen.API.Migrations
                         .HasMaxLength(320)
                         .HasColumnType("nvarchar(320)");
 
-                    b.Property<int>("KitId")
+                    b.Property<int?>("KitId")
                         .HasColumnType("int");
+
+                    b.Property<string>("KitName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("LegacySportswearId")
                         .HasColumnType("int");
@@ -955,8 +959,7 @@ namespace Supergen.API.Migrations
                     b.HasOne("Supergen.API.Models.Kit", "Kit")
                         .WithMany()
                         .HasForeignKey("KitId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Supergen.API.Models.Order", "Order")
                         .WithMany("Items")
@@ -974,8 +977,7 @@ namespace Supergen.API.Migrations
                     b.HasOne("Supergen.API.Models.Kit", "Kit")
                         .WithMany()
                         .HasForeignKey("KitId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Kit");
                 });

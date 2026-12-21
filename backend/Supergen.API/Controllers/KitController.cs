@@ -158,73 +158,70 @@ namespace Supergen.API.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var kit = await _context.Kits.FindAsync(id);
-
-            if (kit == null)
-                return NotFound("Kit not found.");
-
-            var orderItems = await _context.OrderItems
-                .Where(item => item.KitId == id)
-                .ToListAsync();
-
-            var affectedOrderIds = orderItems
-                .Select(item => item.OrderId)
-                .Distinct()
-                .ToList();
-
-            var purchaseRequests = await _context.SportswearPurchaseRequests
-                .Where(request => request.KitId == id)
-                .ToListAsync();
-
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
-            _context.OrderItems.RemoveRange(orderItems);
-            _context.SportswearPurchaseRequests.RemoveRange(purchaseRequests);
-            _context.Kits.Remove(kit);
+            string kitName;
 
-            await _context.SaveChangesAsync();
-
-            if (affectedOrderIds.Count > 0)
+            try
             {
-                var remainingTotals = await _context.OrderItems
-                    .Where(item => affectedOrderIds.Contains(item.OrderId))
-                    .GroupBy(item => item.OrderId)
-                    .Select(group => new
-                    {
-                        OrderId = group.Key,
-                        TotalAmount = group.Sum(item => item.Subtotal)
-                    })
-                    .ToDictionaryAsync(
-                        item => item.OrderId,
-                        item => item.TotalAmount);
+                var kit = await _context.Kits
+                    .FirstOrDefaultAsync(k => k.Id == id);
 
-                var affectedOrders = await _context.Orders
-                    .Where(order => affectedOrderIds.Contains(order.Id))
+                if (kit == null)
+                    return NotFound("Kit not found.");
+
+                kitName = kit.Name;
+
+                // Preserve historical order items.
+                var orderItems = await _context.OrderItems
+                    .Where(item => item.KitId == id)
                     .ToListAsync();
 
-                foreach (var order in affectedOrders)
+                foreach (var item in orderItems)
                 {
-                    order.TotalAmount = remainingTotals.TryGetValue(
-                        order.Id, out var total) ? total : 0;
+                    if (string.IsNullOrWhiteSpace(item.KitName))
+                        item.KitName = kit.Name;
 
-                    order.UpdatedAt = DateTime.UtcNow;
+                    item.KitId = null;
                 }
 
-                await _context.SaveChangesAsync();
-            }
+                // Preserve historical customer purchase requests.
+                var purchaseRequests =
+                    await _context.SportswearPurchaseRequests
+                        .Where(request => request.KitId == id)
+                        .ToListAsync();
 
-            await transaction.CommitAsync();
+                foreach (var request in purchaseRequests)
+                {
+                    if (string.IsNullOrWhiteSpace(request.KitName))
+                        request.KitName = kit.Name;
+
+                    request.KitId = null;
+                }
+
+                // Delete only the catalog kit.
+                // Historical order and request records remain.
+                _context.Kits.Remove(kit);
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
 
             _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
                 "Deleted Kit",
-                $"Permanently deleted kit: {kit.Name}");
+                $"Deleted kit: {kitName}. Historical orders and purchase requests preserved.");
 
             return Ok(new
             {
-                message = "Kit and its dependent order data were permanently deleted. Remaining order totals were updated."
+                message = "Kit deleted successfully. Historical orders and purchase requests were preserved."
             });
         }
 

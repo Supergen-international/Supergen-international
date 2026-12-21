@@ -58,7 +58,7 @@
         @if (!userAuth.signedIn()) {
           <a href="/login" class="nav-login" (click)="closeMenu()">Sign in / Register</a>
         } @else {
-          <span class="nav-user-status">Signed in</span>
+          <span class="nav-user-status">Welcome {{ userAuth.currentName() || 'back' }}</span>
           <div class="client-notification-wrap" [attr.data-version]="statusNotifications.changed()">
             <button type="button" class="client-notification-button" (click)="statusNotifications.togglePanel()" aria-label="Open notifications">
               <span aria-hidden="true">🔔</span>

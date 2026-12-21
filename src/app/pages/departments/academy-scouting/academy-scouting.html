@@ -315,6 +315,7 @@
                   type="email"
                   name="emailAddress"
                   [(ngModel)]="application.emailAddress"
+                  (ngModelChange)="onEmailChanged($event)"
                   placeholder="Enter email address">
               </div>
 
@@ -751,6 +752,18 @@
 
             <div class="consent-section">
               <h4>Declarations & Consent</h4>
+
+              <label class="check-label">
+                <input
+                  type="checkbox"
+                  name="emailConfirmed"
+                  [(ngModel)]="application.emailConfirmed"
+                  (change)="confirmEmail()">
+                <span>
+                  I confirm that this is my email address and I agree to receive
+                  application updates at this address. <strong>*</strong>
+                </span>
+              </label>
 
               <label class="check-label">
                 <input
