@@ -21,7 +21,8 @@ interface ApiProduct {
   imageUrl?: string | null;
   imagePath?: string | null;
   categoryId: number;
-  isActive: boolean;
+  isAvailable: boolean;
+  isPublished: boolean;
 }
 
 interface SampleProduct {
@@ -146,7 +147,8 @@ export class SportswearEquipment implements OnInit, OnDestroy {
           );
 
           if (
-            product.isActive &&
+            product.isAvailable &&
+            product.isPublished &&
             category &&
             category.isActive !== false &&
             this.products[category.name]

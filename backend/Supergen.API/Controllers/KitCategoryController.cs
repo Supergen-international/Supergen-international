@@ -131,6 +131,11 @@ namespace Supergen.API.Controllers
 
             var kitIds = category.Kits.Select(kit => kit.Id).ToArray();
             var kitCount = category.Kits.Count;
+            var purchaseRequests = kitIds.Length == 0
+                ? new List<SportswearPurchaseRequest>()
+                : await _context.SportswearPurchaseRequests
+                    .Where(request => kitIds.Contains(request.KitId))
+                    .ToListAsync();
             var orderItems = kitIds.Length == 0
                 ? new List<OrderItem>()
                 : await _context.OrderItems
@@ -156,6 +161,7 @@ namespace Supergen.API.Controllers
             }
 
             _context.OrderItems.RemoveRange(orderItems);
+            _context.SportswearPurchaseRequests.RemoveRange(purchaseRequests);
             _context.Kits.RemoveRange(category.Kits);
             _context.KitCategories.Remove(category);
             await _context.SaveChangesAsync();

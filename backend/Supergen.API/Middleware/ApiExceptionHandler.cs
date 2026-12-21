@@ -5,7 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace Supergen.API.Middleware
 {
     internal sealed class ApiExceptionHandler(
-        ILogger<ApiExceptionHandler> logger) : IExceptionHandler
+        ILogger<ApiExceptionHandler> logger,
+        IWebHostEnvironment environment) : IExceptionHandler
     {
         public async ValueTask<bool> TryHandleAsync(
             HttpContext httpContext,
@@ -14,7 +15,17 @@ namespace Supergen.API.Middleware
         {
             if (exception is not ValidationException validationException)
             {
-                return false;
+                logger.LogError(exception, "Unhandled API exception for {Path}.",
+                    httpContext.Request.Path);
+                httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
+                await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
+                {
+                    Status = 500,
+                    Title = "An error occurred while processing your request.",
+                    Detail = environment.IsDevelopment() ? exception.Message : null,
+                    Instance = httpContext.Request.Path
+                }, cancellationToken);
+                return true;
             }
 
             const int statusCode = StatusCodes.Status400BadRequest;
