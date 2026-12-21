@@ -145,11 +145,11 @@ namespace Supergen.API.Data
                 .HasIndex(r => r.LegacySportswearId)
                 .IsUnique();
 
-            modelBuilder.Entity<SportswearPurchaseRequest>()
-                .HasOne(r => r.Kit)
-                .WithMany()
-                .HasForeignKey(r => r.KitId)
-                .OnDelete(DeleteBehavior.Restrict);
+           modelBuilder.Entity<SportswearPurchaseRequest>()
+    .HasOne(r => r.Kit)
+    .WithMany()
+    .HasForeignKey(r => r.KitId)
+    .OnDelete(DeleteBehavior.SetNull);
 
             // Sportswear purchase request column lengths
             modelBuilder.Entity<SportswearPurchaseRequest>()
@@ -242,11 +242,11 @@ namespace Supergen.API.Data
                 .Property(i => i.Subtotal)
                 .HasPrecision(18, 2);
 
-            modelBuilder.Entity<OrderItem>()
-                .HasOne(i => i.Kit)
-                .WithMany()
-                .HasForeignKey(i => i.KitId)
-                .OnDelete(DeleteBehavior.Restrict);
-        }
+           modelBuilder.Entity<OrderItem>()
+    .HasOne(i => i.Kit)
+    .WithMany()
+    .HasForeignKey(i => i.KitId)
+    .OnDelete(DeleteBehavior.SetNull);
     }
+}
 }

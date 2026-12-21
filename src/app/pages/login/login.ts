@@ -23,13 +23,13 @@ export class UserLogin {
   submit(): void {
     this.error = '';
     if (!this.email || !this.password || (this.mode === 'signup' && !this.name)) { this.error = 'Please complete all required fields.'; return; }
-    const displayName = this.name || this.email.split('@')[0];
+    const displayName = this.name.trim() || this.email.split('@')[0];
     if (this.mode === 'signin') {
       if (!this.auth.hasAccount(this.email)) {
         this.error = 'No account found for this email. Create one below to continue.';
         return;
       }
-      this.auth.signIn(this.email, displayName);
+      this.auth.signIn(this.email, this.auth.getAccount(this.email)?.name || displayName);
     } else {
       if (this.auth.hasAccount(this.email)) {
         this.error = 'An account already exists. Switch to Sign in.';

@@ -55,19 +55,27 @@ get rejectedCount(): number {
   selectedVideoApplication: Application | null = null;
   videoPlaybackUrl: SafeUrl | null = null;
   private videoObjectUrl: string | null = null;
+  private refreshTimer: ReturnType<typeof setInterval> | undefined;
+  private applicationsRequestInFlight = false;
   videoLoading = false;
 
   ngOnInit(): void {
     this.loadApplications();
+    this.refreshTimer = setInterval(() => this.loadApplications(true), 5000);
   }
 
-  loadApplications(): void {
-    this.loading = true;
-    this.errorMessage = '';
+  loadApplications(silent = false): void {
+    if (this.applicationsRequestInFlight) return;
+    this.applicationsRequestInFlight = true;
+    if (!silent) {
+      this.loading = true;
+      this.errorMessage = '';
+    }
 
     this.service.getApplications()
       .pipe(
         finalize(() => {
+          this.applicationsRequestInFlight = false;
           this.loading = false;
           this.cdr.markForCheck();
         })
@@ -201,6 +209,10 @@ get rejectedCount(): number {
   }
 
   ngOnDestroy(): void {
+    if (this.refreshTimer) {
+      clearInterval(this.refreshTimer);
+      this.refreshTimer = undefined;
+    }
     this.closeVideo();
   }
 }

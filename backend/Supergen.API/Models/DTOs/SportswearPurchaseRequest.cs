@@ -18,7 +18,7 @@ namespace Supergen.API.Models.DTOs
         public string? Organization { get; init; }
 
         [Range(1, int.MaxValue)]
-        public int ProductId { get; init; }
+        public int? ProductId { get; init; }
 
         [Range(1, 10000)]
         public int Quantity { get; init; }
@@ -38,18 +38,18 @@ namespace Supergen.API.Models.DTOs
 
     /// <summary>Purchase enquiry details available to authenticated administrators.</summary>
     public sealed record AdminSportswearPurchaseRequestResponse(
-        int Id,
-        string CustomerName,
-        string Email,
-        string Phone,
-        string Organization,
-        int ProductId,
-        string ProductName,
-        int Quantity,
-        string PreferredSize,
-        string AdditionalRequirements,
-        string Status,
-        DateTimeOffset CreatedAtUtc);
+    int Id,
+    string CustomerName,
+    string Email,
+    string Phone,
+    string Organization,
+    int? ProductId,
+    string ProductName,
+    int Quantity,
+    string PreferredSize,
+    string AdditionalRequirements,
+    string Status,
+    DateTimeOffset CreatedAtUtc);
 
     public sealed record UpdateSportswearPurchaseRequest(
         string Status,

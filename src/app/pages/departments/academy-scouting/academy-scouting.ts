@@ -66,6 +66,7 @@ interface PlayerApplication {
   contactPermission: boolean;
   photographyConsent: boolean;
   privacyPolicyAgreement: boolean;
+  emailConfirmed: boolean;
 }
 
 type DocumentField =
@@ -107,8 +108,10 @@ export class AcademyScouting implements OnInit, OnDestroy {
 
   readonly totalSteps = 5;
   selectedVideoFile: File | null = null;
+  private confirmedEmail = '';
 
   ngOnInit(): void {
+    this.syncSignedInDetails();
     const requestedScholarshipId = Number(
       this.route.snapshot.queryParamMap.get('scholarshipId')
     );
@@ -178,8 +181,27 @@ export class AcademyScouting implements OnInit, OnDestroy {
     academyRulesAgreement: false,
     contactPermission: false,
     photographyConsent: false,
-    privacyPolicyAgreement: false
+    privacyPolicyAgreement: false,
+    emailConfirmed: false
   };
+
+  private syncSignedInDetails(): void {
+    if (!this.application.fullName.trim()) {
+      this.application.fullName = this.userAuth.currentName();
+    }
+  }
+
+  onEmailChanged(email: string): void {
+    if (email.trim().toLowerCase() !== this.confirmedEmail) {
+      this.application.emailConfirmed = false;
+    }
+  }
+
+  confirmEmail(): void {
+    this.confirmedEmail = this.application.emailConfirmed
+      ? this.application.emailAddress.trim().toLowerCase()
+      : '';
+  }
 
   selectedFiles: Record<string, File | null> = {
     profilePhoto: null,
@@ -366,7 +388,8 @@ export class AcademyScouting implements OnInit, OnDestroy {
           !app.countryOfResidence.trim() ||
           !app.city.trim() ||
           !app.phoneNumber.trim() ||
-          !app.emailAddress.trim()
+          !app.emailAddress.trim() ||
+          !this.isValidEmail(app.emailAddress)
         ) {
           return this.showError(
             'Please complete all required player information fields.'
@@ -443,13 +466,18 @@ export class AcademyScouting implements OnInit, OnDestroy {
 
   submitApplication(): void {
     if (!this.userAuth.requireSignIn('/departments/academy-scouting')) return;
+    if (!this.application.fullName.trim()) {
+      this.application.fullName = this.userAuth.currentName();
+    }
     this.errorMessage.set('');
 
     if (
       !this.application.informationAccuracy ||
       !this.application.academyRulesAgreement ||
       !this.application.contactPermission ||
-      !this.application.privacyPolicyAgreement
+      !this.application.privacyPolicyAgreement ||
+      !this.application.emailConfirmed ||
+      this.confirmedEmail !== this.application.emailAddress.trim().toLowerCase()
     ) {
       this.showError(
         'Please accept all required declarations and the privacy policy before submitting.'
@@ -472,8 +500,8 @@ export class AcademyScouting implements OnInit, OnDestroy {
       }
     }
 
-    const signedInEmail = this.userAuth.currentEmail();
-    if (signedInEmail) formData.set('EmailAddress', signedInEmail);
+    formData.set('EmailAddress', this.application.emailAddress.trim());
+    this.userAuth.updateCurrentEmail(this.application.emailAddress);
 
     const formFileNames: Record<DocumentField, string> = {
       profilePhoto: 'ProfilePhoto',
@@ -541,5 +569,9 @@ export class AcademyScouting implements OnInit, OnDestroy {
     } catch {
       return false;
     }
+  }
+
+  private isValidEmail(value: string): boolean {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
   }
 }

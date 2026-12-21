@@ -14,6 +14,14 @@ export class UserAuthService {
     try { return JSON.parse(localStorage.getItem('supergen_user') || '{}').email || ''; } catch { return ''; }
   }
 
+  currentName(): string {
+    try {
+      const user = JSON.parse(localStorage.getItem('supergen_user') || '{}') as { email?: string; name?: string };
+      return user.name || (user.email ? this.getAccount(user.email)?.name || '' : '');
+    } catch { return ''; }
+  }
+
+
   rememberTracking(item: { id: number; type: string; title: string; status: string; reason?: string | null; createdAt: string; quantity?: number | null }): void {
     const key = 'supergen_tracking_refs';
     const existing = JSON.parse(localStorage.getItem(key) || '[]') as typeof item[];
@@ -34,7 +42,12 @@ export class UserAuthService {
   }
 
   signIn(email: string, name: string): void {
-    localStorage.setItem('supergen_user', JSON.stringify({ email, name }));
+    const normalizedEmail = email.trim().toLowerCase();
+    const account = this.getAccount(normalizedEmail);
+    localStorage.setItem('supergen_user', JSON.stringify({
+      email: normalizedEmail,
+      name: account?.name || name.trim() || normalizedEmail.split('@')[0]
+    }));
     this.signedIn.set(true);
   }
 
@@ -42,6 +55,24 @@ export class UserAuthService {
     if (typeof localStorage === 'undefined') return false;
     const accounts = JSON.parse(localStorage.getItem('supergen_accounts') || '[]') as { email: string }[];
     return accounts.some(account => account.email.toLowerCase() === email.toLowerCase());
+  }
+
+  getAccount(email: string): { email: string; name: string; password?: string } | null {
+    if (typeof localStorage === 'undefined') return null;
+    try {
+      const accounts = JSON.parse(localStorage.getItem('supergen_accounts') || '[]') as { email: string; name: string; password?: string }[];
+      return accounts.find(account => account.email.toLowerCase() === email.trim().toLowerCase()) || null;
+    } catch { return null; }
+  }
+
+  updateCurrentEmail(email: string): void {
+    try {
+      const user = JSON.parse(localStorage.getItem('supergen_user') || '{}') as { name?: string };
+      localStorage.setItem('supergen_user', JSON.stringify({
+        email: email.trim().toLowerCase(),
+        name: user.name || this.currentName()
+      }));
+    } catch { /* Ignore unavailable or malformed browser storage. */ }
   }
 
   createAccount(email: string, name: string, password: string): void {
