@@ -538,6 +538,5 @@ body {
     linear-gradient(135deg, rgba(244, 249, 245, 0.92), rgba(255, 255, 255, 0.82)),
     radial-gradient(circle at 75% 20%, rgba(242, 194, 48, 0.08), transparent 18rem) !important;
   backdrop-filter: blur(3px);
- 
 }
 
