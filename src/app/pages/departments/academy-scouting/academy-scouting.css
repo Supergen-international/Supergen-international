@@ -19,6 +19,8 @@
   min-height: 560px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 40px;
   padding: 80px 9%;
   color: #fff;
   background:
@@ -36,7 +38,224 @@
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 720px;
+  max-width: 620px;
+}
+
+.academy-hero-art {
+  position: relative;
+  z-index: 1;
+  width: min(42%, 500px);
+  height: 390px;
+  flex: 0 0 min(42%, 500px);
+  overflow: hidden;
+  border: 1px solid rgba(242, 194, 48, 0.28);
+  border-radius: 18px;
+  background: #173d25;
+  box-shadow: 0 24px 60px rgba(7, 29, 18, 0.28);
+}
+
+.academy-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 58%, rgba(8, 42, 27, 0.82) 100%),
+    linear-gradient(90deg, rgba(242, 194, 48, 0.08), transparent 35%);
+  pointer-events: none;
+}
+
+.academy-hero-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 48% center;
+  filter: saturate(.92) contrast(1.05);
+}
+
+.academy-sun {
+  position: absolute;
+  right: 28px;
+  top: 26px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(242, 194, 48, 0.38);
+  box-shadow: 0 0 0 16px rgba(242, 194, 48, 0.06), 0 0 34px rgba(242, 194, 48, 0.3);
+}
+
+.academy-pitch {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -38px;
+  height: 260px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50% 50% 12px 12px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 38px, rgba(18,59,36,.12) 38px 76px),
+    linear-gradient(180deg, rgba(34, 133, 72, 0.68), rgba(12, 73, 42, 0.96));
+  transform: perspective(420px) rotateX(13deg);
+}
+
+.pitch-line {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+.pitch-line-middle {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.28);
+  transform: none;
+}
+
+.pitch-line-circle {
+  top: 50%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pitch-line-box {
+  width: 130px;
+  height: 45px;
+}
+
+.pitch-line-box-top { top: -1px; }
+.pitch-line-box-bottom { bottom: -1px; }
+
+.young-player {
+  position: absolute;
+  z-index: 3;
+  width: 90px;
+  height: 210px;
+  bottom: 45px;
+  filter: drop-shadow(0 12px 12px rgba(4, 27, 15, 0.32));
+}
+
+.player-left {
+  left: 42px;
+  transform: scale(.72) rotate(-7deg);
+  transform-origin: bottom;
+  opacity: 0.88;
+}
+
+.player-main {
+  left: 50%;
+  bottom: 38px;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.player-right {
+  right: 34px;
+  transform: scale(.76) rotate(8deg);
+  transform-origin: bottom;
+  opacity: 0.9;
+}
+
+.player-head {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 0;
+  width: 42px;
+  height: 46px;
+  border-radius: 50%;
+  background: #a96d45;
+  transform: translateX(-50%);
+  box-shadow: inset -5px -3px 0 rgba(90, 44, 27, 0.12);
+}
+
+.player-hair {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: -5px;
+  width: 44px;
+  height: 20px;
+  border-radius: 24px 24px 8px 8px;
+  background: #1b201b;
+  transform: translateX(-50%);
+}
+
+.player-shirt {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 38px;
+  width: 64px;
+  height: 82px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px 16px 8px 8px;
+  background: linear-gradient(135deg, #f3c93a 0%, #d8a91d 100%);
+  transform: translateX(-50%);
+  clip-path: polygon(18% 0, 82% 0, 100% 30%, 82% 100%, 18% 100%, 0 30%);
+}
+
+.player-arm,
+.player-leg {
+  position: absolute;
+  z-index: 2;
+  background: #a96d45;
+  transform-origin: top;
+}
+
+.player-arm {
+  top: 54px;
+  width: 18px;
+  height: 76px;
+  border-radius: 12px;
+}
+
+.player-left .arm-left { left: 16px; transform: rotate(22deg); }
+.player-left .arm-right { right: 14px; transform: rotate(-20deg); }
+.player-main .arm-left { left: 11px; transform: rotate(32deg); }
+.player-main .arm-right { right: 10px; transform: rotate(-34deg); }
+.player-right .arm-left { left: 14px; transform: rotate(20deg); }
+.player-right .arm-right { right: 14px; transform: rotate(-24deg); }
+
+.player-leg {
+  top: 112px;
+  width: 20px;
+  height: 86px;
+  border-radius: 8px 8px 5px 5px;
+  background: #243d2d;
+}
+
+.leg-left { left: 23px; transform: rotate(5deg); }
+.leg-right { right: 23px; transform: rotate(-5deg); }
+
+.academy-ball {
+  position: absolute;
+  z-index: 6;
+  right: 96px;
+  bottom: 21px;
+  font-size: 38px;
+  filter: drop-shadow(0 8px 7px rgba(4, 27, 15, 0.4));
+  transform: rotate(-12deg);
+}
+
+.academy-training-tag {
+  position: absolute;
+  z-index: 7;
+  left: 18px;
+  bottom: 18px;
+  padding: 7px 10px;
+  border: 1px solid rgba(242, 194, 48, 0.42);
+  border-radius: 999px;
+  background: rgba(18, 59, 36, 0.82);
+  color: #f2c230;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
 }
 
 .eyebrow,
@@ -67,6 +286,73 @@
   color: #e9eee9;
   font-size: 17px;
   line-height: 1.8;
+}
+
+.hero-scholarships {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 12px;
+  max-width: 430px;
+  min-width: 330px;
+  padding: 11px 13px 11px 11px;
+  border: 1px solid rgba(242, 194, 48, 0.42);
+  border-radius: 12px;
+  background: rgba(8, 42, 27, 0.82);
+  color: #fff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(7, 29, 18, 0.24);
+  backdrop-filter: blur(8px);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.hero-scholarships:hover {
+  transform: translateY(-3px);
+  border-color: #f2c230;
+  background: rgba(18, 59, 36, 0.94);
+}
+
+.hero-scholarships-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f2c230;
+  font-size: 24px;
+  line-height: 1;
+  box-shadow: 0 8px 18px rgba(242, 194, 48, 0.18);
+}
+
+.hero-scholarships div:nth-child(2) {
+  display: grid;
+  gap: 2px;
+}
+
+.hero-scholarships div:nth-child(2) span {
+  color: #f2c230;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero-scholarships div:nth-child(2) strong {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.hero-scholarships-arrow {
+  color: #f2c230;
+  font-size: 20px;
+  transition: transform 0.22s ease;
+}
+
+.hero-scholarships:hover .hero-scholarships-arrow {
+  transform: translateX(4px);
 }
 
 .ball-button {
@@ -351,8 +637,8 @@
 .scouting-section {
   padding: 85px 9%;
   background:
-    linear-gradient(90deg, rgba(8, 42, 27, 0.88) 0%, rgba(8, 42, 27, 0.62) 55%, rgba(8, 42, 27, 0.42) 100%),
-    url('/hero-football.jpg') 72% center / cover no-repeat,
+    linear-gradient(90deg, rgba(8, 42, 27, 0.92) 0%, rgba(8, 42, 27, 0.68) 58%, rgba(8, 42, 27, 0.32) 100%),
+    url('/images/academy-kids-group.jpg') 72% center / cover no-repeat,
     #173d25;
   color: #fff;
 }
@@ -558,6 +844,52 @@
   line-height: 1.6;
 }
 
+.ethiopian-phone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #dfe7df;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.ethiopian-phone:focus-within {
+  border-color: #1d6734;
+  box-shadow: 0 0 0 3px rgba(29, 103, 52, 0.1);
+}
+
+.phone-prefix {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0 10px;
+  border-right: 1px solid #dfe7df;
+  background: #f3f7f3;
+  color: #173d25;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 0.5px;
+}
+
+.ethiopian-phone input {
+  min-width: 0;
+  height: 40px;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  letter-spacing: 4px;
+  font-size: 14px;
+}
+
+.form-group small.field-error {
+  color: #a12622;
+  font-weight: 700;
+}
+
 .checkbox-group {
   padding: 15px;
   border-radius: 8px;
@@ -671,6 +1003,34 @@
 
 .consent-section h4 {
   margin-bottom: 4px;
+}
+
+.consent-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.consent-heading h4 {
+  margin: 0;
+}
+
+.select-all-consents {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #cbd9cd;
+  border-radius: 999px;
+  background: #fff;
+  color: #173d25;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.select-all-consents:hover {
+  border-color: #16803c;
+  background: #edf5ee;
 }
 
 .optional-consent {
@@ -804,16 +1164,56 @@
   .academy-hero {
     padding: 75px 6%;
   }
+
+  .academy-hero {
+    min-height: 660px;
+  }
+
+  .academy-hero-art {
+    width: 320px;
+    height: 330px;
+    flex-basis: 320px;
+  }
 }
 
 @media (max-width: 600px) {
   .academy-hero {
-    min-height: 490px;
+    min-height: 690px;
+    align-items: flex-start;
+    flex-direction: column;
     padding: 65px 7%;
+  }
+
+  .academy-hero-art {
+    width: 100%;
+    height: 280px;
+    flex-basis: 280px;
+    border-radius: 14px;
+  }
+
+  .young-player {
+    bottom: 32px;
+  }
+
+  .player-left {
+    left: 18px;
+  }
+
+  .player-right {
+    right: 12px;
+  }
+
+  .academy-ball {
+    right: 58px;
   }
 
   .hero-content p {
     font-size: 14px;
+  }
+
+  .hero-scholarships {
+    width: 100%;
+    min-width: 0;
   }
 
   .section {

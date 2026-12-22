@@ -4,11 +4,10 @@ import { ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit, inject } from 
 import { UserAuthService } from '../../auth/user-auth.service';
 import { finalize, timeout } from 'rxjs';
 import { Router } from '@angular/router';
-import { Navbar } from '../../components/navbar/navbar';
 
 interface TrackingItem { id: number; type: string; title: string; status: string; reason?: string | null; createdAt: string; quantity?: number | null; }
 
-@Component({ selector: 'app-tracking', standalone: true, imports: [CommonModule, Navbar], templateUrl: './tracking.html', styleUrl: './tracking.css' })
+@Component({ selector: 'app-tracking', standalone: true, imports: [CommonModule], templateUrl: './tracking.html', styleUrl: './tracking.css' })
 export class Tracking implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient); private readonly auth = inject(UserAuthService); private readonly zone = inject(NgZone); private readonly cdr = inject(ChangeDetectorRef);
   items: TrackingItem[] = []; loading = true; error = ''; private timer?: ReturnType<typeof setInterval>;

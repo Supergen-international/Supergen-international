@@ -73,7 +73,6 @@ type DocumentField =
   | 'profilePhoto'
   | 'proofOfAge'
   | 'identificationDocument'
-  | 'footballCV'
   | 'certificates'
   | 'recommendationLetter'
   | 'medicalCertificate';
@@ -109,6 +108,7 @@ export class AcademyScouting implements OnInit, OnDestroy {
   readonly totalSteps = 5;
   selectedVideoFile: File | null = null;
   private confirmedEmail = '';
+  private editingFromReview = false;
 
   ngOnInit(): void {
     this.syncSignedInDetails();
@@ -197,6 +197,23 @@ export class AcademyScouting implements OnInit, OnDestroy {
     }
   }
 
+  emailIsInvalid(value: string): boolean {
+    return !!value.trim() && !this.isValidEmail(value);
+  }
+
+  phoneIsInvalid(value: string): boolean {
+    if (!value) return false;
+    return !this.isValidEthiopianPhone(value);
+  }
+
+  onPhoneChanged(field: 'phoneNumber' | 'guardianPhoneNumber' | 'emergencyContactNumber', event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const digits = input.value.replace(/\D/g, '').slice(0, 9);
+    input.value = digits;
+    this.application[field] = digits ? '+251' + digits : '';
+  }
+
+
   confirmEmail(): void {
     this.confirmedEmail = this.application.emailConfirmed
       ? this.application.emailAddress.trim().toLowerCase()
@@ -207,7 +224,6 @@ export class AcademyScouting implements OnInit, OnDestroy {
     profilePhoto: null,
     proofOfAge: null,
     identificationDocument: null,
-    footballCV: null,
     certificates: null,
     recommendationLetter: null,
     medicalCertificate: null
@@ -215,12 +231,12 @@ export class AcademyScouting implements OnInit, OnDestroy {
 
   selectScholarship(id: number): void {
     this.application.scholarshipId = id;
-    this.scrollToApplication();
+    this.scrollToApplication('/departments/academy-scouting?scholarshipId=' + id);
   }
 
   get selectedScholarshipTitle(): string {
     if (this.application.scholarshipId === null) {
-      return 'General academy application';
+      return 'No scholarship selected';
     }
 
     return this.scholarships.find(
@@ -229,9 +245,16 @@ export class AcademyScouting implements OnInit, OnDestroy {
   }
 
   // Scroll smoothly to the academy application form.
-  scrollToApplication(): void {
-    if (!this.userAuth.requireSignIn('/departments/academy-scouting')) return;
+  scrollToApplication(returnUrl = '/departments/academy-scouting'): void {
+    if (!this.userAuth.requireSignIn(returnUrl)) return;
     document.getElementById('academy-application')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+
+  scrollToScholarships(): void {
+    document.getElementById('scholarships')?.scrollIntoView({
       behavior: 'smooth',
       block: 'start'
     });
@@ -288,7 +311,6 @@ export class AcademyScouting implements OnInit, OnDestroy {
       profilePhoto: ['.jpg', '.jpeg', '.png', '.webp'],
       proofOfAge: ['.pdf', '.jpg', '.jpeg', '.png', '.webp'],
       identificationDocument: ['.pdf', '.jpg', '.jpeg', '.png', '.webp'],
-      footballCV: ['.pdf', '.doc', '.docx'],
       certificates: ['.pdf', '.jpg', '.jpeg', '.png', '.webp'],
       recommendationLetter: ['.pdf', '.jpg', '.jpeg', '.png', '.webp'],
       medicalCertificate: ['.pdf', '.jpg', '.jpeg', '.png', '.webp']
@@ -344,7 +366,13 @@ export class AcademyScouting implements OnInit, OnDestroy {
       next = 3;
     }
 
-    this.currentStep.set(Math.min(next, this.totalSteps));
+    if (this.editingFromReview) {
+      this.currentStep.set(this.totalSteps);
+      this.editingFromReview = false;
+    } else {
+      this.currentStep.set(Math.min(next, this.totalSteps));
+    }
+    this.scrollToFormTop();
   }
 
   previousStep(): void {
@@ -358,6 +386,7 @@ export class AcademyScouting implements OnInit, OnDestroy {
     }
 
     this.currentStep.set(Math.max(previous, 1));
+    this.scrollToFormTop();
   }
 
   goToStep(step: number): void {
@@ -371,8 +400,31 @@ export class AcademyScouting implements OnInit, OnDestroy {
 
     if (step < this.currentStep()) {
       this.errorMessage.set('');
+      this.editingFromReview = true;
       this.currentStep.set(step);
+      this.scrollToFormTop();
     }
+  }
+
+  selectAllConsents(): void {
+    this.application.emailConfirmed = !!this.application.emailAddress.trim();
+    if (this.application.emailConfirmed) {
+      this.confirmEmail();
+    }
+    this.application.informationAccuracy = true;
+    this.application.academyRulesAgreement = true;
+    this.application.contactPermission = true;
+    this.application.privacyPolicyAgreement = true;
+    this.application.photographyConsent = true;
+  }
+
+  private scrollToFormTop(): void {
+    queueMicrotask(() => {
+      document.getElementById('academy-application')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
   }
 
   private validateCurrentStep(): boolean {
@@ -380,6 +432,14 @@ export class AcademyScouting implements OnInit, OnDestroy {
 
     switch (this.currentStep()) {
       case 1:
+        if (app.emailAddress.trim() && !this.isValidEmail(app.emailAddress)) {
+          return this.showError('Incorrect email format.');
+        }
+
+        if (!this.isValidEthiopianPhone(app.phoneNumber)) {
+          return this.showError('Enter 9 digits after +251.');
+        }
+
         if (
           !app.fullName.trim() ||
           !app.dateOfBirth ||
@@ -389,6 +449,7 @@ export class AcademyScouting implements OnInit, OnDestroy {
           !app.city.trim() ||
           !app.phoneNumber.trim() ||
           !app.emailAddress.trim() ||
+          app.scholarshipId === null ||
           !this.isValidEmail(app.emailAddress)
         ) {
           return this.showError(
@@ -405,6 +466,18 @@ export class AcademyScouting implements OnInit, OnDestroy {
       case 2:
         if (!this.isMinor) {
           return true;
+        }
+
+        if (!this.isValidEthiopianPhone(app.guardianPhoneNumber)) {
+          return this.showError('Guardian phone: enter 9 digits after +251.');
+        }
+
+        if (!this.isValidEthiopianPhone(app.emergencyContactNumber)) {
+          return this.showError('Emergency phone: enter 9 digits after +251.');
+        }
+
+        if (app.guardianEmailAddress.trim() && !this.isValidEmail(app.guardianEmailAddress)) {
+          return this.showError('Incorrect guardian email format.');
         }
 
         if (
@@ -426,10 +499,11 @@ export class AcademyScouting implements OnInit, OnDestroy {
           !app.preferredPosition ||
           !app.preferredFoot ||
           app.yearsOfExperience === null ||
-          app.yearsOfExperience < 0
+          app.yearsOfExperience < 0 ||
+          !this.selectedVideoFile
         ) {
           return this.showError(
-            'Please provide your preferred position, preferred foot, and years of experience.'
+            'Please provide your preferred position, preferred foot, years of experience, and an uploaded highlight video.'
           );
         }
 
@@ -455,6 +529,14 @@ export class AcademyScouting implements OnInit, OnDestroy {
           return this.showError(
             'Please complete your height, weight, and fitness level.'
           );
+        }
+
+        if (this.isMinor && !this.selectedFiles['proofOfAge']) {
+          return this.showError('A birth certificate or proof of age is required for applicants under 18.');
+        }
+
+        if (!this.isMinor && !this.selectedFiles['identificationDocument']) {
+          return this.showError('An identification document is required for applicants 18 or older.');
         }
 
         return true;
@@ -507,7 +589,6 @@ export class AcademyScouting implements OnInit, OnDestroy {
       profilePhoto: 'ProfilePhoto',
       proofOfAge: 'ProofOfAge',
       identificationDocument: 'IdentificationDocument',
-      footballCV: 'FootballCv',
       certificates: 'Certificates',
       recommendationLetter: 'RecommendationLetter',
       medicalCertificate: 'MedicalCertificate'
@@ -544,6 +625,13 @@ export class AcademyScouting implements OnInit, OnDestroy {
         this.submissionId.set(response.id);
         this.submitting.set(false);
         this.submitted.set(true);
+        queueMicrotask(() => {
+          const successPanel = document.querySelector('.success-panel');
+          successPanel?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        });
       },
       error: (error) => {
         console.error('Application submission failed:', error);
@@ -573,5 +661,9 @@ export class AcademyScouting implements OnInit, OnDestroy {
 
   private isValidEmail(value: string): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+  }
+
+  private isValidEthiopianPhone(value: string): boolean {
+    return /^\+251\d{9}$/.test(value.trim());
   }
 }

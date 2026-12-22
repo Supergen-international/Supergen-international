@@ -1,4 +1,110 @@
-<main class="focus-page">
+<main class="focus-page" [class.management-dashboard]="type === 'management'">
+  @if (type === 'management') {
+  <section class="management-hero">
+    <div class="management-brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <div><strong>SUPERGEN</strong><small>INTERNATIONAL</small></div>
+    </div>
+    <div class="management-breadcrumb">
+      <span>DEPARTMENT 01</span>
+      <b>FOOTBALL MANAGEMENT</b>
+    </div>
+  </section>
+
+  <section class="management-dashboard-shell">
+    <header class="dashboard-heading">
+      <div>
+        <span class="dashboard-kicker"><i></i> CLUB PERFORMANCE</span>
+        <h1>FOOTBALL<br>MANAGEMENT</h1>
+        <p>Complete player, club and career management overview</p>
+      </div>
+      <aside class="pitch-plan" aria-label="Squad pitch overview">
+        <div class="pitch-heading"><span>MATCH FORMATION</span><strong>4-3-3</strong></div>
+        <div class="formation-pitch">
+          <span class="pitch-halfway" aria-hidden="true"></span>
+          <span class="pitch-box pitch-box-top" aria-hidden="true"></span>
+          <span class="pitch-box pitch-box-bottom" aria-hidden="true"></span>
+          <span class="pitch-goal pitch-goal-top" aria-hidden="true"></span>
+          <span class="pitch-goal pitch-goal-bottom" aria-hidden="true"></span>
+          <span class="player-dot gk" style="--x:50%;--y:86%"></span>
+          <span class="player-dot" style="--x:22%;--y:66%"></span>
+          <span class="player-dot" style="--x:42%;--y:66%"></span>
+          <span class="player-dot" style="--x:58%;--y:66%"></span>
+          <span class="player-dot" style="--x:78%;--y:66%"></span>
+          <span class="player-dot" style="--x:30%;--y:43%"></span>
+          <span class="player-dot" style="--x:50%;--y:48%"></span>
+          <span class="player-dot" style="--x:70%;--y:43%"></span>
+          <span class="player-dot" style="--x:28%;--y:18%"></span>
+          <span class="player-dot" style="--x:50%;--y:12%"></span>
+          <span class="player-dot" style="--x:72%;--y:18%"></span>
+        </div>
+        <div class="pitch-footer">
+          <span>MAIN XI</span>
+          <strong>VS</strong>
+          <span>4-3-3</span>
+        </div>
+      </aside>
+    </header>
+
+    <div class="dashboard-stats">
+      <article><span>REGISTERED PLAYERS</span><strong>28</strong><small>Professional squad</small></article>
+      <article><span>ACTIVE CLUBS</span><strong>12</strong><small>Growing network</small></article>
+      <article><span>MARKET VALUE</span><strong>€2.4M</strong><small>Portfolio estimate</small></article>
+      <article><span>INTERNATIONAL</span><strong>04</strong><small>Partner countries</small></article>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="dashboard-panel squad-panel">
+        <header><span>SQUAD OVERVIEW</span><button type="button">VIEW ALL <b>↗</b></button></header>
+        <div class="squad-table">
+          <div class="table-head"><span>PLAYER</span><span>POSITION</span><span>STATUS</span><span>VALUE</span></div>
+          <div class="table-row"><b>01</b><strong>Leo Mensah</strong><span>Forward</span><em class="status-available">Available</em><strong>€850K</strong></div>
+          <div class="table-row"><b>02</b><strong>Akan Brown</strong><span>Midfielder</span><em class="status-active">Active</em><strong>€620K</strong></div>
+          <div class="table-row"><b>03</b><strong>Mohamed Diallo</strong><span>Defender</span><em class="status-active">Active</em><strong>€480K</strong></div>
+          <div class="table-row"><b>04</b><strong>Emmanuel Okafor</strong><span>Forward</span><em class="status-review">Review</em><strong>€310K</strong></div>
+          <div class="table-row"><b>05</b><strong>Jordan Cole</strong><span>Midfielder</span><em class="status-available">Available</em><strong>€290K</strong></div>
+        </div>
+      </section>
+
+      <section class="dashboard-panel schedule-panel">
+        <header><span>TEAM SCHEDULE</span><button type="button">THIS WEEK <b>⌄</b></button></header>
+        <div class="schedule-list">
+          <article><time><span>JAN</span><strong>24</strong></time><div><b>TRAINING SESSION</b><span>09:30 · Training Ground</span></div></article>
+          <article><time><span>JAN</span><strong>26</strong></time><div><b>SCOUTING MEETING</b><span>11:00 · Player Review</span></div></article>
+          <article><time><span>JAN</span><strong>29</strong></time><div><b>CONTRACT REVIEW</b><span>14:00 · Management Office</span></div></article>
+          <article class="schedule-alert"><time><span>FEB</span><strong>02</strong></time><div><b>TRANSFER WINDOW</b><span>Market closes soon</span></div></article>
+        </div>
+      </section>
+    </div>
+
+    <section class="management-services">
+      <header>
+        <div>
+          <span class="dashboard-kicker"><i></i> WHAT WE PROVIDE</span>
+          <h2>Comprehensive football management</h2>
+        </div>
+        <p>{{ content.intro }}</p>
+      </header>
+      <div class="management-service-grid">
+        @for (service of content.services; track service[0]; let i = $index) {
+          <article>
+            <span>0{{ i + 1 }}</span>
+            <h3>{{ service[0] }}</h3>
+            <p>{{ service[1] }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="management-about">
+      <div>
+        <span class="dashboard-kicker"><i></i> OUR COMMITMENT</span>
+        <h2>Our commitment</h2>
+      </div>
+      <p>{{ content.commitment }}</p>
+    </section>
+  </section>
+  } @else {
   <section class="focus-hero">
     <div class="hero-inner">
       <span class="eyebrow">{{ content.label }}</span>
@@ -17,5 +123,10 @@
       <div class="service-grid"><article *ngFor="let service of content.services; let i = index"><span class="number">0{{ i + 1 }}</span><h3>{{ service[0] }}</h3><p>{{ service[1] }}</p></article></div>
     </div>
   </section>
+  <section class="commitment wrap">
+    <span class="eyebrow green">{{ content.commitmentTitle }}</span>
+    <p>{{ content.commitment }}</p>
+  </section>
   <section class="contact wrap"><div><span class="eyebrow green">START A CONVERSATION</span><h2>Ready to move your football project forward?</h2><p>Tell us what you are working towards and our department will help you identify the right next step.</p></div><a class="cta dark" routerLink="/">Contact SUPERGEN <span>→</span></a></section>
+  }
 </main>

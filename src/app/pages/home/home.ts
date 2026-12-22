@@ -12,8 +12,6 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { Footer } from '../../components/footer/footer';
-import { Navbar } from '../../components/navbar/navbar';
 import { UserAuthService } from '../../auth/user-auth.service';
 
 export type CorporateAccent = 'green' | 'yellow' | 'red';
@@ -83,7 +81,7 @@ interface PublicCompetition {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Navbar, Footer],
+  imports: [CommonModule],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
@@ -232,7 +230,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       code: '01',
       category: 'MANAGEMENT',
       name: 'Football Management',
-      description: 'Professional football management, representation and career development.',
+      description: 'Comprehensive football management, player representation, transfer support and international networking.',
       image: '',
       accent: 'green',
       focusAreas: ['Player representation', 'Contract advisory', 'Career planning']

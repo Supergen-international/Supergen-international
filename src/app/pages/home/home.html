@@ -1,6 +1,4 @@
 
-<app-navbar></app-navbar>
-
 <main class="home-page" [class.reveal-enabled]="revealEnabled()">
 
   <!-- Corporate Tri-Colour Bar -->
@@ -18,6 +16,21 @@
       <div class="hero-scrim"></div>
       <span class="hero-orb orb-yellow"></span>
       <span class="hero-orb orb-red"></span>
+      <div class="hero-pitch-lines" aria-hidden="true">
+        <span class="pitch-circle"></span>
+        <span class="pitch-ball">⚽</span>
+        <span class="pitch-trail"></span>
+      </div>
+      <div class="hero-flight-ball" aria-hidden="true">
+        <span class="hero-flight-shadow"></span>
+        <span class="hero-flight-emoji">⚽</span>
+      </div>
+    </div>
+    <div class="hero-motion-rail" aria-hidden="true">
+      <span class="motion-rail-line"></span>
+      <span class="motion-rail-ball">⚽</span>
+      <span class="motion-rail-ball ball-two">⚽</span>
+      <span class="motion-rail-label">SUPERGEN · THE GAME MOVES</span>
     </div>
 
     <div class="hero-container">
@@ -78,6 +91,58 @@
         </div>
       </aside>
 
+    </div>
+  </section>
+
+  <!-- Sports editorial match centre -->
+  <section class="match-centre" id="match-centre">
+    <div class="match-centre-shell">
+      <header class="match-centre-header">
+        <div>
+          <span class="match-kicker">NEXT KICKOFF</span>
+          <h2>MATCH CENTRE</h2>
+        </div>
+        <a href="#competitions">VIEW ALL <span aria-hidden="true">↗</span></a>
+      </header>
+
+      @if (competitions.length) {
+        <div class="match-centre-grid">
+          @for (competition of competitions.slice(0, 3); track competition.id; let i = $index) {
+            <article class="match-centre-card">
+              <div class="match-date">
+                <span>{{ competition.startDate | date:'EEE' }}</span>
+                <strong>{{ competition.startDate | date:'dd' }}</strong>
+              </div>
+              <div class="match-main">
+                <span class="match-status"><i></i>{{ competition.status }}</span>
+                <h3>{{ competition.name }}</h3>
+                <p>{{ competition.location }}</p>
+              </div>
+              <div class="match-score" [attr.aria-label]="competition.matchCount + ' matches'">
+                <strong>{{ i + 1 }}</strong><span>–</span><strong>{{ competition.teams.length > i ? 0 : 1 }}</strong>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="match-centre-grid">
+          <article class="match-centre-card">
+            <div class="match-date"><span>SAT</span><strong>24</strong></div>
+            <div class="match-main"><span class="match-status"><i></i>UP NEXT</span><h3>Community Showcase</h3><p>SUPERGEN Sports Arena</p></div>
+            <div class="match-score"><strong>0</strong><span>–</span><strong>0</strong></div>
+          </article>
+          <article class="match-centre-card">
+            <div class="match-date"><span>SUN</span><strong>25</strong></div>
+            <div class="match-main"><span class="match-status"><i></i>LIVE</span><h3>Academy Challenge</h3><p>National Training Centre</p></div>
+            <div class="match-score"><strong>2</strong><span>–</span><strong>1</strong></div>
+          </article>
+          <article class="match-centre-card">
+            <div class="match-date"><span>FRI</span><strong>30</strong></div>
+            <div class="match-main"><span class="match-status"><i></i>FIXTURE</span><h3>International Cup</h3><p>Global Football Ground</p></div>
+            <div class="match-score"><strong>0</strong><span>–</span><strong>0</strong></div>
+          </article>
+        </div>
+      }
     </div>
   </section>
 
@@ -388,5 +453,3 @@
   </section>
 
 </main>
-
-<app-footer></app-footer>
