@@ -1,6 +1,21 @@
 
 <app-navbar></app-navbar>
 
-<router-outlet></router-outlet>
+<div class="public-layout-stage">
+  <div class="public-ambient" aria-hidden="true">
+    <span class="ambient-orb ambient-orb-green"></span>
+    <span class="ambient-orb ambient-orb-yellow"></span>
+    <span class="ambient-orb ambient-orb-red"></span>
+    <span class="ambient-pitch-circle"></span>
+    <span class="ambient-football">⚽</span>
+    <span class="ambient-beam beam-left"></span>
+    <span class="ambient-beam beam-right"></span>
+    <span class="ambient-particles"></span>
+  </div>
+
+  <div class="public-layout-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>
 
 <app-footer></app-footer>

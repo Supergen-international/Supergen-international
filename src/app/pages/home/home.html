@@ -1,6 +1,4 @@
 
-<app-navbar></app-navbar>
-
 <main class="home-page" [class.reveal-enabled]="revealEnabled()">
 
   <!-- Corporate Tri-Colour Bar -->
@@ -18,6 +16,21 @@
       <div class="hero-scrim"></div>
       <span class="hero-orb orb-yellow"></span>
       <span class="hero-orb orb-red"></span>
+      <div class="hero-pitch-lines" aria-hidden="true">
+        <span class="pitch-circle"></span>
+        <span class="pitch-ball">⚽</span>
+        <span class="pitch-trail"></span>
+      </div>
+      <div class="hero-flight-ball" aria-hidden="true">
+        <span class="hero-flight-shadow"></span>
+        <span class="hero-flight-emoji">⚽</span>
+      </div>
+    </div>
+    <div class="hero-motion-rail" aria-hidden="true">
+      <span class="motion-rail-line"></span>
+      <span class="motion-rail-ball">⚽</span>
+      <span class="motion-rail-ball ball-two">⚽</span>
+      <span class="motion-rail-label">SUPERGEN · THE GAME MOVES</span>
     </div>
 
     <div class="hero-container">
@@ -78,6 +91,58 @@
         </div>
       </aside>
 
+    </div>
+  </section>
+
+  <!-- Sports editorial match centre -->
+  <section class="match-centre" id="match-centre">
+    <div class="match-centre-shell">
+      <header class="match-centre-header">
+        <div>
+          <span class="match-kicker">NEXT KICKOFF</span>
+          <h2>MATCH CENTRE</h2>
+        </div>
+        <a href="#competitions">VIEW ALL <span aria-hidden="true">↗</span></a>
+      </header>
+
+      @if (competitions.length) {
+        <div class="match-centre-grid">
+          @for (competition of competitions.slice(0, 3); track competition.id; let i = $index) {
+            <article class="match-centre-card">
+              <div class="match-date">
+                <span>{{ competition.startDate | date:'EEE' }}</span>
+                <strong>{{ competition.startDate | date:'dd' }}</strong>
+              </div>
+              <div class="match-main">
+                <span class="match-status"><i></i>{{ competition.status }}</span>
+                <h3>{{ competition.name }}</h3>
+                <p>{{ competition.location }}</p>
+              </div>
+              <div class="match-score" [attr.aria-label]="competition.matchCount + ' matches'">
+                <strong>{{ i + 1 }}</strong><span>–</span><strong>{{ competition.teams.length > i ? 0 : 1 }}</strong>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="match-centre-grid">
+          <article class="match-centre-card">
+            <div class="match-date"><span>SAT</span><strong>24</strong></div>
+            <div class="match-main"><span class="match-status"><i></i>UP NEXT</span><h3>Community Showcase</h3><p>SUPERGEN Sports Arena</p></div>
+            <div class="match-score"><strong>0</strong><span>–</span><strong>0</strong></div>
+          </article>
+          <article class="match-centre-card">
+            <div class="match-date"><span>SUN</span><strong>25</strong></div>
+            <div class="match-main"><span class="match-status"><i></i>LIVE</span><h3>Academy Challenge</h3><p>National Training Centre</p></div>
+            <div class="match-score"><strong>2</strong><span>–</span><strong>1</strong></div>
+          </article>
+          <article class="match-centre-card">
+            <div class="match-date"><span>FRI</span><strong>30</strong></div>
+            <div class="match-main"><span class="match-status"><i></i>FIXTURE</span><h3>International Cup</h3><p>Global Football Ground</p></div>
+            <div class="match-score"><strong>0</strong><span>–</span><strong>0</strong></div>
+          </article>
+        </div>
+      }
     </div>
   </section>
 
@@ -392,120 +457,5 @@
   </section>
 
 </main>
-
-<!-- Contact Our Team Modal -->
-<div class="contact-modal-overlay"
-     *ngIf="showContactModal"
-     (click)="closeContactModal()"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="contactModalTitle">
-
-  <div class="contact-modal" (click)="$event.stopPropagation()">
-    <div class="contact-modal-stripe" aria-hidden="true">
-      <span class="bg-green"></span>
-      <span class="bg-yellow"></span>
-      <span class="bg-red"></span>
-    </div>
-
-    <div class="contact-modal-header">
-      <div>
-        <span class="contact-modal-eyebrow">GET IN TOUCH</span>
-        <h2 id="contactModalTitle">Contact Our Team</h2>
-        <p>{{ adminContact.teamName }} — reach us directly for scouting, scholarships, clubs, kits, or partnerships.</p>
-      </div>
-
-      <button type="button"
-              class="contact-modal-close"
-              aria-label="Close contact details"
-              (click)="closeContactModal()">
-        ✕
-      </button>
-    </div>
-
-    <div class="contact-modal-body">
-      <div class="contact-item">
-        <div class="contact-item-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round"
-               stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"></path>
-          </svg>
-        </div>
-        <div class="contact-item-info">
-          <span>Office Phone</span>
-          <a [href]="'tel:' + adminContact.phoneHref">{{ adminContact.phone }}</a>
-        </div>
-        <a [href]="'tel:' + adminContact.phoneHref"
-           class="contact-action-link"
-           [attr.aria-label]="'Call ' + adminContact.phone">
-          Call
-        </a>
-      </div>
-
-      <div class="contact-item">
-        <div class="contact-item-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round"
-               stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-          </svg>
-        </div>
-        <div class="contact-item-info">
-          <span>General &amp; Admin Email</span>
-          <a [href]="'mailto:' + adminContact.email">{{ adminContact.email }}</a>
-        </div>
-        <a [href]="'mailto:' + adminContact.email + '?subject=Inquiry%20-%20SUPERGEN%202020%20International'"
-           class="contact-action-link"
-           [attr.aria-label]="'Email ' + adminContact.email">
-          Email
-        </a>
-      </div>
-
-      <div class="contact-item">
-        <div class="contact-item-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round"
-               stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-        </div>
-        <div class="contact-item-info">
-          <span>Partnerships &amp; Sponsorships</span>
-          <a [href]="'mailto:' + adminContact.partnershipsEmail">{{ adminContact.partnershipsEmail }}</a>
-        </div>
-        <a [href]="'mailto:' + adminContact.partnershipsEmail + '?subject=Partnership%20Inquiry%20-%20SUPERGEN%202020%20International'"
-           class="contact-action-link"
-           [attr.aria-label]="'Email ' + adminContact.partnershipsEmail">
-          Email
-        </a>
-      </div>
-
-      <div class="contact-meta">
-        <div>
-          <strong>Office Location</strong>
-          <span>{{ adminContact.officeLocation }}</span>
-        </div>
-        <div>
-          <strong>Office Hours</strong>
-          <span>{{ adminContact.officeHours }}</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="contact-modal-footer">
-      <a [href]="'mailto:' + adminContact.email" class="contact-action-primary">
-        Send an Email
-      </a>
-      <button type="button" class="contact-action-secondary" (click)="closeContactModal()">
-        Close
-      </button>
-    </div>
-  </div>
-</div>
 
 <app-footer></app-footer>

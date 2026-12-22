@@ -12,14 +12,24 @@
         in your football journey with SUPERGEN 2020 International.
       </p>
 
-      <button
-        type="button"
-        class="ball-button"
-        (click)="scrollToApplication()">
-        <span class="ball-badge" aria-hidden="true">⚽</span>
-        Start Your Application
-        <span class="arrow-circle" aria-hidden="true">→</span>
+      <button type="button" class="hero-scholarships" (click)="scrollToScholarships()">
+        <div class="hero-scholarships-icon" aria-hidden="true">⚽</div>
+        <div>
+          <span>Scholarships Available</span>
+          <strong>
+            {{ scholarshipsLoading ? 'Loading opportunities...' :
+               scholarshipsError ? 'Check opportunities below' :
+               scholarships.length > 0 ? scholarships.length + ' open opportunity' + (scholarships.length === 1 ? '' : 's') :
+               'View academy opportunities' }}
+          </strong>
+        </div>
+        <span class="hero-scholarships-arrow" aria-hidden="true">→</span>
       </button>
+    </div>
+
+    <div class="academy-hero-art" aria-hidden="true">
+      <img src="/images/academy-kids-group.jpg" alt="">
+      <span class="academy-training-tag">YOUTH DEVELOPMENT</span>
     </div>
   </section>
 
@@ -87,7 +97,7 @@
 
 
   <!-- OPEN SCHOLARSHIPS -->
-  <section class="section scholarship-section">
+  <section class="section scholarship-section" id="scholarships">
     <div class="section-heading">
       <span class="section-label">CURRENT OPPORTUNITIES</span>
       <h2>Scholarship <span>Opportunities</span></h2>
@@ -302,11 +312,18 @@
 
               <div class="form-group">
                 <label>Phone Number <span>*</span></label>
-                <input
-                  type="tel"
-                  name="phoneNumber"
-                  [(ngModel)]="application.phoneNumber"
-                  placeholder="Enter phone number">
+                <div class="ethiopian-phone">
+                  <span class="phone-prefix">+251</span>
+                  <input
+                    type="tel"
+                    name="phoneNumber"
+                    [ngModel]="application.phoneNumber.startsWith('+251') ? application.phoneNumber.slice(4) : ''"
+                    maxlength="9"
+                    inputmode="numeric"
+                    pattern="[0-9]{9}"
+                    placeholder="_ _ _ _ _ _ _ _ _"
+                    (input)="onPhoneChanged('phoneNumber', $event)">
+                </div>
               </div>
 
               <div class="form-group">
@@ -316,16 +333,20 @@
                   name="emailAddress"
                   [(ngModel)]="application.emailAddress"
                   (ngModelChange)="onEmailChanged($event)"
+                  pattern="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
                   placeholder="Enter email address">
+                <small class="field-error" *ngIf="emailIsInvalid(application.emailAddress)">
+                  Incorrect email format
+                </small>
               </div>
 
               <div class="form-group full-width">
-                <label for="scholarshipId">Scholarship (Optional)</label>
+                <label for="scholarshipId">Scholarship <span>*</span></label>
                 <select
                   id="scholarshipId"
                   name="scholarshipId"
                   [(ngModel)]="application.scholarshipId">
-                  <option [ngValue]="null">General academy application</option>
+                  <option [ngValue]="null" disabled>Select a scholarship</option>
                   <option
                     *ngFor="let scholarship of scholarships"
                     [ngValue]="scholarship.id">
@@ -390,11 +411,18 @@
 
               <div class="form-group">
                 <label>Guardian Phone Number <span>*</span></label>
-                <input
-                  type="tel"
-                  name="guardianPhoneNumber"
-                  [(ngModel)]="application.guardianPhoneNumber"
-                  placeholder="Enter phone number">
+                <div class="ethiopian-phone">
+                  <span class="phone-prefix">+251</span>
+                  <input
+                    type="tel"
+                    name="guardianPhoneNumber"
+                    [ngModel]="application.guardianPhoneNumber.startsWith('+251') ? application.guardianPhoneNumber.slice(4) : ''"
+                    maxlength="9"
+                    inputmode="numeric"
+                    pattern="[0-9]{9}"
+                    placeholder="_ _ _ _ _ _ _ _ _"
+                    (input)="onPhoneChanged('guardianPhoneNumber', $event)">
+                </div>
               </div>
 
               <div class="form-group">
@@ -403,16 +431,27 @@
                   type="email"
                   name="guardianEmailAddress"
                   [(ngModel)]="application.guardianEmailAddress"
+                  pattern="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
                   placeholder="Enter email address">
+                <small class="field-error" *ngIf="emailIsInvalid(application.guardianEmailAddress)">
+                  Incorrect email format
+                </small>
               </div>
 
               <div class="form-group full-width">
                 <label>Emergency Contact Number <span>*</span></label>
-                <input
-                  type="tel"
-                  name="emergencyContactNumber"
-                  [(ngModel)]="application.emergencyContactNumber"
-                  placeholder="Enter emergency contact number">
+                <div class="ethiopian-phone">
+                  <span class="phone-prefix">+251</span>
+                  <input
+                    type="tel"
+                    name="emergencyContactNumber"
+                    [ngModel]="application.emergencyContactNumber.startsWith('+251') ? application.emergencyContactNumber.slice(4) : ''"
+                    maxlength="9"
+                    inputmode="numeric"
+                    pattern="[0-9]{9}"
+                    placeholder="_ _ _ _ _ _ _ _ _"
+                    (input)="onPhoneChanged('emergencyContactNumber', $event)">
+                </div>
               </div>
 
               <div class="form-group full-width checkbox-group">
@@ -489,6 +528,26 @@
                 </select>
               </div>
 
+              <div class="form-group full-width">
+                <label>Upload a Highlight Video <span>*</span> (up to 100 MB)</label>
+                <input
+                  type="file"
+                  accept=".mp4,.mov,.webm"
+                  (change)="selectVideoFile($event)">
+                <small *ngIf="selectedVideoFile">
+                  Selected: {{ selectedVideoFile.name }}
+                </small>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Football Highlight Video Link (Optional)</label>
+                <input
+                  type="url"
+                  name="highlightVideoUrl"
+                  [(ngModel)]="application.highlightVideoUrl"
+                  placeholder="https://...">
+              </div>
+
               <div class="form-group">
                 <label>Years of Football Experience <span>*</span></label>
                 <input
@@ -532,25 +591,6 @@
                   placeholder="Mention any football achievements, awards, or recognition"></textarea>
               </div>
 
-              <div class="form-group full-width">
-                <label>Football Highlight Video Link (Optional)</label>
-                <input
-                  type="url"
-                  name="highlightVideoUrl"
-                  [(ngModel)]="application.highlightVideoUrl"
-                  placeholder="https://...">
-              </div>
-
-              <div class="form-group full-width">
-                <label>Upload a Highlight Video (Optional, up to 100 MB)</label>
-                <input
-                  type="file"
-                  accept=".mp4,.mov,.webm"
-                  (change)="selectVideoFile($event)">
-                <small *ngIf="selectedVideoFile">
-                  Selected: {{ selectedVideoFile.name }}
-                </small>
-              </div>
             </div>
           </div>
         }
@@ -609,29 +649,25 @@
                   placeholder="Mention any existing injuries"></textarea>
               </div>
 
+              @if (isMinor) {
               <div class="form-group full-width">
-                <label>Birth Certificate or Proof of Age (Optional)</label>
+                <label>Birth Certificate or Proof of Age <span>*</span></label>
                 <input
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png,.webp"
                   (change)="selectFile($event, 'proofOfAge')">
               </div>
+              }
 
+              @if (!isMinor) {
               <div class="form-group full-width">
-                <label>Identification Document (Optional)</label>
+                <label>Identification Document <span>*</span></label>
                 <input
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png,.webp"
                   (change)="selectFile($event, 'identificationDocument')">
               </div>
-
-              <div class="form-group full-width">
-                <label>Football CV (Optional)</label>
-                <input
-                  type="file"
-                  accept=".pdf,.doc,.docx"
-                  (change)="selectFile($event, 'footballCV')">
-              </div>
+              }
 
               <div class="form-group full-width">
                 <label>Certificates or Awards (Optional)</label>
@@ -751,7 +787,12 @@
             </div>
 
             <div class="consent-section">
-              <h4>Declarations & Consent</h4>
+              <div class="consent-heading">
+                <h4>Declarations & Consent</h4>
+                <button type="button" class="select-all-consents" (click)="selectAllConsents()">
+                  Click All
+                </button>
+              </div>
 
               <label class="check-label">
                 <input
@@ -861,7 +902,7 @@
         <p class="required-note">Fields marked with * are required.</p>
       </div>
     } @else {
-      <div class="success-panel">
+      <div class="success-panel" id="application-success">
         <div class="success-icon">✓</div>
         <span class="section-label">APPLICATION COMPLETED</span>
         <h3>Thank You, {{ application.fullName }}!</h3>

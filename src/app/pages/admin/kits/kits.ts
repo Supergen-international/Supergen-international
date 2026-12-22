@@ -523,7 +523,7 @@ deleteCategory(id: number): void {
   const assignedKitCount = assignedKits.length;
   const kitWord = assignedKitCount === 1 ? 'kit' : 'kits';
   const confirmationMessage = assignedKitCount > 0
-    ? `Category "${category.name}" has ${assignedKitCount} ${kitWord}. Deleting it will permanently delete those kits and their order lines. Order totals will be recalculated. Continue?`
+    ? `Category "${category.name}" has ${assignedKitCount} ${kitWord}. This permanently deletes the kits, orders lines, and customer requests linked to them. Continue?`
     : `Delete category "${category.name}"? Any kits assigned to it will also be deleted.`;
 
   if (!confirm(confirmationMessage)) {
@@ -548,7 +548,7 @@ deleteCategory(id: number): void {
   ).subscribe({
     next: () => {
       this.successMessage = assignedKitCount > 0
-        ? 'Category and its kits deleted successfully.'
+        ? 'Category and its kits were permanently deleted.'
         : 'Category deleted successfully.';
       this.cdr.detectChanges();
     },

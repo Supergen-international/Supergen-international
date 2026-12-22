@@ -15,18 +15,25 @@ export class DepartmentFocus {
 
   readonly content = this.type === 'management' ? {
     label: 'DEPARTMENT 01 · MANAGEMENT', title: 'Football Management',
-    subtitle: 'Professional representation for the next stage of your career',
-    intro: 'We help players, coaches and football organisations make confident decisions through trusted representation, practical advice and long-term career planning.',
+    subtitle: 'Comprehensive football management for professional goals',
+    intro: 'SUPERGEN International provides comprehensive football management services designed to support football clubs, players, coaches, and sports organizations in achieving their professional goals. We help clients navigate the football industry through strategic player management, club representation, career development, transfer coordination, contract negotiations, and professional networking. Our approach focuses on creating opportunities, building strong football partnerships, and connecting talent with the right clubs and organizations locally and internationally.',
+    commitmentTitle: 'Our commitment',
+    commitment: 'We aim to create sustainable opportunities in football by providing professional management, reliable connections, and personalized support that help our clients grow and succeed in the global football industry.',
     services: [
-      ['Player representation', 'Personalised support across contracts, opportunities and professional relationships.'],
-      ['Contract advisory', 'Clear guidance during negotiations so every decision protects your sporting and professional interests.'],
-      ['Career planning', 'A structured pathway built around your ambitions, development and the right next opportunity.'],
-      ['Club and coach support', 'Management solutions for clubs and technical staff who want to grow sustainably.']
+      ['Player representation', 'Professional representation and career guidance for football players.'],
+      ['Club management support', 'Strategic assistance with club operations, planning, and development.'],
+      ['Transfer and recruitment services', 'Connecting players with suitable clubs and facilitating transfer opportunities.'],
+      ['Contract negotiation', 'Support with player contracts, agreements, and professional arrangements.'],
+      ['Career development', 'Guidance and opportunities to help players progress in their football careers.'],
+      ['International networking', 'Connecting clubs, players, agents, and football organizations across borders.'],
+      ['Partnership development', 'Building relationships with clubs, academies, and other football stakeholders.']
     ]
   } : {
     label: 'DEPARTMENT 04 · INNOVATION', title: 'Sports Technology',
     subtitle: 'Smarter tools for better football decisions',
     intro: 'We connect football expertise with practical technology to help clubs and athletes understand performance, discover talent and improve everyday operations.',
+    commitmentTitle: 'Our commitment',
+    commitment: 'We provide practical, responsible technology guidance that helps football organisations make better decisions and improve the game.',
     services: [
       ['Performance data', 'Useful reporting that turns training and match information into clear performance actions.'],
       ['Digital scouting', 'Modern workflows that help teams identify, compare and follow talent across markets.'],

@@ -25,11 +25,10 @@ namespace Supergen.API.Controllers
             ActivityLogService activityLogService,
             IWebHostEnvironment environment,
             CatalogChangeNotifier catalogChangeNotifier)
-
         {
             _context = context;
             _activityLogService = activityLogService;
-             _environment = environment;
+            _environment = environment;
             _catalogChangeNotifier = catalogChangeNotifier;
         }
 
@@ -112,6 +111,7 @@ namespace Supergen.API.Controllers
 
             _context.Kits.Add(kit);
             await _context.SaveChangesAsync();
+
             _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
@@ -122,8 +122,7 @@ namespace Supergen.API.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(
-            int id, KitRequest request)
+        public async Task<IActionResult> Update(int id, KitRequest request)
         {
             var kit = await _context.Kits.FindAsync(id);
 
@@ -146,6 +145,7 @@ namespace Supergen.API.Controllers
             kit.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync();
+
             _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
@@ -158,130 +158,187 @@ namespace Supergen.API.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync();
+
+            string kitName;
+
+            try
+            {
+                var kit = await _context.Kits
+                    .FirstOrDefaultAsync(k => k.Id == id);
+
+                if (kit == null)
+                    return NotFound("Kit not found.");
+
+                kitName = kit.Name;
+
+                // Preserve historical order items.
+                var orderItems = await _context.OrderItems
+                    .Where(item => item.KitId == id)
+                    .ToListAsync();
+
+                foreach (var item in orderItems)
+                {
+                    if (string.IsNullOrWhiteSpace(item.KitName))
+                        item.KitName = kit.Name;
+
+                    item.KitId = null;
+                }
+
+                // Preserve historical customer purchase requests.
+                var purchaseRequests =
+                    await _context.SportswearPurchaseRequests
+                        .Where(request => request.KitId == id)
+                        .ToListAsync();
+
+                foreach (var request in purchaseRequests)
+                {
+                    if (string.IsNullOrWhiteSpace(request.KitName))
+                        request.KitName = kit.Name;
+
+                    request.KitId = null;
+                }
+
+                // Delete only the catalog kit.
+                // Historical order and request records remain.
+                _context.Kits.Remove(kit);
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
+
+            _catalogChangeNotifier.NotifyCatalogChanged();
+
+            await _activityLogService.LogAsync(
+                "Deleted Kit",
+                $"Deleted kit: {kitName}. Historical orders and purchase requests preserved.");
+
+            return Ok(new
+            {
+                message = "Kit deleted successfully. Historical orders and purchase requests were preserved."
+            });
+        }
+
+        [HttpPost("{id}/image")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> UploadImage(int id, IFormFile file)
+        {
             var kit = await _context.Kits.FindAsync(id);
 
             if (kit == null)
                 return NotFound("Kit not found.");
 
-            kit.IsAvailable = false;
-            kit.IsPublished = false;
+            if (file == null || file.Length == 0)
+                return BadRequest("Please select an image.");
+
+            const long maxFileSize = 5 * 1024 * 1024;
+
+            if (file.Length > maxFileSize)
+                return BadRequest("Image must not exceed 5 MB.");
+
+            var allowedTypes = new Dictionary<string, string>
+            {
+                { ".jpg", "image/jpeg" },
+                { ".jpeg", "image/jpeg" },
+                { ".png", "image/png" },
+                { ".webp", "image/webp" }
+            };
+
+            var extension = Path.GetExtension(file.FileName)
+                .ToLowerInvariant();
+
+            if (!allowedTypes.TryGetValue(extension, out var contentType) ||
+                file.ContentType != contentType)
+            {
+                return BadRequest("Only JPG, PNG and WEBP images are allowed.");
+            }
+
+            var uploadsFolder = Path.Combine(
+                _environment.WebRootPath ??
+                Path.Combine(_environment.ContentRootPath, "wwwroot"),
+                "uploads",
+                "kits");
+
+            Directory.CreateDirectory(uploadsFolder);
+
+            var fileName = $"{Guid.NewGuid()}{extension}";
+            var filePath = Path.Combine(uploadsFolder, fileName);
+
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            kit.ImagePath = $"/uploads/kits/{fileName}";
             kit.UpdatedAt = DateTime.UtcNow;
+
             await _context.SaveChangesAsync();
+
             _catalogChangeNotifier.NotifyCatalogChanged();
 
             await _activityLogService.LogAsync(
-                "Deactivated Kit",
-                $"Deactivated kit: {kit.Name}");
+                "Uploaded Kit Image",
+                $"Uploaded image for kit: {kit.Name}");
 
             return Ok(new
             {
-                message = "Kit deactivated successfully. Existing orders and purchase requests were retained."
+                message = "Kit image uploaded successfully.",
+                imagePath = kit.ImagePath
             });
         }
-        [HttpPost("{id}/image")]
-[Consumes("multipart/form-data")]
-public async Task<IActionResult> UploadImage(
-    int id, IFormFile file)
-{
-    var kit = await _context.Kits.FindAsync(id);
 
-    if (kit == null)
-        return NotFound("Kit not found.");
+        [HttpDelete("{id}/image")]
+        public async Task<IActionResult> DeleteImage(int id)
+        {
+            var kit = await _context.Kits.FindAsync(id);
 
-    if (file == null || file.Length == 0)
-        return BadRequest("Please select an image.");
+            if (kit == null)
+                return NotFound("Kit not found.");
 
-    const long maxFileSize = 5 * 1024 * 1024;
+            if (string.IsNullOrWhiteSpace(kit.ImagePath))
+                return BadRequest("This kit has no image.");
 
-    if (file.Length > maxFileSize)
-        return BadRequest("Image must not exceed 5 MB.");
+            var imagePath = kit.ImagePath;
 
-    var allowedTypes = new Dictionary<string, string>
-    {
-        { ".jpg", "image/jpeg" },
-        { ".jpeg", "image/jpeg" },
-        { ".png", "image/png" },
-        { ".webp", "image/webp" }
-    };
+            var uploadsFolder = Path.Combine(
+                _environment.WebRootPath ??
+                Path.Combine(_environment.ContentRootPath, "wwwroot"),
+                "uploads",
+                "kits");
 
-    var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            var fileName = Path.GetFileName(imagePath);
 
-    if (!allowedTypes.TryGetValue(extension, out var contentType) ||
-        file.ContentType != contentType)
-    {
-        return BadRequest("Only JPG, PNG and WEBP images are allowed.");
-    }
+            if (imagePath.StartsWith(
+                "/uploads/kits/",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                var fullPath = Path.Combine(uploadsFolder, fileName);
 
-    var uploadsFolder = Path.Combine(
-        _environment.WebRootPath ?? Path.Combine(_environment.ContentRootPath, "wwwroot"),
-        "uploads",
-        "kits");
+                if (System.IO.File.Exists(fullPath))
+                    System.IO.File.Delete(fullPath);
+            }
 
-    Directory.CreateDirectory(uploadsFolder);
+            kit.ImagePath = null;
+            kit.UpdatedAt = DateTime.UtcNow;
 
-    var fileName = $"{Guid.NewGuid()}{extension}";
-    var filePath = Path.Combine(uploadsFolder, fileName);
+            await _context.SaveChangesAsync();
 
-    using (var stream = new FileStream(filePath, FileMode.Create))
-    {
-        await file.CopyToAsync(stream);
-    }
+            _catalogChangeNotifier.NotifyCatalogChanged();
 
-    kit.ImagePath = $"/uploads/kits/{fileName}";
-    kit.UpdatedAt = DateTime.UtcNow;
+            await _activityLogService.LogAsync(
+                "Deleted Kit Image",
+                $"Deleted image for kit: {kit.Name}");
 
-    await _context.SaveChangesAsync();
-    _catalogChangeNotifier.NotifyCatalogChanged();
-
-    await _activityLogService.LogAsync(
-        "Uploaded Kit Image",
-        $"Uploaded image for kit: {kit.Name}");
-
-    return Ok(new
-    {
-        message = "Kit image uploaded successfully.",
-        imagePath = kit.ImagePath
-    });
-}
-[HttpDelete("{id}/image")]
-public async Task<IActionResult> DeleteImage(int id)
-{
-    var kit = await _context.Kits.FindAsync(id);
-
-    if (kit == null)
-        return NotFound("Kit not found.");
-
-    if (string.IsNullOrWhiteSpace(kit.ImagePath))
-        return BadRequest("This kit has no image.");
-
-    var imagePath = kit.ImagePath;
-
-    var uploadsFolder = Path.Combine(
-        _environment.WebRootPath ?? Path.Combine(_environment.ContentRootPath, "wwwroot"),
-        "uploads",
-        "kits");
-
-    var fileName = Path.GetFileName(imagePath);
-
-    if (imagePath.StartsWith("/uploads/kits/", StringComparison.OrdinalIgnoreCase))
-    {
-        var fullPath = Path.Combine(uploadsFolder, fileName);
-
-        if (System.IO.File.Exists(fullPath))
-            System.IO.File.Delete(fullPath);
-    }
-
-    kit.ImagePath = null;
-    kit.UpdatedAt = DateTime.UtcNow;
-
-    await _context.SaveChangesAsync();
-    _catalogChangeNotifier.NotifyCatalogChanged();
-
-    await _activityLogService.LogAsync(
-        "Deleted Kit Image",
-        $"Deleted image for kit: {kit.Name}");
-
-    return Ok(new { message = "Kit image deleted successfully." });
-}
+            return Ok(new
+            {
+                message = "Kit image deleted successfully."
+            });
+        }
     }
 }

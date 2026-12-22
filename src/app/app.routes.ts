@@ -26,10 +26,9 @@ import { AdminOrders } from './pages/admin/orders/orders';
 import { Sponsorships } from './pages/admin/sponsorships/sponsorships';
 import { UserLogin } from './pages/login/login';
 import { Tracking } from './pages/tracking/tracking';
+import { PublicLayout } from './layouts/public-layout/public-layout';
 
 export const routes: Routes = [
-  { path: 'login', component: UserLogin },
-  { path: 'tracking', component: Tracking },
   {
     path: 'admin/login',
     component: Login
@@ -83,41 +82,28 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: Home
-  },
-  {
-    path: 'departments/sportswear-equipment',
-    component: SportswearEquipment
-  },
-  {
-    path: 'departments/friendly-games-events-competitions',
-    component: FriendlyGamesEventsCompetitions
-  },
-  {
-    path: 'departments/international-relations',
-    component: InternationalRelations
-  },
-  {
-    path: 'departments/commercial-sponsorship',
-    component: CommercialSponsorship
-  },
-  {
-    path: 'departments/club-services',
-    component: ClubServices
-  },
-  {
-    path: 'departments/football-management',
-    component: DepartmentFocus,
-    data: { type: 'management' }
-  },
-  {
-    path: 'departments/sports-technology',
-    component: DepartmentFocus,
-    data: { type: 'technology' }
-  },
-  {
-    path: 'departments/academy-scouting',
-    component: AcademyScouting
+    component: PublicLayout,
+    children: [
+      { path: '', component: Home, pathMatch: 'full' },
+      { path: 'login', component: UserLogin },
+      { path: 'tracking', component: Tracking },
+      { path: 'departments/sportswear-equipment', component: SportswearEquipment },
+      { path: 'departments/friendly-games-events-competitions', component: FriendlyGamesEventsCompetitions },
+      { path: 'departments/international-relations', component: InternationalRelations },
+      { path: 'departments/commercial-sponsorship', component: CommercialSponsorship },
+      { path: 'departments/club-services', component: ClubServices },
+      {
+        path: 'departments/football-management',
+        component: DepartmentFocus,
+        data: { type: 'management' }
+      },
+      {
+        path: 'departments/sports-technology',
+        component: DepartmentFocus,
+        data: { type: 'technology' }
+      },
+      { path: 'departments/academy-scouting', component: AcademyScouting }
+    ]
   },
   {
     path: '**',
