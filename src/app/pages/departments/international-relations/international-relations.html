@@ -120,7 +120,10 @@
         <h3>{{ partner.organizationName }}</h3>
         <span class="partner-country">{{ partner.country }}</span>
         <p>{{ partner.description }}</p>
-        <a *ngIf="partner.websiteUrl" [href]="partner.websiteUrl" target="_blank" rel="noopener noreferrer">Visit partner ?</a>
+        <a *ngIf="partnerWebsiteUrl(partner.websiteUrl) as websiteUrl"
+           [href]="websiteUrl"
+           target="_blank"
+           rel="noopener noreferrer">Visit partner <span aria-hidden="true">↗</span></a>
       </div>
     </article>
   </div>

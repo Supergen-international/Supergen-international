@@ -1,28 +1,37 @@
 <div class="dashboard">
+  <!-- Clean Header -->
   <header class="dashboard-header">
     <div>
       <p class="eyebrow">
         <span class="eyebrow-mark"></span>
         SUPERGEN 2020 INTERNATIONAL
-        <span class="eyebrow-divider">/</span>
-        ADMINISTRATION
       </p>
-      <h1>Scholarship dashboard</h1>
+      <h1>Welcome back, {{ adminName }}</h1>
       <p class="header-description">
-        A clear view of your opportunities, applications, and review workload.
+        Overview of applications, orders, inventory, and live operations.
       </p>
     </div>
 
-    <div class="header-date">
-      <span>ADMIN WORKSPACE</span>
-      <strong>{{ today | date:'EEEE, MMMM d, y' }}</strong>
-    </div>
+    <div class="header-actions">
+      <button type="button" class="refresh-btn" (click)="loadDashboard(true)" [disabled]="loading || refreshing">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [class.spinning]="refreshing" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10" />
+          <polyline points="1 20 1 14 7 14" />
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+        </svg>
+        <span>{{ refreshing ? 'Refreshing...' : 'Refresh' }}</span>
+      </button>
 
+      <div class="header-date">
+        <span>TODAY</span>
+        <strong>{{ today | date:'MMM d, y' }}</strong>
+      </div>
+    </div>
   </header>
 
   <div *ngIf="loading" class="state-card loading-message" aria-live="polite">
     <span class="loading-indicator"></span>
-    Loading your scholarship overview...
+    Loading operations overview...
   </div>
 
   <div *ngIf="errorMessage" class="error-message" role="alert">
@@ -33,221 +42,238 @@
     <button type="button" (click)="loadDashboard()">Try again</button>
   </div>
 
-  <ng-container *ngIf="dashboard as data">
-    <section class="hero-panel">
-      <div class="hero-copy">
-        <p class="hero-kicker">
-          <span class="live-indicator"></span>
-          SCHOLARSHIP OPERATIONS
-        </p>
-        <h2>Make every opportunity count.</h2>
-        <p>
-          Manage your scholarship portfolio and keep candidate applications
-          moving from submission to decision.
-        </p>
-        <a class="hero-action" routerLink="/admin/scholarships">
-          Manage scholarships
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="hero-opportunities">
-        <span class="hero-stat-label">OPEN OPPORTUNITIES</span>
-        <strong>{{ data.openScholarships | number }}</strong>
-        <span class="hero-stat-caption">Currently accepting applications</span>
-        <div class="hero-stat-footer">
-          <span>{{ data.totalScholarships | number }} total scholarships</span>
-          <span class="active-pill">Live</span>
+  <ng-container *ngIf="overview as data">
+    <!-- 4 Thin Full-Circle Analytics Rings -->
+    <section class="rings-grid" aria-label="Operational analytics">
+      <article class="ring-card">
+        <div class="ring-visual">
+          <svg viewBox="0 0 100 100" class="donut-svg" role="img" aria-label="Application approval rate">
+            <circle class="ring-track" cx="50" cy="50" [attr.r]="ringRadius"></circle>
+            <ng-container *ngIf="data.dashboard.totalApplications > 0">
+              <circle
+                class="ring-arc green"
+                cx="50"
+                cy="50"
+                [attr.r]="ringRadius"
+                [attr.stroke-dasharray]="ringDashArray(applicationPercent(data.dashboard.approvedApplications))"
+                [attr.stroke-dashoffset]="0"
+              ></circle>
+              <circle
+                class="ring-arc yellow"
+                cx="50"
+                cy="50"
+                [attr.r]="ringRadius"
+                [attr.stroke-dasharray]="ringDashArray(applicationPercent(data.dashboard.pendingApplications))"
+                [attr.stroke-dashoffset]="ringSegmentOffset(applicationPercent(data.dashboard.approvedApplications))"
+              ></circle>
+              <circle
+                class="ring-arc red"
+                cx="50"
+                cy="50"
+                [attr.r]="ringRadius"
+                [attr.stroke-dasharray]="ringDashArray(applicationPercent(data.dashboard.rejectedApplications))"
+                [attr.stroke-dashoffset]="ringSegmentOffset(applicationPercent(data.dashboard.approvedApplications) + applicationPercent(data.dashboard.pendingApplications))"
+              ></circle>
+            </ng-container>
+          </svg>
+          <div class="ring-center">
+            <strong>{{ approvalRate() }}%</strong>
+          </div>
         </div>
-      </div>
-      <span class="hero-orbit hero-orbit-one" aria-hidden="true"></span>
-      <span class="hero-orbit hero-orbit-two" aria-hidden="true"></span>
+        <h3>Applications</h3>
+        <p>{{ data.dashboard.approvedApplications | number }} approved · {{ data.dashboard.pendingApplications | number }} pending</p>
+      </article>
+
+      <article class="ring-card">
+        <div class="ring-visual">
+          <svg viewBox="0 0 100 100" class="donut-svg" role="img" aria-label="Order fulfillment rate">
+            <circle class="ring-track" cx="50" cy="50" [attr.r]="ringRadius"></circle>
+            <circle
+              class="ring-arc blue"
+              cx="50"
+              cy="50"
+              [attr.r]="ringRadius"
+              [attr.stroke-dasharray]="ringDashArray(orderFulfillmentRate())"
+            ></circle>
+          </svg>
+          <div class="ring-center">
+            <strong>{{ orderFulfillmentRate() }}%</strong>
+          </div>
+        </div>
+        <h3>Order Fulfillment</h3>
+        <p>{{ data.orders.completed | number }} of {{ data.orders.total | number }} orders fulfilled</p>
+      </article>
+
+      <article class="ring-card">
+        <div class="ring-visual">
+          <svg viewBox="0 0 100 100" class="donut-svg" role="img" aria-label="Kit inventory health">
+            <circle class="ring-track" cx="50" cy="50" [attr.r]="ringRadius"></circle>
+            <circle
+              class="ring-arc green"
+              cx="50"
+              cy="50"
+              [attr.r]="ringRadius"
+              [attr.stroke-dasharray]="ringDashArray(kitHealthRate())"
+            ></circle>
+          </svg>
+          <div class="ring-center">
+            <strong>{{ kitHealthRate() }}%</strong>
+          </div>
+        </div>
+        <h3>Inventory Health</h3>
+        <p [class.alert-text]="data.kits.lowStock > 0">
+          {{ data.kits.lowStock > 0 ? data.kits.lowStock + ' low-stock kit(s)' : (data.kits.total | number) + ' kits stocked' }}
+        </p>
+      </article>
+
+      <article class="ring-card">
+        <div class="ring-visual">
+          <svg viewBox="0 0 100 100" class="donut-svg" role="img" aria-label="Public visibility rate">
+            <circle class="ring-track" cx="50" cy="50" [attr.r]="ringRadius"></circle>
+            <circle
+              class="ring-arc yellow"
+              cx="50"
+              cy="50"
+              [attr.r]="ringRadius"
+              [attr.stroke-dasharray]="ringDashArray(publishReadinessRate())"
+            ></circle>
+          </svg>
+          <div class="ring-center">
+            <strong>{{ publishReadinessRate() }}%</strong>
+          </div>
+        </div>
+        <h3>Public Showcase</h3>
+        <p>{{ data.competitions.published }} events · {{ data.partners.published + data.sponsorships.published }} partners</p>
+      </article>
     </section>
 
-    <section class="metrics-grid" aria-label="Key scholarship metrics">
-      <article class="metric-card">
-        <div class="metric-topline">
-          <span>Total applications</span>
-          <span class="metric-index">01</span>
-        </div>
-        <strong>{{ data.totalApplications | number }}</strong>
-        <p>Submissions across your scholarships</p>
-      </article>
+    <!-- Clean Operations Directory -->
+    <section class="operations-section" aria-label="Operations">
+      <div class="section-title-row">
+        <h2>Operations</h2>
+        <span>Quick access across all departments</span>
+      </div>
 
-      <article class="metric-card metric-pending">
-        <div class="metric-topline">
-          <span>Pending review</span>
-          <span class="metric-index">02</span>
-        </div>
-        <strong>{{ data.pendingApplications | number }}</strong>
-        <p>Applications awaiting a decision</p>
-      </article>
+      <div class="operations-grid">
+        <a class="op-tile" routerLink="/admin/scholarships">
+          <div>
+            <strong>Scholarships</strong>
+            <span>{{ data.dashboard.openScholarships | number }} open of {{ data.dashboard.totalScholarships | number }}</span>
+          </div>
+          <span class="op-arrow" aria-hidden="true">→</span>
+        </a>
 
-      <article class="metric-card metric-approved">
-        <div class="metric-topline">
-          <span>Approved</span>
-          <span class="metric-index">03</span>
-        </div>
-        <strong>{{ data.approvedApplications | number }}</strong>
-        <p>Successful application decisions</p>
-      </article>
+        <a class="op-tile" routerLink="/admin/candidates">
+          <div>
+            <strong>Candidates</strong>
+            <span>{{ data.dashboard.totalCandidates | number }} registered profiles</span>
+          </div>
+          <span class="op-arrow" aria-hidden="true">→</span>
+        </a>
 
-      <article class="metric-card metric-candidates">
-        <div class="metric-topline">
-          <span>Candidates</span>
-          <span class="metric-index">04</span>
-        </div>
-        <strong>{{ data.totalCandidates | number }}</strong>
-        <p>Registered in the candidate pool</p>
-      </article>
+        <a class="op-tile" routerLink="/admin/kits">
+          <div>
+            <strong>Kit Storefront</strong>
+            <span>{{ data.kits.published | number }} published · {{ data.kits.total | number }} total</span>
+          </div>
+          <span class="op-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="op-tile" routerLink="/admin/orders">
+          <div>
+            <strong>Sportswear Orders</strong>
+            <span>{{ data.orders.pending | number }} pending · {{ data.orders.total | number }} total</span>
+          </div>
+          <span class="op-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="op-tile" routerLink="/admin/competitions">
+          <div>
+            <strong>Competitions &amp; Teams</strong>
+            <span>{{ data.competitions.total | number }} tournaments · {{ data.teams.active | number }} teams</span>
+          </div>
+          <span class="op-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="op-tile" routerLink="/admin/international-relations">
+          <div>
+            <strong>Partners &amp; Sponsors</strong>
+            <span>{{ data.partners.total | number }} partners · {{ data.sponsorships.total | number }} sponsors</span>
+          </div>
+          <span class="op-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
 
-    <section class="dashboard-grid">
-      <article class="panel pipeline-panel">
+    <!-- Recent Activity (2 clean columns) -->
+    <section class="feeds-grid">
+      <article class="panel">
         <div class="panel-heading">
-          <div>
-            <p class="panel-eyebrow">APPLICATION PIPELINE</p>
-            <h2>Review progress</h2>
-          </div>
-          <span class="total-chip">{{ data.totalApplications | number }} total</span>
-        </div>
-
-        <ng-container *ngIf="data.totalApplications > 0; else noApplications">
-          <div
-            class="status-track"
-            role="img"
-            aria-label="Application status distribution"
-          >
-            <span
-              class="status-segment pending"
-              [style.width.%]="applicationPercent(data.pendingApplications)"
-            ></span>
-            <span
-              class="status-segment approved"
-              [style.width.%]="applicationPercent(data.approvedApplications)"
-            ></span>
-            <span
-              class="status-segment rejected"
-              [style.width.%]="applicationPercent(data.rejectedApplications)"
-            ></span>
-          </div>
-
-          <div class="status-list">
-            <div class="status-row">
-              <span class="status-label"><i class="status-dot pending"></i>Pending</span>
-              <strong>{{ data.pendingApplications | number }}</strong>
-              <span>{{ applicationPercent(data.pendingApplications) }}%</span>
-            </div>
-            <div class="status-row">
-              <span class="status-label"><i class="status-dot approved"></i>Approved</span>
-              <strong>{{ data.approvedApplications | number }}</strong>
-              <span>{{ applicationPercent(data.approvedApplications) }}%</span>
-            </div>
-            <div class="status-row">
-              <span class="status-label"><i class="status-dot rejected"></i>Rejected</span>
-              <strong>{{ data.rejectedApplications | number }}</strong>
-              <span>{{ applicationPercent(data.rejectedApplications) }}%</span>
-            </div>
-          </div>
-        </ng-container>
-
-        <ng-template #noApplications>
-          <div class="empty-state">
-            <span class="empty-mark">01</span>
-            <h3>Your pipeline is ready</h3>
-            <p>Application activity will appear here as candidates apply.</p>
-          </div>
-        </ng-template>
-      </article>
-
-      <article class="panel actions-panel">
-        <div class="panel-heading">
-          <div>
-            <p class="panel-eyebrow">QUICK ACTIONS</p>
-            <h2>Keep things moving</h2>
-          </div>
-        </div>
-
-        <a class="action-link" routerLink="/admin/scholarships">
-          <span class="action-number">01</span>
-          <span class="action-copy">
-            <strong>Create or manage scholarships</strong>
-            <small>Update listings, deadlines, and availability</small>
-          </span>
-          <span class="action-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a
-          class="action-link"
-          routerLink="/admin/scholarships"
-          fragment="applications"
-        >
-          <span class="action-number action-number-yellow">02</span>
-          <span class="action-copy">
-            <strong>Review applications</strong>
-            <small>See candidate submissions and make decisions</small>
-          </span>
-          <span class="action-arrow" aria-hidden="true">→</span>
-        </a>
-      </article>
-
-      <article class="panel recent-panel">
-        <div class="panel-heading">
-          <div>
-            <p class="panel-eyebrow">LATEST ACTIVITY</p>
-            <h2>Recent applications</h2>
-          </div>
-          <a
-            *ngIf="data.recentApplications.length > 0"
-            class="text-link"
-            routerLink="/admin/scholarships"
-            fragment="applications"
-          >
-            View applications <span aria-hidden="true">→</span>
+          <h2>Recent Applications</h2>
+          <a *ngIf="data.dashboard.recentApplications.length > 0" class="text-link" routerLink="/admin/applications">
+            View all →
           </a>
         </div>
 
-        <div
-          *ngIf="data.recentApplications.length === 0"
-          class="recent-empty"
-        >
-          <p>No applications have been submitted yet.</p>
-          <span>New candidate activity will appear here.</span>
-        </div>
+        <p *ngIf="data.dashboard.recentApplications.length === 0" class="empty-copy">
+          No applications submitted yet.
+        </p>
 
-        <div
-          *ngIf="data.recentApplications.length > 0"
-          class="applications-table"
-        >
+        <div *ngIf="data.dashboard.recentApplications.length > 0" class="applications-table">
           <table>
             <thead>
               <tr>
                 <th>Candidate</th>
                 <th>Scholarship</th>
                 <th>Status</th>
-                <th>Submitted</th>
+                <th>Date</th>
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let application of data.recentApplications">
-                <td>
-                  <strong>{{ application.candidateName }}</strong>
-                  <small>Application #{{ application.applicationId }}</small>
-                </td>
+              <tr *ngFor="let application of data.dashboard.recentApplications">
+                <td><strong>{{ application.candidateName }}</strong></td>
                 <td>{{ application.scholarshipTitle }}</td>
                 <td>
-                  <span
-                    class="status-badge"
-                    [ngClass]="application.status.toLowerCase()"
-                  >
+                  <span class="status-badge" [ngClass]="application.status.toLowerCase()">
                     <i></i>{{ application.status }}
                   </span>
                 </td>
-                <td>{{ application.submittedAt | date:'MMM d, y' }}</td>
+                <td>{{ application.submittedAt | date:'MMM d' }}</td>
               </tr>
             </tbody>
           </table>
         </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Orders &amp; Activity</h2>
+          <a class="text-link" routerLink="/admin/activity-logs">Activity Logs →</a>
+        </div>
+
+        <div class="feed-list" *ngIf="data.orders.recent.length > 0 || data.recentLogs.length > 0; else noFeedActivity">
+          <div class="feed-row" *ngFor="let order of data.orders.recent | slice:0:3">
+            <div>
+              <strong>{{ order.customerName }} · {{ order.productName }}</strong>
+              <small>Order · Qty {{ order.quantity }}</small>
+            </div>
+            <span class="status-badge" [ngClass]="orderStatusClass(order.status)">
+              <i></i>{{ order.status }}
+            </span>
+          </div>
+
+          <div class="feed-row" *ngFor="let log of data.recentLogs | slice:0:3">
+            <div>
+              <strong>{{ log.action }}</strong>
+              <small>{{ log.details || 'Administrative update' }}</small>
+            </div>
+            <time class="log-time">{{ log.timestamp | date:'shortTime' }}</time>
+          </div>
+        </div>
+
+        <ng-template #noFeedActivity>
+          <p class="empty-copy">No recent orders or activity recorded.</p>
+        </ng-template>
       </article>
     </section>
   </ng-container>

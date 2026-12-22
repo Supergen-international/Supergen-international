@@ -1,5 +1,6 @@
 
 import { Component } from '@angular/core';
+import { ADMIN_CONTACT } from '../../config/contact';
 
 @Component({
   selector: 'app-footer',
@@ -8,4 +9,6 @@ import { Component } from '@angular/core';
   templateUrl: './footer.html',
   styleUrl: './footer.css'
 })
-export class Footer {}
+export class Footer {
+  readonly contact = ADMIN_CONTACT;
+}

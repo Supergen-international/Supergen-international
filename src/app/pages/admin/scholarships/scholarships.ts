@@ -2,6 +2,7 @@
 import {
   ChangeDetectorRef,
   Component,
+  HostListener,
   OnInit,
   OnDestroy,
   inject
@@ -90,7 +91,144 @@ ngOnDestroy(): void {
     this.refreshTimer = undefined;
   }
   this.closeVideo();
+  this.closeModalVideo();
 }
+
+  detailsApplication: Application | null = null;
+  modalDecisionAction: 'approve' | 'reject' | null = null;
+  modalDecisionNotes = '';
+  modalDecisionError = '';
+  modalVideoUrl: SafeUrl | null = null;
+  private modalVideoObjectUrl: string | null = null;
+  modalVideoLoading = false;
+  modalVideoError = '';
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.detailsApplication && !this.processingApplication) {
+      this.closeDetails();
+    }
+  }
+
+  viewDetails(application: Application): void {
+    this.closeModalVideo();
+    this.cancelModalDecision();
+    this.detailsApplication = application;
+    this.clearMessages();
+  }
+
+  closeDetails(): void {
+    if (this.processingApplication) return;
+    this.closeModalVideo();
+    this.cancelModalDecision();
+    this.detailsApplication = null;
+  }
+
+  watchModalVideo(application: Application): void {
+    if (!application.video) return;
+
+    this.closeModalVideo();
+    this.modalVideoLoading = true;
+    this.modalVideoError = '';
+
+    this.scholarshipService
+      .getVideoStream(application.video.id)
+      .pipe(
+        finalize(() => {
+          this.modalVideoLoading = false;
+          this.changeDetectorRef.markForCheck();
+        })
+      )
+      .subscribe({
+        next: (blob) => {
+          this.modalVideoObjectUrl = URL.createObjectURL(blob);
+          this.modalVideoUrl = this.sanitizer.bypassSecurityTrustUrl(
+            this.modalVideoObjectUrl
+          );
+          this.changeDetectorRef.markForCheck();
+        },
+        error: (error) => {
+          console.error('Modal video loading failed:', error);
+          this.modalVideoError = 'Unable to load candidate video.';
+          this.changeDetectorRef.markForCheck();
+        }
+      });
+  }
+
+  closeModalVideo(): void {
+    if (this.modalVideoObjectUrl) {
+      URL.revokeObjectURL(this.modalVideoObjectUrl);
+      this.modalVideoObjectUrl = null;
+    }
+
+    this.modalVideoUrl = null;
+    this.modalVideoLoading = false;
+    this.modalVideoError = '';
+  }
+
+  startModalDecision(action: 'approve' | 'reject'): void {
+    if (!this.detailsApplication || this.detailsApplication.status !== 'Pending') {
+      return;
+    }
+
+    this.modalDecisionAction = action;
+    this.modalDecisionNotes = '';
+    this.modalDecisionError = '';
+    this.changeDetectorRef.detectChanges();
+
+    setTimeout(() => {
+      const section = document.getElementById('modalDecisionSection');
+      section?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+      const notes = document.getElementById('modalDecisionNotes');
+      notes?.focus({ preventScroll: true });
+    }, 50);
+  }
+
+  cancelModalDecision(): void {
+    this.modalDecisionAction = null;
+    this.modalDecisionNotes = '';
+    this.modalDecisionError = '';
+  }
+
+  submitModalDecision(): void {
+    if (!this.detailsApplication || !this.modalDecisionAction) return;
+
+    const action = this.modalDecisionAction;
+    const reason = this.modalDecisionNotes.trim();
+    if (!reason) {
+      this.modalDecisionError = `Please enter a reason before ${action === 'approve' ? 'approving' : 'rejecting'} this application.`;
+      document.getElementById('modalDecisionNotes')?.focus();
+      return;
+    }
+
+    const id = this.detailsApplication.id;
+    this.processingApplication = true;
+    this.modalDecisionError = '';
+
+    const operation = action === 'approve'
+      ? this.scholarshipService.approveApplication(id, reason)
+      : this.scholarshipService.rejectApplication(id, reason);
+
+    operation.pipe(
+      finalize(() => {
+        this.processingApplication = false;
+        this.changeDetectorRef.markForCheck();
+      })
+    ).subscribe({
+      next: () => {
+        this.successMessage = `Application ${action}d successfully.`;
+        this.closeModalVideo();
+        this.cancelModalDecision();
+        this.detailsApplication = null;
+        this.loadData();
+      },
+      error: (error) => {
+        this.modalDecisionError = this.getError(error);
+        this.changeDetectorRef.markForCheck();
+      }
+    });
+  }
 
   scholarships: Scholarship[] = [];
   applications: Application[] = [];
@@ -116,7 +254,7 @@ ngOnDestroy(): void {
   processingApplication = false;
 
   documentDownloadUrl(applicationId: number, documentId: number): string {
-    return `http://localhost:5088/api/admin/applications/${applicationId}/documents/${documentId}/download`;
+    return this.scholarshipService.getDocumentDownloadUrl(applicationId, documentId);
   }
 
   videoStreamUrl(videoId: number): string {
@@ -151,6 +289,17 @@ ngOnDestroy(): void {
     this.scholarshipService.getApplications().subscribe({
       next: (data) => {
         this.applications = data;
+        if (this.detailsApplication) {
+          const refreshed = this.applications.find(
+            a => a.id === this.detailsApplication?.id
+          );
+          if (refreshed) {
+            this.detailsApplication = refreshed;
+            if (refreshed.status !== 'Pending') {
+              this.cancelModalDecision();
+            }
+          }
+        }
         this.changeDetectorRef.markForCheck();
       },
       error: (error) => {
@@ -307,18 +456,26 @@ ngOnDestroy(): void {
   submitApplicationDecision(): void {
     if (!this.selectedApplication || !this.applicationAction) return;
 
+    const reason = this.applicationNotes.trim();
+    if (!reason) {
+      this.errorMessage = `Please enter a reason before ${this.applicationAction === 'approve' ? 'approving' : 'rejecting'} this application.`;
+      document.getElementById('adminNotes')?.focus();
+      return;
+    }
+
     this.processingApplication = true;
+    this.errorMessage = '';
 
     const id = this.selectedApplication.id;
 
     const operation = this.applicationAction === 'approve'
       ? this.scholarshipService.approveApplication(
           id,
-          this.applicationNotes
+          reason
         )
       : this.scholarshipService.rejectApplication(
           id,
-          this.applicationNotes
+          reason
         );
 
     operation.subscribe({

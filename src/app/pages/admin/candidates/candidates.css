@@ -37,11 +37,19 @@ h2 {
 }
 
 .header-actions,
-.action-buttons,
 .form-actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.action-buttons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .stats {
@@ -84,12 +92,15 @@ h2 {
 }
 
 button {
-  border: none;
-  padding: 9px 13px;
-  border-radius: 5px;
+  border: 1px solid transparent;
+  padding: 8px 12px;
+  border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
   font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 button:disabled {
@@ -101,29 +112,99 @@ button:disabled {
 .add-button,
 .save-button {
   background: #238044;
+  border-color: #238044;
   color: white;
 }
 
+.refresh-button:hover:not(:disabled),
+.add-button:hover:not(:disabled),
+.save-button:hover:not(:disabled) {
+  background: #1c6a37;
+  border-color: #1c6a37;
+}
+
 .view-button {
-  background: #e9f5ed;
-  color: #238044;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border-color: #cfdcd2;
+  color: #1f6e3a;
+}
+
+.view-button:hover:not(:disabled) {
+  background: #eef6f1;
+  border-color: #238044;
+}
+
+.view-button svg {
+  flex-shrink: 0;
+}
+
+.video-button {
+  background: #eef6f1;
+  border-color: #d4e8da;
+  color: #1f6e3a;
+}
+
+.video-button:hover:not(:disabled) {
+  background: #e1f0e6;
+}
+
+.approve-button {
+  background: #238044;
+  border-color: #238044;
+  color: #fff;
+}
+
+.approve-button:hover:not(:disabled) {
+  background: #1c6a37;
+  border-color: #1c6a37;
+}
+
+.reject-button {
+  background: #fef2f2;
+  border-color: #f4cccc;
+  color: #b42318;
+}
+
+.reject-button:hover:not(:disabled) {
+  background: #fde4e4;
+  border-color: #ebb5b5;
 }
 
 .edit-button {
-  background: #edf0ed;
-  color: #444;
+  background: #f4f6f4;
+  border-color: #dde3de;
+  color: #374151;
+}
+
+.edit-button:hover:not(:disabled) {
+  background: #e8ece8;
+  border-color: #cbd3cc;
 }
 
 .close-button,
 .cancel-button {
-  background: #edf0ed;
+  background: #f2f4f2;
+  border-color: #dfe4df;
   color: #444;
+}
+
+.close-button:hover:not(:disabled),
+.cancel-button:hover:not(:disabled) {
+  background: #e7ebe7;
 }
 
 .status-save-button {
   background: #238044;
+  border-color: #238044;
   color: white;
-  padding: 7px 10px;
+  padding: 7px 11px;
+}
+
+.status-save-button:hover:not(:disabled) {
+  background: #1c6a37;
 }
 
 .search-wrapper {
@@ -185,13 +266,13 @@ textarea:focus {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 950px;
+  min-width: 1040px;
 }
 
 th,
 td {
   text-align: left;
-  padding: 15px 12px;
+  padding: 14px 14px;
   border-bottom: 1px solid #edf0ed;
   font-size: 13px;
   vertical-align: middle;
@@ -199,8 +280,34 @@ td {
 
 th {
   background: #f7f9f7;
-  color: #555;
-  font-weight: 600;
+  color: #5c665d;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background: #f9fbf9;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nowrap-cell {
+  white-space: nowrap;
+}
+
+.actions-col {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
 }
 
 td strong,
@@ -233,6 +340,22 @@ td small {
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.status-dormant {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: default;
+  user-select: none;
+  opacity: 0.9;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  color: #777;
+  font-size: 12px;
 }
 
 .status.active {
@@ -354,6 +477,7 @@ td small {
   .details-grid {
     grid-template-columns: 1fr;
   }
+}
 
 /* Candidate Details Modal */
 
@@ -461,6 +585,48 @@ td small {
   margin-top: 5px;
 }
 
+.document-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.doc-size {
+  color: #888;
+  font-size: 12px;
+}
+
+.modal-video-player {
+  display: block;
+  width: 100%;
+  max-height: 450px;
+  background: #000;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.app-decision-bar {
+  margin-top: 16px;
+}
+
+.modal-decision-section {
+  background: #f7f9f7;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.modal-decision-section label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.required-mark {
+  color: #b42318;
+  margin-left: 2px;
+}
+
 .document-item a {
   color: #238044;
   font-weight: 600;
@@ -498,6 +664,8 @@ td small {
   border-top: 1px solid #e8ece8;
   display: flex;
   justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
   background: #fff;
 }
 
@@ -527,6 +695,4 @@ td small {
   .modal-footer {
     padding: 12px 18px;
   }
-}
-
 }

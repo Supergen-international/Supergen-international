@@ -4,6 +4,7 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  HostListener,
   OnDestroy,
   OnInit,
   PLATFORM_ID,
@@ -15,6 +16,7 @@ import { HttpClient } from '@angular/common/http';
 import { Footer } from '../../components/footer/footer';
 import { Navbar } from '../../components/navbar/navbar';
 import { UserAuthService } from '../../auth/user-auth.service';
+import { ADMIN_CONTACT } from '../../config/contact';
 
 export type CorporateAccent = 'green' | 'yellow' | 'red';
 
@@ -114,6 +116,9 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   scholarshipsError = false;
   partnersError = false;
 
+  readonly adminContact = ADMIN_CONTACT;
+  showContactModal = false;
+
   ngOnInit(): void {
     this.refreshPublicContent();
 
@@ -124,6 +129,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       this.competitionEventSource = new EventSource('http://localhost:5088/api/catalog/updates');
       this.competitionEventSource.addEventListener('competition-changed', () => this.refreshCompetitions());
       this.competitionEventSource.addEventListener('sponsorship-changed', () => this.refreshSponsorships());
+      this.competitionEventSource.addEventListener('partner-changed', () => this.refreshPartners());
     }
   }
 
@@ -144,6 +150,11 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
         }
       });
 
+    this.refreshPartners(cacheBust);
+    this.refreshSponsorships(cacheBust);
+  }
+
+  private refreshPartners(cacheBust = Date.now()): void {
     this.http.get<PublicPartner[]>(`http://localhost:5088/api/international-partners?t=${cacheBust}`)
       .subscribe({
         next: partners => {
@@ -156,8 +167,6 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
           this.partnersError = true;
         }
       });
-
-    this.refreshSponsorships(cacheBust);
   }
 
   private refreshSponsorships(cacheBust = Date.now()): void {
@@ -191,6 +200,18 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
 
   partnerLogoUrl(path: string | null): string {
     return path ? `http://localhost:5088${path}` : '';
+  }
+
+  partnerWebsiteUrl(url: string | null): string {
+    const trimmed = (url ?? '').trim();
+    if (!trimmed) return '';
+    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    try {
+      const parsed = new URL(candidate);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : '';
+    } catch {
+      return '';
+    }
   }
 
   readonly highlights: CorporateHighlight[] = [
@@ -358,6 +379,21 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
 
     this.competitionEventSource?.close();
     this.competitionEventSource = null;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.showContactModal) {
+      this.closeContactModal();
+    }
+  }
+
+  openContactModal(): void {
+    this.showContactModal = true;
+  }
+
+  closeContactModal(): void {
+    this.showContactModal = false;
   }
 
   private startDepartmentRotation(): void {

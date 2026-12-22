@@ -1,9 +1,11 @@
 
-import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, HostListener, OnInit, OnDestroy, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { finalize, timeout } from 'rxjs';
+import { ScholarshipService } from '../scholarships/scholarship.service';
 
 interface Candidate {
   id: number;
@@ -86,6 +88,8 @@ interface CandidateDetails extends Candidate {
 export class Candidates implements OnInit, OnDestroy {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
+  private sanitizer = inject(DomSanitizer);
+  private scholarshipService = inject(ScholarshipService);
 
   private apiUrl = 'http://localhost:5088/api/admin/candidates';
 
@@ -94,6 +98,20 @@ export class Candidates implements OnInit, OnDestroy {
 
   showDetailsModal = false;
   detailsErrorMessage = '';
+  modalStatusMessage = '';
+  modalStatusError = '';
+  modalUpdatingStatus = false;
+
+  activeVideoAppId: number | null = null;
+  modalVideoUrl: SafeUrl | null = null;
+  private modalVideoObjectUrl: string | null = null;
+  modalVideoLoading = false;
+  modalVideoError = '';
+
+  decisionAppId: number | null = null;
+  decisionAction: 'approve' | 'reject' | null = null;
+  decisionNotes = '';
+  processingAppDecision = false;
 
   loading = false;
   loadingDetails = false;
@@ -138,6 +156,7 @@ export class Candidates implements OnInit, OnDestroy {
       clearInterval(this.refreshTimer);
       this.refreshTimer = undefined;
     }
+    this.closeModalVideo();
   }
 
   get filteredCandidates(): Candidate[] {
@@ -229,6 +248,7 @@ export class Candidates implements OnInit, OnDestroy {
   }
 
   openEditForm(candidate: Candidate): void {
+    this.lockedEditStatus = candidate.status;
     this.form = {
       fullName: candidate.fullName,
       email: candidate.email,
@@ -242,6 +262,8 @@ export class Candidates implements OnInit, OnDestroy {
     this.selectedCandidate = null;
     this.clearMessages();
   }
+
+  private lockedEditStatus = 'Active';
 
   saveCandidate(): void {
     if (
@@ -259,7 +281,7 @@ export class Candidates implements OnInit, OnDestroy {
       email: this.form.email.trim(),
       phoneNumber: this.form.phoneNumber.trim(),
       country: this.form.country.trim(),
-      status: this.form.status
+      status: this.editingCandidate ? this.lockedEditStatus : this.form.status
     };
 
     this.saving = true;
@@ -318,6 +340,7 @@ export class Candidates implements OnInit, OnDestroy {
     };
 
     this.editingId = 0;
+    this.lockedEditStatus = 'Active';
   }
 
   cancelForm(): void {
@@ -331,11 +354,22 @@ export class Candidates implements OnInit, OnDestroy {
     this.openEditForm(candidate);
   }
 
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.showDetailsModal && !this.modalUpdatingStatus && !this.processingAppDecision) {
+      this.closeDetails();
+    }
+  }
+
   viewCandidate(candidate: Candidate): void {
+    this.closeModalVideo();
+    this.cancelAppDecision();
     this.selectedCandidate = null;
     this.showDetailsModal = true;
     this.loadingDetails = true;
     this.detailsErrorMessage = '';
+    this.modalStatusMessage = '';
+    this.modalStatusError = '';
     this.clearMessages();
 
     this.http.get<CandidateDetails>(
@@ -363,9 +397,171 @@ export class Candidates implements OnInit, OnDestroy {
   }
 
   closeDetails(): void {
+    if (this.modalUpdatingStatus || this.processingAppDecision) return;
+    this.closeModalVideo();
+    this.cancelAppDecision();
     this.showDetailsModal = false;
     this.selectedCandidate = null;
     this.detailsErrorMessage = '';
+    this.modalStatusMessage = '';
+    this.modalStatusError = '';
+  }
+
+  documentDownloadUrl(applicationId: number, documentId: number): string {
+    return this.scholarshipService.getDocumentDownloadUrl(applicationId, documentId);
+  }
+
+  watchModalVideo(application: CandidateApplication): void {
+    if (!application.video) return;
+
+    this.closeModalVideo();
+    this.activeVideoAppId = application.id;
+    this.modalVideoLoading = true;
+    this.modalVideoError = '';
+
+    this.scholarshipService.getVideoStream(application.video.id)
+      .pipe(
+        finalize(() => {
+          this.modalVideoLoading = false;
+          this.cdr.markForCheck();
+        })
+      )
+      .subscribe({
+        next: blob => {
+          this.modalVideoObjectUrl = URL.createObjectURL(blob);
+          this.modalVideoUrl = this.sanitizer.bypassSecurityTrustUrl(
+            this.modalVideoObjectUrl
+          );
+          this.cdr.markForCheck();
+        },
+        error: err => {
+          console.error('Candidate video loading failed:', err);
+          this.modalVideoError = 'Unable to load candidate video.';
+          this.cdr.markForCheck();
+        }
+      });
+  }
+
+  closeModalVideo(): void {
+    if (this.modalVideoObjectUrl) {
+      URL.revokeObjectURL(this.modalVideoObjectUrl);
+      this.modalVideoObjectUrl = null;
+    }
+
+    this.activeVideoAppId = null;
+    this.modalVideoUrl = null;
+    this.modalVideoLoading = false;
+    this.modalVideoError = '';
+  }
+
+  updateCandidateStatusFromModal(candidate: CandidateDetails, newStatus: 'Active' | 'Rejected'): void {
+    if (this.modalUpdatingStatus || candidate.status === newStatus) return;
+
+    this.modalUpdatingStatus = true;
+    this.modalStatusMessage = '';
+    this.modalStatusError = '';
+
+    this.http.patch<{ status: string }>(
+      `${this.apiUrl}/${candidate.id}/status`,
+      { status: newStatus },
+      { withCredentials: true }
+    )
+    .pipe(
+      timeout(15000),
+      finalize(() => {
+        this.modalUpdatingStatus = false;
+        this.cdr.markForCheck();
+      })
+    )
+    .subscribe({
+      next: response => {
+        const savedStatus = response.status || newStatus;
+        candidate.status = savedStatus;
+        this.statusDrafts[candidate.id] = savedStatus;
+        this.dirtyStatusDraftIds.delete(candidate.id);
+
+        const row = this.candidates.find(item => item.id === candidate.id);
+        if (row) {
+          row.status = savedStatus;
+        }
+
+        this.modalStatusMessage = `Candidate status updated to ${savedStatus}.`;
+        this.successMessage = `Candidate status updated to ${savedStatus}.`;
+        this.cdr.markForCheck();
+      },
+      error: err => {
+        this.modalStatusError =
+          err.error?.message || 'Unable to update candidate status.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  startAppDecision(application: CandidateApplication, action: 'approve' | 'reject'): void {
+    if (application.status !== 'Pending') return;
+    this.decisionAppId = application.id;
+    this.decisionAction = action;
+    this.decisionNotes = '';
+    this.modalStatusMessage = '';
+    this.modalStatusError = '';
+    this.cdr.detectChanges();
+
+    setTimeout(() => {
+      const section = document.getElementById(`appDecisionSection-${application.id}`);
+      section?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      const notes = document.getElementById(`appNotes-${application.id}`);
+      notes?.focus({ preventScroll: true });
+    }, 50);
+  }
+
+  cancelAppDecision(): void {
+    this.decisionAppId = null;
+    this.decisionAction = null;
+    this.decisionNotes = '';
+  }
+
+  submitAppDecision(application: CandidateApplication): void {
+    if (this.decisionAppId !== application.id || !this.decisionAction) return;
+
+    const action = this.decisionAction;
+    const reason = this.decisionNotes.trim();
+    if (!reason) {
+      this.modalStatusError = `Please enter a reason before ${action === 'approve' ? 'approving' : 'rejecting'} this application.`;
+      document.getElementById(`appNotes-${application.id}`)?.focus();
+      return;
+    }
+
+    this.processingAppDecision = true;
+    this.modalStatusMessage = '';
+    this.modalStatusError = '';
+
+    const request = action === 'approve'
+      ? this.scholarshipService.approveApplication(application.id, reason)
+      : this.scholarshipService.rejectApplication(application.id, reason);
+
+    request.pipe(
+      timeout(15000),
+      finalize(() => {
+        this.processingAppDecision = false;
+        this.cdr.markForCheck();
+      })
+    )
+    .subscribe({
+      next: () => {
+        application.status = action === 'approve' ? 'Approved' : 'Rejected';
+        application.adminNotes = reason;
+        this.modalStatusMessage = `Application #${application.id} ${action}d successfully.`;
+        this.cancelAppDecision();
+        this.loadCandidates(true);
+        this.cdr.markForCheck();
+      },
+      error: err => {
+        this.modalStatusError =
+          err.error?.message || err.error?.title || 'Unable to process application decision.';
+        this.cdr.markForCheck();
+      }
+    });
   }
 
   updateStatus(candidate: Candidate): void {

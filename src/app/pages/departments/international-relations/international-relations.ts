@@ -65,4 +65,16 @@ export class InternationalRelations implements OnInit, OnDestroy {
   partnerLogoUrl(path: string | null): string {
     return path ? `http://localhost:5088${path}` : '';
   }
+
+  partnerWebsiteUrl(url: string | null): string {
+    const trimmed = (url ?? '').trim();
+    if (!trimmed) return '';
+    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    try {
+      const parsed = new URL(candidate);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : '';
+    } catch {
+      return '';
+    }
+  }
 }

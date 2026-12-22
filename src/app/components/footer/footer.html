@@ -1,16 +1,29 @@
 
 <footer class="footer">
 
+  <div class="footer-ribbon" aria-hidden="true">
+    <span class="ribbon-green"></span>
+    <span class="ribbon-yellow"></span>
+    <span class="ribbon-red"></span>
+  </div>
+
   <div class="footer-container">
 
     <div class="footer-brand">
       <h2>SUPERGEN</h2>
-      <span>2020 INTERNATIONAL</span>
+      <span class="brand-sub">2020 INTERNATIONAL</span>
 
       <p>
-        Connecting talent, clubs, businesses and sports
-        organisations across Africa and the world.
+        Connecting emerging talent, professional clubs, sponsors and sports
+        organisations across Africa and the world through integrity,
+        innovation and structured development.
       </p>
+
+      <div class="footer-badges">
+        <span>Scouting &amp; Academy</span>
+        <span>Global Partnerships</span>
+        <span>Sportswear &amp; Events</span>
+      </div>
     </div>
 
     <div class="footer-links">
@@ -18,19 +31,83 @@
       <a href="/">Home</a>
       <a href="/#about">About Us</a>
       <a href="/#departments">Our Departments</a>
-      <a href="/#contact">Contact Us</a>
+      <a href="/#competitions">Competitions</a>
+      <a href="/#scholarships">Open Scholarships</a>
+      <a href="/tracking">Track Application</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Departments</h3>
+      <a href="/departments/academy-scouting">Academy &amp; Scouting</a>
+      <a href="/departments/football-management">Football Management</a>
+      <a href="/departments/sportswear-equipment">Sportswear &amp; Equipment</a>
+      <a href="/departments/commercial-sponsorship">Commercial &amp; Sponsorship</a>
+      <a href="/departments/international-relations">International Relations</a>
+      <a href="/departments/friendly-games-events-competitions">Events &amp; Competitions</a>
     </div>
 
     <div class="footer-contact" id="contact">
       <h3>Get in Touch</h3>
-      <p>Interested in working with SUPERGEN?</p>
-      <p>Contact us to explore opportunities and partnerships.</p>
+      <p class="contact-intro">
+        Reach our administration and partnerships team directly to explore
+        trials, club services, kits or international collaboration.
+      </p>
+
+      <ul class="contact-list">
+        <li>
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"></path>
+            </svg>
+          </span>
+          <a [href]="'tel:' + contact.phoneHref">{{ contact.phone }}</a>
+        </li>
+
+        <li>
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </span>
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </li>
+
+        <li>
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <span>{{ contact.officeLocation }}</span>
+        </li>
+
+        <li>
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+          <span>{{ contact.officeHours }}</span>
+        </li>
+      </ul>
     </div>
 
   </div>
 
   <div class="footer-bottom">
     <p>© 2026 SUPERGEN 2020 INTERNATIONAL. All rights reserved.</p>
+    <p class="footer-tagline">Integrity · Talent Development · Global Excellence</p>
   </div>
 
 </footer>

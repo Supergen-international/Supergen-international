@@ -1,8 +1,11 @@
 import {
   ChangeDetectorRef,
   Component,
+  HostListener,
   OnDestroy,
   OnInit,
+  ElementRef,
+  ViewChild,
   inject
 } from '@angular/core';
 
@@ -41,6 +44,9 @@ get rejectedCount(): number {
   return this.applications.filter(a => a.status === 'Rejected').length;
 }
 
+@ViewChild('reviewSection')
+reviewSection?: ElementRef<HTMLElement>;
+
   applications: Application[] = [];
 
   loading = false;
@@ -58,6 +64,15 @@ get rejectedCount(): number {
   private refreshTimer: ReturnType<typeof setInterval> | undefined;
   private applicationsRequestInFlight = false;
   videoLoading = false;
+
+  detailsApplication: Application | null = null;
+  modalDecisionAction: 'approve' | 'reject' | null = null;
+  modalDecisionNotes = '';
+  modalDecisionError = '';
+  modalVideoUrl: SafeUrl | null = null;
+  private modalVideoObjectUrl: string | null = null;
+  modalVideoLoading = false;
+  modalVideoError = '';
 
   ngOnInit(): void {
     this.loadApplications();
@@ -84,6 +99,19 @@ get rejectedCount(): number {
         next: (data) => {
           this.applications = [...(data || [])].sort((a, b) =>
             this.createdAtValue(b.submittedAt) - this.createdAtValue(a.submittedAt));
+
+          if (this.detailsApplication) {
+            const refreshed = this.applications.find(
+              a => a.id === this.detailsApplication?.id
+            );
+            if (refreshed) {
+              this.detailsApplication = refreshed;
+              if (refreshed.status !== 'Pending') {
+                this.cancelModalDecision();
+              }
+            }
+          }
+
           this.cdr.markForCheck();
         },
         error: (error) => {
@@ -99,30 +127,49 @@ get rejectedCount(): number {
   }
 
   reviewApplication(
-    application: Application,
-    action: 'approve' | 'reject'
-  ): void {
-    if (application.status !== 'Pending') {
-      this.errorMessage = 'Only pending applications can be reviewed.';
-      return;
-    }
-
-    this.selectedApplication = application;
-    this.applicationAction = action;
-    this.applicationNotes = '';
-    this.clearMessages();
+  application: Application,
+  action: 'approve' | 'reject'
+): void {
+  if (application.status !== 'Pending') {
+    this.errorMessage = 'Only pending applications can be reviewed.';
+    return;
   }
+
+  this.selectedApplication = application;
+  this.applicationAction = action;
+  this.applicationNotes = '';
+  this.clearMessages();
+
+  setTimeout(() => {
+    this.reviewSection?.nativeElement.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+    document.getElementById('applicationNotes')?.focus({
+      preventScroll: true
+    });
+  }, 150);
+}
 
   submitApplicationDecision(): void {
     if (!this.selectedApplication || !this.applicationAction) return;
 
+    const reason = this.applicationNotes.trim();
+    if (!reason) {
+      this.errorMessage = `Please enter a reason before ${this.applicationAction === 'approve' ? 'approving' : 'rejecting'} this application.`;
+      document.getElementById('applicationNotes')?.focus();
+      return;
+    }
+
     const id = this.selectedApplication.id;
 
     this.processingApplication = true;
+    this.errorMessage = '';
 
     const operation = this.applicationAction === 'approve'
-      ? this.service.approveApplication(id, this.applicationNotes)
-      : this.service.rejectApplication(id, this.applicationNotes);
+      ? this.service.approveApplication(id, reason)
+      : this.service.rejectApplication(id, reason);
 
     operation.pipe(
       finalize(() => {
@@ -197,6 +244,138 @@ get rejectedCount(): number {
     this.videoLoading = false;
   }
 
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.detailsApplication && !this.processingApplication) {
+      this.closeDetails();
+    }
+  }
+
+  viewDetails(application: Application): void {
+    this.closeModalVideo();
+    this.cancelModalDecision();
+    this.detailsApplication = application;
+    this.clearMessages();
+  }
+
+  closeDetails(): void {
+    if (this.processingApplication) return;
+    this.closeModalVideo();
+    this.cancelModalDecision();
+    this.detailsApplication = null;
+  }
+
+  documentDownloadUrl(applicationId: number, documentId: number): string {
+    return this.service.getDocumentDownloadUrl(applicationId, documentId);
+  }
+
+  watchModalVideo(application: Application): void {
+    if (!application.video) return;
+
+    this.closeModalVideo();
+    this.modalVideoLoading = true;
+    this.modalVideoError = '';
+
+    this.service.getVideoStream(application.video.id)
+      .pipe(
+        finalize(() => {
+          this.modalVideoLoading = false;
+          this.cdr.markForCheck();
+        })
+      )
+      .subscribe({
+        next: (blob) => {
+          this.modalVideoObjectUrl = URL.createObjectURL(blob);
+          this.modalVideoUrl = this.sanitizer.bypassSecurityTrustUrl(
+            this.modalVideoObjectUrl
+          );
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          console.error('Modal video loading failed:', error);
+          this.modalVideoError = 'Unable to load candidate video.';
+          this.cdr.markForCheck();
+        }
+      });
+  }
+
+  closeModalVideo(): void {
+    if (this.modalVideoObjectUrl) {
+      URL.revokeObjectURL(this.modalVideoObjectUrl);
+      this.modalVideoObjectUrl = null;
+    }
+
+    this.modalVideoUrl = null;
+    this.modalVideoLoading = false;
+    this.modalVideoError = '';
+  }
+
+  startModalDecision(action: 'approve' | 'reject'): void {
+    if (!this.detailsApplication || this.detailsApplication.status !== 'Pending') {
+      return;
+    }
+
+    this.modalDecisionAction = action;
+    this.modalDecisionNotes = '';
+    this.modalDecisionError = '';
+    this.cdr.detectChanges();
+
+    setTimeout(() => {
+      const section = document.getElementById('modalDecisionSection');
+      section?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+      const notes = document.getElementById('modalDecisionNotes');
+      notes?.focus({ preventScroll: true });
+    }, 50);
+  }
+
+  cancelModalDecision(): void {
+    this.modalDecisionAction = null;
+    this.modalDecisionNotes = '';
+    this.modalDecisionError = '';
+  }
+
+  submitModalDecision(): void {
+    if (!this.detailsApplication || !this.modalDecisionAction) return;
+
+    const reason = this.modalDecisionNotes.trim();
+    const action = this.modalDecisionAction;
+    if (!reason) {
+      this.modalDecisionError = `Please enter a reason before ${action === 'approve' ? 'approving' : 'rejecting'} this application.`;
+      document.getElementById('modalDecisionNotes')?.focus();
+      return;
+    }
+
+    const id = this.detailsApplication.id;
+
+    this.processingApplication = true;
+    this.modalDecisionError = '';
+
+    const operation = action === 'approve'
+      ? this.service.approveApplication(id, reason)
+      : this.service.rejectApplication(id, reason);
+
+    operation.pipe(
+      finalize(() => {
+        this.processingApplication = false;
+        this.cdr.markForCheck();
+      })
+    ).subscribe({
+      next: () => {
+        this.successMessage = `Application ${action}d successfully.`;
+        this.closeModalVideo();
+        this.cancelModalDecision();
+        this.detailsApplication = null;
+        this.loadApplications();
+      },
+      error: (error) => {
+        console.error('Application review failed:', error);
+        this.modalDecisionError = this.getError(error);
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
   clearMessages(): void {
     this.errorMessage = '';
     this.successMessage = '';
@@ -214,5 +393,6 @@ get rejectedCount(): number {
       this.refreshTimer = undefined;
     }
     this.closeVideo();
+    this.closeModalVideo();
   }
 }

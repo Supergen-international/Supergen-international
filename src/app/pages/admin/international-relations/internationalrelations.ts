@@ -170,12 +170,19 @@ savePartner(): void {
     return;
   }
 
+  const rawWebsite = this.form.websiteUrl.trim();
+  const normalizedWebsite = rawWebsite ? this.normalizeWebsiteUrl(rawWebsite) : null;
+  if (rawWebsite && !normalizedWebsite) {
+    this.errorMessage = 'Please enter a valid website URL (e.g. https://example.com).';
+    return;
+  }
+
   const payload = {
     organizationName: this.form.organizationName.trim(),
     country: this.form.country.trim(),
     description: this.form.description.trim(),
     partnershipType: this.form.partnershipType.trim(),
-    websiteUrl: this.form.websiteUrl.trim() || null,
+    websiteUrl: normalizedWebsite,
     contactEmail: this.form.contactEmail.trim() || null,
     contactPhone: this.form.contactPhone.trim() || null,
     isPublished: this.form.isPublished
@@ -327,6 +334,34 @@ deletePartner(id: number): void {
   getLogoUrl(path: string | null): string {
     if (!path) return '';
     return `http://localhost:5088${path}`;
+  }
+
+  getWebsiteUrl(url: string | null): string {
+    return this.normalizeWebsiteUrl(url ?? '');
+  }
+
+  getWebsiteDisplay(url: string | null): string {
+    const normalized = this.normalizeWebsiteUrl(url ?? '');
+    if (!normalized) return '';
+    try {
+      return new URL(normalized).hostname.replace(/^www\./, '');
+    } catch {
+      return normalized;
+    }
+  }
+
+  private normalizeWebsiteUrl(raw: string): string {
+    const trimmed = raw.trim();
+    if (!trimmed) return '';
+    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    try {
+      const parsed = new URL(candidate);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+      if (!parsed.hostname || !parsed.hostname.includes('.')) return '';
+      return parsed.toString();
+    } catch {
+      return '';
+    }
   }
 
   cancelForm(): void {

@@ -1,54 +1,202 @@
+<div class="login-shell">
+  <div class="login-accent-bar" aria-hidden="true">
+    <span class="bar-green"></span>
+    <span class="bar-yellow"></span>
+    <span class="bar-red"></span>
+  </div>
 
-<div class="login-page">
-  <div class="login-card">
+  <div class="login-layout">
+    <!-- Left Executive Brand Showcase -->
+    <aside class="login-showcase" aria-label="SUPERGEN Administration Overview">
+      <div class="showcase-grid-bg" aria-hidden="true"></div>
+      <div class="showcase-orb showcase-orb-gold" aria-hidden="true"></div>
+      <div class="showcase-orb showcase-orb-green" aria-hidden="true"></div>
 
-    <div class="brand">
-      <h1>SUPERGEN</h1>
-      <p>2020 INTERNATIONAL</p>
-    </div>
-
-    <div class="login-heading">
-      <h2>Admin Login</h2>
-      <p>Sign in to access the administration panel.</p>
-    </div>
-
-    <form (ngSubmit)="login()">
-      <div class="form-group">
-        <label for="email">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          [(ngModel)]="email"
-          name="email"
-          placeholder="Enter your email"
-          required
-        />
+      <div class="showcase-top">
+        <a routerLink="/" class="back-home-link">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Back to Public Site</span>
+        </a>
       </div>
 
-      <div class="form-group">
-        <label for="password">Password</label>
-        <div class="password-field">
-          <input
-            [type]="showPassword ? 'text' : 'password'"
-            id="password"
-            [(ngModel)]="password"
-            name="password"
-            placeholder="Enter your password"
-            required
-          />
-          <button type="button" class="eye-button" (click)="togglePassword()" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">{{ showPassword ? '◉' : '◌' }}</button>
+      <div class="showcase-body">
+        <div class="crest-lockup">
+          <div class="crest-badge" aria-hidden="true">
+            <svg viewBox="0 0 72 82" width="44" height="50">
+              <path class="crest-shell" d="M36 3 66 14v25c0 20-12 32-30 39C18 71 6 59 6 39V14L36 3Z" />
+              <path class="crest-inner" d="M36 10 59 18v20c0 15-8 25-23 32C21 63 13 53 13 38V18l23-8Z" />
+              <path class="crest-stripe" d="m14 50 44-25v13L21 62c-3-3-5-7-7-12Z" />
+              <circle class="crest-ball" cx="36" cy="35" r="10" />
+              <circle class="crest-star" cx="36" cy="15" r="2.2" />
+            </svg>
+          </div>
+          <div>
+            <strong class="crest-title">SUPERGEN</strong>
+            <span class="crest-sub">2020 INTERNATIONAL</span>
+          </div>
+        </div>
+
+        <h1>Command Center for Global Football Operations</h1>
+        <p class="showcase-lead">
+          Centralized administration for academy scholarships, player scouting,
+          sportswear orders, international relations, sponsorships, and live competitions.
+        </p>
+
+        <div class="showcase-pillars">
+          <div class="pillar-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </span>
+            <div>
+              <strong>CSRF &amp; Session Protected</strong>
+              <span>Encrypted cookie session with anti-forgery token verification</span>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </span>
+            <div>
+              <strong>Unified 8-Department Control</strong>
+              <span>Real-time oversight across talent, kits, orders, and events</span>
+            </div>
+          </div>
+
+          <div class="pillar-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </span>
+            <div>
+              <strong>Full Audit Trail</strong>
+              <span>Every administrative action logged with live notifications</span>
+            </div>
+          </div>
         </div>
       </div>
-      <p class="error-message" *ngIf="errorMessage">
-  {{ errorMessage }}
-</p>
 
-      <button type="submit" [disabled]="isLoading">
-  {{ isLoading ? 'Signing in...' : 'Sign In' }}
-</button>
-    </form>
+      <div class="showcase-footer">
+        <span>ADMINISTRATION PORTAL</span>
+        <span>•</span>
+        <span>AUTHORIZED PERSONNEL ONLY</span>
+      </div>
+    </aside>
 
-    <p class="login-footer">SUPERGEN 2020 INTERNATIONAL</p>
+    <!-- Right Sign-In Form Panel -->
+    <main class="login-main">
+      <div class="login-card">
+        <div class="mobile-brand">
+          <strong>SUPERGEN</strong>
+          <span>2020 INTERNATIONAL</span>
+        </div>
 
+        <div class="login-heading">
+          <span class="portal-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            EXECUTIVE ACCESS
+          </span>
+          <h2>Sign in to Admin Panel</h2>
+          <p>Enter your administrator credentials to manage SUPERGEN operations.</p>
+        </div>
+
+        <form (ngSubmit)="login()" novalidate>
+          <div class="form-group">
+            <label for="email">Administrator Email</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="email"
+                [(ngModel)]="email"
+                name="email"
+                placeholder="admin@supergen2020.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrap password-field">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                id="password"
+                [(ngModel)]="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="eye-button"
+                (click)="togglePassword()"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+              >
+                <svg *ngIf="!showPassword" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg *ngIf="showPassword" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="error-banner" *ngIf="errorMessage" role="alert">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span>{{ errorMessage }}</span>
+          </div>
+
+          <button class="submit-btn" type="submit" [disabled]="isLoading">
+            <span class="btn-spinner" *ngIf="isLoading" aria-hidden="true"></span>
+            <span>{{ isLoading ? 'Authenticating...' : 'Sign In to Dashboard' }}</span>
+            <svg *ngIf="!isLoading" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="login-meta">
+          <span class="security-note">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Protected by Supergen Secure Session
+          </span>
+          <a routerLink="/" class="mobile-home-link">Public Website →</a>
+        </div>
+      </div>
+    </main>
   </div>
 </div>

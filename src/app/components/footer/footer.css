@@ -1,75 +1,194 @@
 
 .footer {
+  position: relative;
   background:
-    linear-gradient(108deg, rgba(14, 48, 29, 0.92) 0%, rgba(18, 59, 36, 0.72) 48%, rgba(22, 128, 60, 0.45) 100%),
+    linear-gradient(108deg, rgba(11, 39, 23, 0.95) 0%, rgba(18, 59, 36, 0.86) 52%, rgba(22, 128, 60, 0.68) 100%),
     url('/hero-football.jpg') 72% center / cover no-repeat;
   background-color: #123b24;
   color: white;
-  padding: 55px 7% 20px;
+  padding: 58px 7% 22px;
 }
+
+.footer-ribbon {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  display: grid;
+  grid-template-columns: 52% 26% 22%;
+}
+
+.ribbon-green { background: #168044; }
+.ribbon-yellow { background: #e5b923; }
+.ribbon-red { background: #bd3e32; }
 
 .footer-container {
   max-width: 1400px;
   margin: auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1.5fr;
-  gap: 50px;
-  padding-bottom: 40px;
+  grid-template-columns: 1.7fr 1fr 1.2fr 1.6fr;
+  gap: 44px;
+  padding-bottom: 42px;
 }
 
 .footer-brand h2 {
   color: #ffffff;
   font-size: 28px;
+  letter-spacing: 0.5px;
   margin: 0;
 }
 
-.footer-brand span {
+.footer-brand .brand-sub {
+  display: inline-block;
   color: #e5b923;
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
   font-weight: 700;
+  margin-top: 2px;
+}
+
+.footer-brand p {
+  margin: 18px 0 20px;
+  max-width: 340px;
+}
+
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-badges span {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6efe8;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .footer h3 {
-  font-size: 17px;
-  margin-bottom: 20px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #f4f7f5;
+  margin: 0 0 18px;
 }
 
 .footer p {
-  color: #d0d9d2;
-  font-size: 14px;
-  line-height: 1.8;
+  color: #d4ddd6;
+  font-size: 13.5px;
+  line-height: 1.75;
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 11px;
 }
 
 .footer-links a {
-  color: #d0d9d2;
+  color: #d4ddd6;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13.5px;
+  transition: color 0.15s ease, transform 0.15s ease;
 }
 
 .footer-links a:hover {
   color: #e5b923;
+  transform: translateX(3px);
+}
+
+.contact-intro {
+  margin: 0 0 18px;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e6eee8;
+  font-size: 13.5px;
+}
+
+.contact-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(229, 185, 35, 0.16);
+  color: #f2cf5b;
+}
+
+.contact-list a {
+  color: #f1f5f2;
+  text-decoration: none;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-list a:hover {
+  color: #e5b923;
+  text-decoration: underline;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.2);
-  padding-top: 15px;
-  text-align: center;
+  max-width: 1400px;
+  margin: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .footer-bottom p {
-  font-size: 12px;
+  margin: 0;
+  font-size: 12.5px;
+  color: #c5d1c8;
 }
 
-@media (max-width: 768px) {
+.footer-tagline {
+  color: #e5b923 !important;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 46px 6% 20px;
+  }
+
   .footer-container {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
   }
 }

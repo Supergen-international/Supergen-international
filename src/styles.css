@@ -344,3 +344,143 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Admin Panel Global Dark Mode Across All Sub-Pages */
+.admin-container.dark-theme .page-content {
+  color: #eaf2ed;
+}
+
+.admin-container.dark-theme .page-content .scholarship-page,
+.admin-container.dark-theme .page-content .applications-page,
+.admin-container.dark-theme .page-content .candidates-page,
+.admin-container.dark-theme .page-content .kits-container,
+.admin-container.dark-theme .page-content .orders-page,
+.admin-container.dark-theme .page-content .competitions-page,
+.admin-container.dark-theme .page-content .teams-container,
+.admin-container.dark-theme .page-content .sponsors-admin,
+.admin-container.dark-theme .page-content .internationalrelations-container,
+.admin-container.dark-theme .page-content .activity-page {
+  color: #eaf2ed !important;
+}
+
+/* Surfaces & Cards */
+.admin-container.dark-theme .page-content .content-section,
+.admin-container.dark-theme .page-content .form-section,
+.admin-container.dark-theme .page-content .stat-card,
+.admin-container.dark-theme .page-content .order-card,
+.admin-container.dark-theme .page-content .card,
+.admin-container.dark-theme .page-content .editor,
+.admin-container.dark-theme .page-content .scholarship-card,
+.admin-container.dark-theme .page-content .application-card,
+.admin-container.dark-theme .page-content .candidate-card,
+.admin-container.dark-theme .page-content .kit-card,
+.admin-container.dark-theme .page-content .competition-card,
+.admin-container.dark-theme .page-content .team-card,
+.admin-container.dark-theme .page-content .partner-card,
+.admin-container.dark-theme .page-content .log-card,
+.admin-container.dark-theme .page-content .log-item,
+.admin-container.dark-theme .page-content .logs-toolbar,
+.admin-container.dark-theme .page-content .table-wrapper,
+.admin-container.dark-theme .page-content .filter-bar,
+.admin-container.dark-theme .page-content .toolbar,
+.admin-container.dark-theme .page-content .modal-card,
+.admin-container.dark-theme .page-content .modal-content,
+.admin-container.dark-theme .page-content .modal-box,
+.admin-container.dark-theme .page-content .detail-card {
+  background: #122019 !important;
+  border-color: #20362b !important;
+  color: #eaf2ed !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+.admin-container.dark-theme .page-content .requirements,
+.admin-container.dark-theme .page-content .empty-state,
+.admin-container.dark-theme .page-content .state,
+.admin-container.dark-theme .page-content .detail-box,
+.admin-container.dark-theme .page-content .info-box {
+  background: #172920 !important;
+  border-color: #253d31 !important;
+  color: #b7cbc0 !important;
+}
+
+/* Typography */
+.admin-container.dark-theme .page-content h1,
+.admin-container.dark-theme .page-content h2,
+.admin-container.dark-theme .page-content h3,
+.admin-container.dark-theme .page-content h4,
+.admin-container.dark-theme .page-content strong,
+.admin-container.dark-theme .page-content label,
+.admin-container.dark-theme .page-content .card-title {
+  color: #eaf2ed !important;
+}
+
+.admin-container.dark-theme .page-content p,
+.admin-container.dark-theme .page-content small,
+.admin-container.dark-theme .page-content time,
+.admin-container.dark-theme .page-content .customer,
+.admin-container.dark-theme .page-content .order-meta,
+.admin-container.dark-theme .page-content .catalog-filter,
+.admin-container.dark-theme .page-content .stat-card span {
+  color: #9ab2a6 !important;
+}
+
+.admin-container.dark-theme .page-content .eyebrow {
+  color: #34d399 !important;
+}
+
+.admin-container.dark-theme .page-content .order-count {
+  background: rgba(34, 197, 94, 0.16) !important;
+  color: #4ade80 !important;
+}
+
+/* Tables */
+.admin-container.dark-theme .page-content table {
+  background: #122019 !important;
+  color: #eaf2ed !important;
+}
+
+.admin-container.dark-theme .page-content thead,
+.admin-container.dark-theme .page-content th {
+  background: #172920 !important;
+  color: #9ab2a6 !important;
+  border-color: #20362b !important;
+}
+
+.admin-container.dark-theme .page-content td {
+  color: #cfe0d6 !important;
+  border-color: #20362b !important;
+}
+
+.admin-container.dark-theme .page-content tbody tr:hover {
+  background: #172920 !important;
+}
+
+/* Forms & Inputs */
+.admin-container.dark-theme .page-content input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin-container.dark-theme .page-content select,
+.admin-container.dark-theme .page-content textarea {
+  background: #172920 !important;
+  color: #eaf2ed !important;
+  border-color: #2a4437 !important;
+}
+
+.admin-container.dark-theme .page-content input::placeholder,
+.admin-container.dark-theme .page-content textarea::placeholder {
+  color: #6e867a !important;
+}
+
+/* Borders & Dividers */
+.admin-container.dark-theme .page-content .order-meta,
+.admin-container.dark-theme .page-content .card footer {
+  border-top-color: #20362b !important;
+}
+
+/* Neutral / Secondary Buttons */
+.admin-container.dark-theme .page-content .secondary,
+.admin-container.dark-theme .page-content .secondary-button,
+.admin-container.dark-theme .page-content .cancel-button,
+.admin-container.dark-theme .page-content .close-button {
+  background: #172920 !important;
+  color: #eaf2ed !important;
+  border: 1px solid #2a4437 !important;
+}

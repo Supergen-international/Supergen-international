@@ -221,17 +221,17 @@
 
     <div class="table-wrapper" *ngIf="applications.length > 0">
 
-      <table>
+      <table class="applications-table">
         <thead>
           <tr>
             <th>Candidate</th>
             <th>Contact</th>
             <th>Scholarship</th>
-            <th>Files / Video</th>
             <th>Submitted</th>
-              <th>Video</th>
+            <th>Video</th>
+            <th>Documents</th>
             <th>Status</th>
-            <th>Actions</th>
+            <th class="actions-col">Actions</th>
           </tr>
         </thead>
 
@@ -245,60 +245,6 @@
               <small>
                 {{ application.candidate?.country || 'Country unavailable' }}
               </small>
-              <details class="application-details">
-                <summary>Applicant details</summary>
-                <dl>
-                  <dt>Date of birth / gender</dt>
-                  <dd>{{ application.profile.dateOfBirth || 'Not provided' }} /
-                    {{ application.profile.gender || 'Not provided' }}</dd>
-                  <dt>Nationality / residence</dt>
-                  <dd>{{ application.profile.nationality || 'Not provided' }} /
-                    {{ application.profile.countryOfResidence || 'Not provided' }}</dd>
-                  <dt>City / address</dt>
-                  <dd>{{ application.profile.city || 'Not provided' }} /
-                    {{ application.profile.homeAddress || 'Not provided' }}</dd>
-                  <dt>Guardian / emergency contact</dt>
-                  <dd>{{ application.profile.guardianFullName || 'Not provided' }}
-                    ({{ application.profile.guardianRelationship || 'Not provided' }}) /
-                    {{ application.profile.guardianPhoneNumber || 'Not provided' }} /
-                    {{ application.profile.emergencyContactNumber || 'Not provided' }}</dd>
-                  <dt>Playing profile</dt>
-                  <dd>
-                    {{ application.profile.preferredPosition || 'Not provided' }}
-                    {{ application.profile.secondaryPosition
-                      ? ' / ' + application.profile.secondaryPosition
-                      : '' }},
-                    {{ application.profile.preferredFoot || 'Foot not provided' }},
-                    {{ application.profile.yearsOfExperience ?? 'Experience not provided' }} years
-                  </dd>
-                  <dt>Club / previous clubs</dt>
-                  <dd>{{ application.profile.currentClub || 'Not provided' }} /
-                    {{ application.profile.previousClubs || 'Not provided' }}</dd>
-                  <dt>Competitions / achievements</dt>
-                  <dd>{{ application.profile.previousCompetitions || 'Not provided' }} /
-                    {{ application.profile.achievements || 'Not provided' }}</dd>
-                  <dt>Physical profile</dt>
-                  <dd>{{ application.profile.height ?? 'N/A' }} cm,
-                    {{ application.profile.weight ?? 'N/A' }} kg,
-                    {{ application.profile.fitnessLevel || 'Not provided' }}</dd>
-                  <dt>Injuries</dt>
-                  <dd>{{ application.profile.existingInjuries || 'None listed' }}</dd>
-                  <dt>Consents</dt>
-                  <dd>
-                    Accuracy {{ application.profile.informationAccuracy ? 'yes' : 'no' }},
-                    academy rules {{ application.profile.academyRulesAgreement ? 'yes' : 'no' }},
-                    contact {{ application.profile.contactPermission ? 'yes' : 'no' }},
-                    photography {{ application.profile.photographyConsent ? 'yes' : 'no' }},
-                    privacy {{ application.profile.privacyPolicyAgreement ? 'yes' : 'no' }}
-                  </dd>
-                </dl>
-                <a *ngIf="application.profile.highlightVideoUrl"
-                   [href]="application.profile.highlightVideoUrl"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Open highlight video link
-                </a>
-              </details>
             </td>
 
             <td>
@@ -310,57 +256,32 @@
 
             <td>{{ application.scholarship?.title || 'Scholarship deleted' }}</td>
 
-            <td>
-              <a *ngIf="application.video"
-                 [href]="videoStreamUrl(application.video.id)"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                Watch {{ application.video.fileName }}
-              </a>
-              <span *ngIf="!application.video && !application.profile.highlightVideoUrl">
-                No video
+            <td class="nowrap-cell">{{ application.submittedAt | date:'mediumDate' }}</td>
+
+            <td class="nowrap-cell">
+              <button
+                *ngIf="application.video"
+                class="video-button"
+                (click)="watchVideo(application)">
+                Watch Video
+              </button>
+
+              <span *ngIf="!application.video" class="muted">
+                Not submitted
               </span>
-              <div *ngFor="let document of application.documents">
-                <a
-                  [href]="documentDownloadUrl(application.id, document.id)"
-                  [attr.download]="document.originalFileName">
-                  {{ document.documentType }}: {{ document.originalFileName }}
-                </a>
-              </div>
-              <span *ngIf="application.documents.length === 0">No documents</span>
             </td>
 
-            <td>{{ application.submittedAt | date:'mediumDate' }}</td>
+            <td class="nowrap-cell">
+              <span *ngIf="application.documents?.length">
+                {{ application.documents.length }}
+                {{ application.documents.length === 1 ? 'file' : 'files' }}
+              </span>
+              <span *ngIf="!application.documents?.length" class="muted">
+                None
+              </span>
+            </td>
 
-            <td>{{ application.submittedAt | date:'mediumDate' }}</td>
-
-<!-- ADD THIS VIDEO CELL -->
-<td>
-  <button
-    *ngIf="application.video"
-    class="edit-button"
-    (click)="watchVideo(application)">
-    Watch Video
-  </button>
-
-  <span *ngIf="!application.video">
-    Not submitted
-  </span>
-</td>
-
-<!-- EXISTING STATUS CELL -->
-<td>
-  <span class="status"
-        [class.open]="application.status === 'Approved'"
-        [class.closed]="application.status === 'Rejected'"
-        [class.pending]="application.status === 'Pending'">
-    {{ application.status }}
-  </span>
-</td>
-
-
-
-            <td>
+            <td class="nowrap-cell">
               <span class="status"
                     [class.open]="application.status === 'Approved'"
                     [class.closed]="application.status === 'Rejected'"
@@ -369,27 +290,38 @@
               </span>
             </td>
 
-            <td>
-              <div class="action-buttons"
-                   *ngIf="application.status === 'Pending'">
-
+            <td class="actions-col">
+              <div class="action-buttons">
                 <button
-                  class="approve-button"
-                  (click)="reviewApplication(application, 'approve')">
-                  Approve
+                  class="view-button"
+                  (click)="viewDetails(application)">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                       stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                       stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span>View Details</span>
                 </button>
 
-                <button
-                  class="delete-button"
-                  (click)="reviewApplication(application, 'reject')">
-                  Reject
-                </button>
+                <ng-container *ngIf="application.status === 'Pending'">
+                  <button
+                    class="approve-button"
+                    (click)="reviewApplication(application, 'approve')">
+                    Approve
+                  </button>
 
+                  <button
+                    class="delete-button"
+                    (click)="reviewApplication(application, 'reject')">
+                    Reject
+                  </button>
+                </ng-container>
+
+                <span *ngIf="application.status !== 'Pending'" class="reviewed-label">
+                  Reviewed
+                </span>
               </div>
-
-              <span *ngIf="application.status !== 'Pending'">
-                Reviewed
-              </span>
             </td>
 
           </tr>
@@ -453,12 +385,16 @@
     </div>
 
     <div class="form-group">
-      <label for="adminNotes">Admin Notes</label>
+      <label for="adminNotes">
+        Reason for {{ applicationAction === 'approve' ? 'Approval' : 'Rejection' }}
+        <span style="color: #b42318;">*</span>
+      </label>
       <textarea
         id="adminNotes"
         rows="4"
+        required
         [(ngModel)]="applicationNotes"
-        placeholder="Enter review notes (optional)">
+        [placeholder]="'Enter the reason for ' + (applicationAction === 'approve' ? 'approving' : 'rejecting') + ' this application (required)'">
       </textarea>
     </div>
 
@@ -473,7 +409,7 @@
       <button
         [class.approve-button]="applicationAction === 'approve'"
         [class.delete-button]="applicationAction === 'reject'"
-        [disabled]="processingApplication"
+        [disabled]="processingApplication || !applicationNotes.trim()"
         (click)="submitApplicationDecision()">
 
         {{ processingApplication
@@ -487,5 +423,395 @@
     </div>
 
   </section>
+
+  <!-- Application Details Modal -->
+
+  <div class="modal-overlay"
+       *ngIf="detailsApplication as application"
+       (click)="closeDetails()">
+
+    <div class="details-modal"
+         (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">SUPERGEN APPLICATION REVIEW</p>
+          <h2>Application Details</h2>
+          <p>
+            {{ application.candidate?.fullName || 'Unknown candidate' }}
+            — {{ application.scholarship?.title || 'Scholarship unavailable' }}
+          </p>
+        </div>
+
+        <button class="close-button"
+                [disabled]="processingApplication"
+                (click)="closeDetails()">
+          Close
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <section class="detail-section">
+          <h3>Application Summary</h3>
+          <div class="details-grid">
+            <div>
+              <span>Application ID</span>
+              <strong>#{{ application.id }}</strong>
+            </div>
+            <div>
+              <span>Status</span>
+              <span class="status"
+                    [class.open]="application.status === 'Approved'"
+                    [class.closed]="application.status === 'Rejected'"
+                    [class.pending]="application.status === 'Pending'">
+                {{ application.status }}
+              </span>
+            </div>
+            <div>
+              <span>Submitted Date</span>
+              <strong>{{ application.submittedAt | date:'mediumDate' }}</strong>
+            </div>
+            <div>
+              <span>Scholarship</span>
+              <strong>{{ application.scholarship?.title || 'Scholarship unavailable' }}</strong>
+            </div>
+          </div>
+
+          <div class="notes-box" *ngIf="application.adminNotes">
+            <span>Admin Notes</span>
+            <p>{{ application.adminNotes }}</p>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Personal &amp; Contact Information</h3>
+          <div class="details-grid">
+            <div>
+              <span>Full Name</span>
+              <strong>{{ application.candidate?.fullName || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Email</span>
+              <strong>{{ application.candidate?.email || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Phone Number</span>
+              <strong>{{ application.candidate?.phoneNumber || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Country</span>
+              <strong>{{ application.candidate?.country || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Date of Birth</span>
+              <strong>
+                {{ application.profile?.dateOfBirth
+                  ? (application.profile.dateOfBirth | date:'mediumDate')
+                  : 'Not provided' }}
+              </strong>
+            </div>
+            <div>
+              <span>Gender</span>
+              <strong>{{ application.profile?.gender || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Nationality</span>
+              <strong>{{ application.profile?.nationality || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Country of Residence</span>
+              <strong>{{ application.profile?.countryOfResidence || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>City</span>
+              <strong>{{ application.profile?.city || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Home Address</span>
+              <strong>{{ application.profile?.homeAddress || 'Not provided' }}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Guardian &amp; Emergency Contact</h3>
+          <div class="details-grid">
+            <div>
+              <span>Guardian Name</span>
+              <strong>{{ application.profile?.guardianFullName || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Relationship</span>
+              <strong>{{ application.profile?.guardianRelationship || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Guardian Phone</span>
+              <strong>{{ application.profile?.guardianPhoneNumber || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Guardian Email</span>
+              <strong>{{ application.profile?.guardianEmailAddress || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Emergency Contact</span>
+              <strong>{{ application.profile?.emergencyContactNumber || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Guardian Consent</span>
+              <strong>{{ application.profile?.guardianConsent ? 'Yes' : 'No' }}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Football Profile</h3>
+          <div class="details-grid">
+            <div>
+              <span>Preferred Position</span>
+              <strong>{{ application.profile?.preferredPosition || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Secondary Position</span>
+              <strong>{{ application.profile?.secondaryPosition || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Preferred Foot</span>
+              <strong>{{ application.profile?.preferredFoot || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Current Club</span>
+              <strong>{{ application.profile?.currentClub || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Years of Experience</span>
+              <strong>{{ application.profile?.yearsOfExperience ?? 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Previous Clubs</span>
+              <strong>{{ application.profile?.previousClubs || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Previous Competitions</span>
+              <strong>{{ application.profile?.previousCompetitions || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Achievements</span>
+              <strong>{{ application.profile?.achievements || 'Not provided' }}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Physical &amp; Fitness Information</h3>
+          <div class="details-grid">
+            <div>
+              <span>Height</span>
+              <strong>
+                {{ application.profile?.height != null
+                  ? application.profile.height + ' cm'
+                  : 'Not provided' }}
+              </strong>
+            </div>
+            <div>
+              <span>Weight</span>
+              <strong>
+                {{ application.profile?.weight != null
+                  ? application.profile.weight + ' kg'
+                  : 'Not provided' }}
+              </strong>
+            </div>
+            <div>
+              <span>Fitness Level</span>
+              <strong>{{ application.profile?.fitnessLevel || 'Not provided' }}</strong>
+            </div>
+            <div>
+              <span>Existing Injuries</span>
+              <strong>{{ application.profile?.existingInjuries || 'None reported' }}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Videos &amp; Supporting Documents</h3>
+
+          <div class="document-item" *ngIf="application.profile?.highlightVideoUrl">
+            <div>
+              <strong>Highlight Video Link</strong>
+              <small>Applicant-provided external URL</small>
+            </div>
+            <a [href]="application.profile.highlightVideoUrl"
+               target="_blank"
+               rel="noopener noreferrer">
+              Open Link
+            </a>
+          </div>
+
+          <div class="document-item" *ngIf="application.video">
+            <div>
+              <strong>{{ application.video.fileName }}</strong>
+              <small>
+                {{ application.video.fileSize / (1024 * 1024) | number:'1.1-2' }} MB
+              </small>
+            </div>
+            <div class="document-actions">
+              <button
+                *ngIf="!modalVideoUrl"
+                class="video-button"
+                [disabled]="modalVideoLoading"
+                (click)="watchModalVideo(application)">
+                {{ modalVideoLoading ? 'Loading...' : 'Watch Video' }}
+              </button>
+              <button
+                *ngIf="modalVideoUrl"
+                class="close-button"
+                (click)="closeModalVideo()">
+                Hide Video
+              </button>
+            </div>
+          </div>
+
+          <div class="message error" *ngIf="modalVideoError">
+            {{ modalVideoError }}
+          </div>
+
+          <div class="loading" *ngIf="modalVideoLoading">
+            Loading candidate video...
+          </div>
+
+          <video
+            *ngIf="modalVideoUrl"
+            class="modal-video-player"
+            [src]="modalVideoUrl"
+            controls
+            playsinline
+            preload="metadata">
+          </video>
+
+          <div *ngFor="let document of application.documents"
+               class="document-item">
+            <div>
+              <strong>{{ document.documentType }}</strong>
+              <small>{{ document.originalFileName }}</small>
+            </div>
+            <div class="document-actions">
+              <span class="muted">{{ document.fileSize / 1024 | number:'1.0-0' }} KB</span>
+              <a [href]="documentDownloadUrl(application.id, document.id)"
+                 [attr.download]="document.originalFileName">
+                Download
+              </a>
+            </div>
+          </div>
+
+          <p class="muted"
+             *ngIf="!application.profile?.highlightVideoUrl &&
+                    !application.video &&
+                    (!application.documents || application.documents.length === 0)">
+            No supporting videos or documents submitted.
+          </p>
+        </section>
+
+        <section class="detail-section">
+          <h3>Applicant Agreements &amp; Consents</h3>
+          <div class="agreement-list">
+            <div>
+              <span>Information Accuracy</span>
+              <strong>{{ application.profile?.informationAccuracy ? 'Accepted' : 'Not accepted' }}</strong>
+            </div>
+            <div>
+              <span>Academy Rules</span>
+              <strong>{{ application.profile?.academyRulesAgreement ? 'Accepted' : 'Not accepted' }}</strong>
+            </div>
+            <div>
+              <span>Contact Permission</span>
+              <strong>{{ application.profile?.contactPermission ? 'Accepted' : 'Not accepted' }}</strong>
+            </div>
+            <div>
+              <span>Photography Consent</span>
+              <strong>{{ application.profile?.photographyConsent ? 'Accepted' : 'Not accepted' }}</strong>
+            </div>
+            <div>
+              <span>Privacy Policy</span>
+              <strong>{{ application.profile?.privacyPolicyAgreement ? 'Accepted' : 'Not accepted' }}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section id="modalDecisionSection"
+                 class="detail-section modal-decision-section"
+                 *ngIf="modalDecisionAction">
+          <h3>
+            {{ modalDecisionAction === 'approve'
+              ? 'Confirm Approval'
+              : 'Confirm Rejection' }}
+          </h3>
+
+          <div class="message error" *ngIf="modalDecisionError">
+            {{ modalDecisionError }}
+          </div>
+
+          <div class="form-group">
+            <label for="modalDecisionNotes">
+              Reason for {{ modalDecisionAction === 'approve' ? 'Approval' : 'Rejection' }}
+              <span class="required-mark">*</span>
+            </label>
+            <textarea
+              id="modalDecisionNotes"
+              rows="3"
+              required
+              [(ngModel)]="modalDecisionNotes"
+              [placeholder]="'Enter the reason for ' + (modalDecisionAction === 'approve' ? 'approving' : 'rejecting') + ' this application (required)'">
+            </textarea>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="modal-footer">
+        <ng-container *ngIf="modalDecisionAction; else defaultModalFooter">
+          <button
+            class="secondary-button"
+            [disabled]="processingApplication"
+            (click)="cancelModalDecision()">
+            Back
+          </button>
+
+          <button
+            [class.approve-button]="modalDecisionAction === 'approve'"
+            [class.delete-button]="modalDecisionAction === 'reject'"
+            [disabled]="processingApplication || !modalDecisionNotes.trim()"
+            (click)="submitModalDecision()">
+            {{ processingApplication
+              ? 'Processing...'
+              : modalDecisionAction === 'approve'
+                ? 'Confirm Approval'
+                : 'Confirm Rejection' }}
+          </button>
+        </ng-container>
+
+        <ng-template #defaultModalFooter>
+          <button class="secondary-button" (click)="closeDetails()">
+            Close
+          </button>
+
+          <ng-container *ngIf="application.status === 'Pending'">
+            <button
+              class="delete-button"
+              (click)="startModalDecision('reject')">
+              Reject
+            </button>
+
+            <button
+              class="approve-button"
+              (click)="startModalDecision('approve')">
+              Approve
+            </button>
+          </ng-container>
+        </ng-template>
+      </div>
+
+    </div>
+
+  </div>
 
 </div>
