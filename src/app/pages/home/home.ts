@@ -15,6 +15,7 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { UserAuthService } from '../../auth/user-auth.service';
 import { ADMIN_CONTACT } from '../../config/contact';
+import { Footer } from '../../components/footer/footer';
 
 export type CorporateAccent = 'green' | 'yellow' | 'red';
 
@@ -83,7 +84,7 @@ interface PublicCompetition {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Footer],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

@@ -345,7 +345,7 @@ body {
   }
 }
 
-<<<<<<< HEAD
+
 /* Admin Panel Global Dark Mode Across All Sub-Pages */
 .admin-container.dark-theme .page-content {
   color: #eaf2ed;
@@ -365,9 +365,18 @@ body {
 }
 
 /* Surfaces & Cards */
+.admin-container.dark-theme .page-content .logs-container,
+.admin-container.dark-theme .page-content .stats-card,
+.admin-container.dark-theme .page-content .details-modal,
+.admin-container.dark-theme .page-content .candidate-modal,
+.admin-container.dark-theme .page-content .modal-header,
+.admin-container.dark-theme .page-content .modal-footer,
 .admin-container.dark-theme .page-content .content-section,
 .admin-container.dark-theme .page-content .form-section,
+.admin-container.dark-theme .page-content .form-card,
+.admin-container.dark-theme .page-content .table-card,
 .admin-container.dark-theme .page-content .stat-card,
+.admin-container.dark-theme .page-content .stats-card > div,
 .admin-container.dark-theme .page-content .order-card,
 .admin-container.dark-theme .page-content .card,
 .admin-container.dark-theme .page-content .editor,
@@ -377,6 +386,7 @@ body {
 .admin-container.dark-theme .page-content .kit-card,
 .admin-container.dark-theme .page-content .competition-card,
 .admin-container.dark-theme .page-content .team-card,
+.admin-container.dark-theme .page-content .team-modal,
 .admin-container.dark-theme .page-content .partner-card,
 .admin-container.dark-theme .page-content .log-card,
 .admin-container.dark-theme .page-content .log-item,
@@ -394,14 +404,20 @@ body {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
 }
 
+.admin-container.dark-theme .page-content .notes-box,
+.admin-container.dark-theme .page-content .reviewed-label,
 .admin-container.dark-theme .page-content .requirements,
 .admin-container.dark-theme .page-content .empty-state,
 .admin-container.dark-theme .page-content .state,
 .admin-container.dark-theme .page-content .detail-box,
-.admin-container.dark-theme .page-content .info-box {
+.admin-container.dark-theme .page-content .info-box,
+.admin-container.dark-theme .page-content .category-form,
+.admin-container.dark-theme .page-content .category-item,
+.admin-container.dark-theme .page-content .team-selection-state,
+.admin-container.dark-theme .page-content .team-option {
   background: #172920 !important;
   border-color: #253d31 !important;
-  color: #b7cbc0 !important;
+  color: #cfe0d6 !important;
 }
 
 /* Typography */
@@ -411,6 +427,7 @@ body {
 .admin-container.dark-theme .page-content h4,
 .admin-container.dark-theme .page-content strong,
 .admin-container.dark-theme .page-content label,
+.admin-container.dark-theme .page-content .details-grid div strong,
 .admin-container.dark-theme .page-content .card-title {
   color: #eaf2ed !important;
 }
@@ -421,6 +438,7 @@ body {
 .admin-container.dark-theme .page-content .customer,
 .admin-container.dark-theme .page-content .order-meta,
 .admin-container.dark-theme .page-content .catalog-filter,
+.admin-container.dark-theme .page-content .details-grid div span,
 .admin-container.dark-theme .page-content .stat-card span {
   color: #9ab2a6 !important;
 }
@@ -472,19 +490,37 @@ body {
 
 /* Borders & Dividers */
 .admin-container.dark-theme .page-content .order-meta,
+.admin-container.dark-theme .page-content .table-header,
+.admin-container.dark-theme .page-content .modal-header,
+.admin-container.dark-theme .page-content .modal-footer,
+.admin-container.dark-theme .page-content .detail-section,
 .admin-container.dark-theme .page-content .card footer {
-  border-top-color: #20362b !important;
+  border-color: #20362b !important;
+}
+
+.admin-container.dark-theme .page-content .view-button {
+  background: #172920 !important;
+  border-color: #2a4437 !important;
+  color: #4ade80 !important;
+}
+
+.admin-container.dark-theme .page-content .table-header span,
+.admin-container.dark-theme .page-content .stats-card span,
+.admin-container.dark-theme .page-content .team-option small {
+  color: #9ab2a6 !important;
 }
 
 /* Neutral / Secondary Buttons */
 .admin-container.dark-theme .page-content .secondary,
 .admin-container.dark-theme .page-content .secondary-button,
 .admin-container.dark-theme .page-content .cancel-button,
+.admin-container.dark-theme .page-content .cancel-btn,
 .admin-container.dark-theme .page-content .close-button {
   background: #172920 !important;
   color: #eaf2ed !important;
   border: 1px solid #2a4437 !important;
-=======
+}
+
 /* Public-page stadium atmosphere: replace flat white section fields */
 .public-layout-content .home-page .about-section,
 .public-layout-content .home-page .partners-section {
@@ -502,5 +538,6 @@ body {
     linear-gradient(135deg, rgba(244, 249, 245, 0.92), rgba(255, 255, 255, 0.82)),
     radial-gradient(circle at 75% 20%, rgba(242, 194, 48, 0.08), transparent 18rem) !important;
   backdrop-filter: blur(3px);
->>>>>>> c4e9a02f2a81277017ec0a197bee6ac859e16118
+ 
 }
+
