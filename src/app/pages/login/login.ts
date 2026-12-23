@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UserAuthService } from '../../auth/user-auth.service';
 
-@Component({ selector: 'app-user-login', standalone: true, imports: [CommonModule, FormsModule], templateUrl: './login.html', styleUrl: './login.css' })
+@Component({ selector: 'app-user-login', standalone: true, imports: [CommonModule, FormsModule, RouterLink], templateUrl: './login.html', styleUrl: './login.css' })
 export class UserLogin {
   private readonly auth = inject(UserAuthService);
   private readonly router = inject(Router);

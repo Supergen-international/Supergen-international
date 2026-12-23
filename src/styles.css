@@ -675,3 +675,123 @@ body {
     radial-gradient(circle at 75% 20%, rgba(242, 194, 48, 0.08), transparent 18rem) !important;
   backdrop-filter: blur(3px);
 }
+
+/* Consistent Department Dark Green Theme, Typography & Back to Dashboard Button */
+.dept-back-btn {
+  position: fixed;
+  top: 94px;
+  left: 24px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(242, 194, 48, 0.55);
+  background: rgba(9, 40, 24, 0.86);
+  color: #f2c230;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(4, 15, 11, 0.32);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dept-back-btn:hover {
+  background: #f2c230;
+  color: #092818;
+  border-color: #f2c230;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(4, 15, 11, 0.4);
+}
+
+.dept-back-wrap {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+  .dept-back-btn {
+    top: auto;
+    bottom: 18px;
+    left: 16px;
+  }
+}
+
+.public-layout-content .department-hero,
+.public-layout-content .academy-hero,
+.public-layout-content .club-hero,
+.public-layout-content .ps-split-hero {
+  background-color: #092818 !important;
+}
+
+.public-layout-content .department-hero h1,
+.public-layout-content .academy-hero h1,
+.public-layout-content .club-hero h1,
+.public-layout-content .ps-split-hero h1 {
+  color: #ffffff !important;
+}
+
+.public-layout-content .department-hero p,
+.public-layout-content .academy-hero p,
+.public-layout-content .club-hero p,
+.public-layout-content .club-hero .hero-description,
+.public-layout-content .ps-split-hero p {
+  color: #e4efe8 !important;
+}
+
+.public-layout-content .department-label,
+.public-layout-content .eyebrow,
+.public-layout-content .ps-eyebrow {
+  color: #f2c230 !important;
+}
+
+.public-layout-content .section-heading h2,
+.public-layout-content .service-card h3,
+.public-layout-content .offering-card h3,
+.public-layout-content .programme-card h3,
+.public-layout-content .activity-card h3 {
+  color: #092818;
+}
+
+.public-layout-content .section-heading > p,
+.public-layout-content .intro-text,
+.public-layout-content .service-card p,
+.public-layout-content .offering-card p,
+.public-layout-content .programme-card p,
+.public-layout-content .activity-card p {
+  color: #3b4d42;
+}
+
+/* Creative Football Button Icon Badge */
+.sg-ball-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(242, 194, 48, 0.22);
+  border: 1px solid rgba(242, 194, 48, 0.55);
+  font-size: 13px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+a:hover .sg-ball-icon,
+button:hover .sg-ball-icon {
+  transform: rotate(180deg) scale(1.12);
+  background: #f2c230;
+}
+
+.arrow-circle {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:hover .arrow-circle,
+button:hover .arrow-circle {
+  transform: rotate(180deg) scale(1.08);
+}

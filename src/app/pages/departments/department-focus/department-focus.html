@@ -6,6 +6,7 @@
       <div><strong>SUPERGEN</strong><small>INTERNATIONAL</small></div>
     </div>
     <div class="management-breadcrumb">
+      <a routerLink="/" class="dept-back-btn"><span class="sg-ball-icon" aria-hidden="true">⚽</span> Back to Dashboard</a>
       <span>DEPARTMENT 01</span>
       <b>FOOTBALL MANAGEMENT</b>
     </div>
@@ -40,7 +41,7 @@
 
     <div class="dashboard-grid">
       <section class="dashboard-panel squad-panel">
-        <header><span>SQUAD OVERVIEW</span><button type="button">VIEW ALL <b>↗</b></button></header>
+        <header><span>SQUAD OVERVIEW</span><button type="button">VIEW ALL <span class="sg-ball-icon" aria-hidden="true">⚽</span></button></header>
         <div class="squad-table">
           <div class="table-head"><span>PLAYER</span><span>POSITION</span><span>STATUS</span><span>VALUE</span></div>
           <div class="table-row"><b>01</b><strong>Leo Mensah</strong><span>Forward</span><em class="status-available">Available</em><strong>€850K</strong></div>
@@ -92,10 +93,13 @@
   } @else {
   <section class="ps-split-hero">
     <div class="ps-hero-left">
+      <div class="dept-back-wrap">
+        <a routerLink="/" class="dept-back-btn"><span class="sg-ball-icon" aria-hidden="true">⚽</span> Back to Dashboard</a>
+      </div>
       <span class="ps-eyebrow">{{ content.label }}</span>
       <h1>{{ content.title }}</h1>
       <p>{{ content.subtitle }}</p>
-      <a class="ps-hero-cta" href="#services">Explore our services <span aria-hidden="true">↗</span></a>
+      <a class="ps-hero-cta" href="#services">Explore our services <span class="sg-ball-icon" aria-hidden="true">⚽</span></a>
     </div>
     <div class="ps-hero-right">
       <img src="/images/pitchside/story-high-press.png" alt="Sports technology and tactical match analysis">
@@ -130,7 +134,7 @@
         <h2>Ready to move your football project forward?</h2>
         <p>{{ content.commitment }}</p>
       </div>
-      <a class="ps-dark-btn" routerLink="/">Contact SUPERGEN <span aria-hidden="true">↗</span></a>
+      <a class="ps-dark-btn" routerLink="/">Contact SUPERGEN <span class="sg-ball-icon" aria-hidden="true">⚽</span></a>
     </div>
   </section>
   }

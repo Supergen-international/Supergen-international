@@ -26,7 +26,7 @@
   background:
     linear-gradient(90deg, rgba(8, 42, 27, 0.88) 0%, rgba(8, 42, 27, 0.62) 55%, rgba(8, 42, 27, 0.42) 100%),
     url('/hero-football.jpg') 72% center / cover no-repeat,
-    #173d25;
+    #092818;
 }
 
 .hero-overlay {
@@ -50,7 +50,7 @@
   overflow: hidden;
   border: 1px solid rgba(242, 194, 48, 0.28);
   border-radius: 18px;
-  background: #173d25;
+  background: #092818;
   box-shadow: 0 24px 60px rgba(7, 29, 18, 0.28);
 }
 
@@ -363,7 +363,7 @@
   border: 0;
   border-radius: 40px;
   background: #e5c735;
-  color: #183b2b;
+  color: #092818;
   text-decoration: none;
   font-weight: 800;
   cursor: pointer;
@@ -383,7 +383,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #16803c;
+  background: #0e3b24;
   font-size: 18px;
   line-height: 1;
   transition: transform 0.3s ease, background-color 0.25s ease;
@@ -396,7 +396,7 @@
   display: inline-grid;
   place-items: center;
   border-radius: 50%;
-  background: #164c32;
+  background: #092818;
   color: #fff;
   font-size: 20px;
 }
@@ -441,7 +441,7 @@
 
 .kit-category-card h3 {
   margin: 17px 0 7px;
-  color: #173d25;
+  color: #092818;
   font-size: 18px;
 }
 
@@ -477,7 +477,7 @@
 
 .section-heading h2 {
   margin: 13px 0;
-  color: #173d25;
+  color: #092818;
   font-size: clamp(28px, 4vw, 42px);
   font-weight: 900;
 }
@@ -534,7 +534,7 @@
   border-radius: 18px;
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(180deg, #16803c, #f2c230 72%, #bd2626) border-box;
+    linear-gradient(180deg, #0e3b24, #f2c230 72%, #bd2626) border-box;
   border: 1px solid transparent;
   box-shadow: 0 14px 32px rgba(18, 59, 36, 0.08);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -550,16 +550,16 @@
   border: 10px solid rgba(22, 128, 60, 0.08);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 35% 35%, #fff 0 8px, #123b24 9px 16px, #fff 17px 22px, #16803c 23px);
+    radial-gradient(circle at 35% 35%, #fff 0 8px, #092818 9px 16px, #fff 17px 22px, #0e3b24 23px);
 }
 
 .programme-card:nth-child(2)::after {
-  background: radial-gradient(circle at 35% 35%, #fff 0 8px, #f2c230 9px 18px, #16803c 19px);
+  background: radial-gradient(circle at 35% 35%, #fff 0 8px, #f2c230 9px 18px, #0e3b24 19px);
 }
 
 .programme-card:nth-child(3)::after,
 .programme-card:nth-child(4)::after {
-  background: radial-gradient(circle at 35% 35%, #fff 0 8px, #bd2626 9px 16px, #f2c230 17px 22px, #16803c 23px);
+  background: radial-gradient(circle at 35% 35%, #fff 0 8px, #bd2626 9px 16px, #f2c230 17px 22px, #0e3b24 23px);
 }
 
 .programme-card:hover {
@@ -575,7 +575,7 @@
   height: 48px;
   margin-bottom: 22px;
   border-radius: 14px 14px 18px 18px;
-  background: #16803c;
+  background: #0e3b24;
   color: #fff;
   font-weight: 900;
   box-shadow: inset 0 -8px 0 rgba(18, 59, 36, 0.25), 0 0 0 3px #f2c230;
@@ -583,8 +583,8 @@
 
 .programme-card:nth-child(2) .card-number {
   background: #f2c230;
-  color: #123b24;
-  box-shadow: inset 0 -8px 0 rgba(18, 59, 36, 0.12), 0 0 0 3px #16803c;
+  color: #092818;
+  box-shadow: inset 0 -8px 0 rgba(18, 59, 36, 0.12), 0 0 0 3px #0e3b24;
 }
 
 .programme-card:nth-child(4) .card-number {
@@ -594,7 +594,7 @@
 
 .programme-card h3 {
   margin-bottom: 13px;
-  color: #173d25;
+  color: #092818;
   font-size: 19px;
 }
 
@@ -632,7 +632,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 6px;
-  background: linear-gradient(180deg, #16803c 0 68%, #f2c230 68% 86%, #bd2626 86%);
+  background: linear-gradient(180deg, #0e3b24 0 68%, #f2c230 68% 86%, #bd2626 86%);
 }
 
 .scholarship-card-meta {
@@ -647,14 +647,14 @@
 }
 
 .scholarship-open-label {
-  color: #16803c;
+  color: #0e3b24;
   font-weight: 800;
 }
 
 .scholarship-card h3,
 .scholarship-empty h3 {
   margin: 0 0 12px;
-  color: #173d25;
+  color: #092818;
   font-size: 20px;
 }
 
@@ -675,7 +675,7 @@
   padding: 10px 16px;
   border: 0;
   border-radius: 24px;
-  background: #16803c;
+  background: #0e3b24;
   color: #fff;
   font: inherit;
   font-size: 13px;
@@ -685,7 +685,7 @@
 }
 
 .scholarship-apply-button:hover {
-  background: #123b24;
+  background: #092818;
 }
 
 .scholarship-open-label {
@@ -715,7 +715,7 @@
   background:
     linear-gradient(90deg, rgba(8, 42, 27, 0.92) 0%, rgba(8, 42, 27, 0.68) 58%, rgba(8, 42, 27, 0.32) 100%),
     url('/images/academy-kids-group.jpg') 72% center / cover no-repeat,
-    #173d25;
+    #092818;
   color: #fff;
 }
 
@@ -841,7 +841,7 @@
 
 .step-title h3 {
   margin: 8px 0;
-  color: #173d25;
+  color: #092818;
   font-size: 27px;
   font-weight: 900;
 }
@@ -945,7 +945,7 @@
   padding: 0 10px;
   border-right: 1px solid #dfe7df;
   background: #f3f7f3;
-  color: #173d25;
+  color: #092818;
   font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.5px;
@@ -1021,7 +1021,7 @@
 .review-heading h4,
 .consent-section h4 {
   margin: 0;
-  color: #173d25;
+  color: #092818;
   font-size: 17px;
 }
 
@@ -1098,14 +1098,14 @@
   border: 1px solid #cbd9cd;
   border-radius: 999px;
   background: #fff;
-  color: #173d25;
+  color: #092818;
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
 }
 
 .select-all-consents:hover {
-  border-color: #16803c;
+  border-color: #0e3b24;
   background: #edf5ee;
 }
 
@@ -1164,19 +1164,19 @@
 .next-button:hover {
   border-color: #d4b62e;
   background: #d4b62e;
-  color: #173d25;
+  color: #092818;
   transform: translateY(-2px);
 }
 
 .submit-button {
   background: #d4b62e;
   border-color: #d4b62e;
-  color: #173d25;
+  color: #092818;
 }
 
 .submit-button:hover {
-  background: #173d25;
-  border-color: #173d25;
+  background: #092818;
+  border-color: #092818;
   color: #fff;
   transform: translateY(-2px);
 }
@@ -1218,7 +1218,7 @@
 
 .success-panel h3 {
   margin: 13px 0;
-  color: #173d25;
+  color: #092818;
   font-size: 27px;
 }
 
@@ -1433,7 +1433,7 @@
 }
 
 .academy-hero {
-  background: #0d3d2a !important;
+  background: #092818 !important;
   border-bottom: 0 !important;
   min-height: 460px;
   padding: 56px 6%;
@@ -1494,7 +1494,7 @@
 
 .academy-page .section-label {
   font-family: var(--font-mono, monospace);
-  color: #16803c !important;
+  color: #0e3b24 !important;
   font-size: 11px;
   letter-spacing: 1.4px;
 }
@@ -1522,7 +1522,7 @@
 
 .programme-card:hover,
 .scholarship-card:hover {
-  border-color: #16803c !important;
+  border-color: #0e3b24 !important;
   transform: translateY(-3px);
 }
 
@@ -1595,24 +1595,117 @@
 /* Brand Colours Override */
 .academy-page, .intro-section, .programmes-section, .scholarship-section, .application-section {
   background: #ffffff !important;
-  color: #123b24 !important;
+  color: #092818 !important;
 }
-.academy-hero { background: #123b24 !important; }
+.academy-hero { background: #092818 !important; }
 .academy-hero .eyebrow, .academy-hero h1 span { color: #f2c230 !important; }
-.hero-scholarships { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
-.academy-page .section-heading h2 { color: #16803c !important; }
+.hero-scholarships { background: #0e3b24 !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.academy-page .section-heading h2 { color: #0e3b24 !important; }
 .programme-card, .scholarship-card, .application-container {
   background: #ffffff !important;
   border: 1.5px solid #dce8df !important;
-  border-top: 4px solid #16803c !important;
+  border-top: 4px solid #0e3b24 !important;
 }
 .programme-card:hover, .scholarship-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
-.programme-card h3, .scholarship-card h3 { color: #16803c !important; }
-.scholarship-apply-button { background: #16803c !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
-.scholarship-apply-button:hover { background: #f2c230 !important; color: #123b24 !important; }
-.scouting-section { background: #16803c !important; color: #ffffff !important; }
+.programme-card h3, .scholarship-card h3 { color: #0e3b24 !important; }
+.scholarship-apply-button { background: #0e3b24 !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
+.scholarship-apply-button:hover { background: #f2c230 !important; color: #092818 !important; }
+.scouting-section { background: #0e3b24 !important; color: #ffffff !important; }
 .scouting-section .section-label { color: #f2c230 !important; }
 .scouting-section h2, .scouting-section h2 span, .scouting-section p { color: #ffffff !important; }
 .scouting-highlights span { background: rgba(255,255,255,0.12) !important; border-color: #f2c230 !important; color: #ffffff !important; }
-.scouting-section .ball-button { background: #f2c230 !important; color: #123b24 !important; }
+.scouting-section .ball-button { background: #f2c230 !important; color: #092818 !important; }
 .error-message, .scholarship-error { color: #bd2626 !important; border-color: #bd2626 !important; }
+
+/* Department Typography: Playfair Display + Plus Jakarta Sans */
+:host, .academy-page {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+.academy-hero h1,
+.academy-page .section-heading h2,
+.scouting-content h2,
+.programme-card h3,
+.scholarship-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.2px;
+}
+
+/* Creative Upgrade: Academy & Scholarship Cards */
+.programmes-section,
+.scholarship-section {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(242, 194, 48, 0.09), transparent 24rem),
+    radial-gradient(circle at 8% 88%, rgba(14, 59, 36, 0.06), transparent 22rem),
+    #f7faf8 !important;
+}
+
+.programme-card,
+.scholarship-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  border: 1.5px solid rgba(14, 59, 36, 0.14) !important;
+  border-top: 0 !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242, 194, 48, 0.11), transparent 46%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%) !important;
+  box-shadow: 0 12px 30px rgba(9, 40, 24, 0.08) !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease !important;
+}
+
+.programme-card::before,
+.scholarship-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0e3b24 0% 52%, #f2c230 52% 78%, #bd2626 78% 100%);
+}
+
+.programme-card:hover,
+.scholarship-card:hover {
+  transform: translateY(-7px) !important;
+  border-color: #f2c230 !important;
+  box-shadow: 0 22px 44px rgba(9, 40, 24, 0.15) !important;
+}
+
+.card-number {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #092818;
+  color: #f2c230;
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.scholarship-open-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eaf5ee;
+  color: #0e3b24;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.scholarship-apply-button {
+  border-radius: 10px !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.scholarship-empty {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 34px 28px;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(14, 59, 36, 0.25);
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(9, 40, 24, 0.06);
+}

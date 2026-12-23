@@ -5,6 +5,9 @@
   <section class="academy-hero">
     <div class="hero-overlay"></div>
     <div class="hero-content">
+      <div class="dept-back-wrap">
+        <a routerLink="/" class="dept-back-btn"><span class="sg-ball-icon" aria-hidden="true">⚽</span> Back to Dashboard</a>
+      </div>
       <span class="eyebrow">DEPARTMENT 02 · PLAYER DEVELOPMENT</span>
       <h1>ACADEMY & <span>SCOUTING</span></h1>
       <p>
@@ -23,7 +26,7 @@
                'View academy opportunities' }}
           </strong>
         </div>
-        <span class="hero-scholarships-arrow" aria-hidden="true">→</span>
+        <span class="hero-scholarships-arrow" aria-hidden="true">⚽</span>
       </button>
     </div>
 
@@ -167,7 +170,7 @@
           (click)="scrollToApplication()">
         <span class="ball-badge" aria-hidden="true">⚽</span>
         Start Your Application
-        <span class="arrow-circle" aria-hidden="true">→</span>
+        <span class="arrow-circle" aria-hidden="true">⚽</span>
       </button>
     </div>
 
@@ -887,7 +890,7 @@
               type="button"
               class="previous-button"
               (click)="previousStep()">
-              ← Previous
+              <span class="sg-ball-icon" aria-hidden="true">⚽</span> Previous
             </button>
           } @else {
             <span></span>
@@ -900,7 +903,7 @@
               (click)="nextStep()">
               <span class="ball-badge" aria-hidden="true">⚽</span>
               Continue
-              <span aria-hidden="true">→</span>
+              <span class="sg-ball-icon" aria-hidden="true">⚽</span>
             </button>
           } @else {
             <button
@@ -910,7 +913,7 @@
               (click)="submitApplication()">
               <span class="ball-badge" aria-hidden="true">⚽</span>
               {{ submitting() ? 'Submitting...' : 'Submit Application' }}
-              <span aria-hidden="true">→</span>
+              <span class="sg-ball-icon" aria-hidden="true">⚽</span>
             </button>
           }
         </div>

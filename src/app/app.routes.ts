@@ -9,7 +9,6 @@ import { InternationalRelations } from './pages/departments/international-relati
 import { CommercialSponsorship } from './pages/departments/commercial-sponsorship/commercial-sponsorship';
 import { ClubServices } from './pages/departments/club-services/club-services';
 import { DepartmentFocus } from './pages/departments/department-focus/department-focus';
-
 import { adminAuthGuard } from './auth/admin-auth-guard';
 import { Applications } from './pages/admin/applications/applications';
 import { Login } from './pages/admin/login/login';
@@ -33,6 +32,14 @@ export const routes: Routes = [
     path: 'admin/login',
     component: Login
   },
+
+  {
+    path: 'admin',
+    redirectTo: '/admin/dashboard',
+    pathMatch: 'full'
+  },
+
+  
   {
     path: 'admin',
     canActivate: [adminAuthGuard],
@@ -41,11 +48,6 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         component: Dashboard
-      },
-      {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full'
       },
       {
         path: 'scholarships',

@@ -1,1 +1,149 @@
-<main class="auth-page"><section class="auth-card"><div class="brand-lockup" aria-label="SUPERGEN International"><div class="crest" aria-hidden="true"><svg viewBox="0 0 72 82"><path class="crest-shell" d="M36 3 66 14v25c0 20-12 32-30 39C18 71 6 59 6 39V14L36 3Z"/><path class="crest-inner" d="M36 10 59 18v20c0 15-8 25-23 32C21 63 13 53 13 38V18l23-8Z"/><path class="crest-stripe" d="m14 50 44-25v13L21 62c-3-3-5-7-7-12Z"/><circle class="ball" cx="36" cy="35" r="11"/><path class="ball-mark" d="m36 27 5 4-2 6h-6l-2-6 5-4Zm-10 12 7-2m13 2-7-2m-8 10 3-7m8 7-3-7"/><circle class="star" cx="36" cy="15" r="2"/></svg></div><div><strong>SUPERGEN</strong><span>2020 INTERNATIONAL</span></div></div><div class="auth-heading"><p class="eyebrow">MEMBER ACCESS</p><h1>{{ mode === 'signin' ? 'Welcome back' : 'Create your account' }}</h1><p>Sign in to submit scholarship applications and place orders.</p></div><form (ngSubmit)="submit()"><label *ngIf="mode === 'signup'">Full name<input name="name" [(ngModel)]="name" autocomplete="name"></label><label>Email address<input name="email" type="email" [(ngModel)]="email" required autocomplete="email"></label><label>Password<div class="password-field"><input name="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" required autocomplete="current-password"><button type="button" class="eye-button" (click)="togglePassword()" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">{{ showPassword ? '◉' : '◌' }}</button></div></label><p class="error" *ngIf="error">{{ error }}</p><button class="submit-button" type="submit">{{ mode === 'signin' ? 'Sign in securely' : 'Create account' }}<span>→</span></button></form><button class="switch" type="button" (click)="switchMode()">{{ mode === 'signin' ? 'Need an account? Create one' : 'Already have an account? Sign in' }}</button></section></main>
+<main class="auth-page">
+  <section class="auth-shell">
+    <aside class="auth-brand-panel">
+      <div class="auth-brand-top">
+        <a routerLink="/" class="auth-back-link"><span class="sg-ball-icon" aria-hidden="true">⚽</span> Back to Home</a>
+
+        <div class="brand-lockup" aria-label="SUPERGEN International">
+          <div class="crest" aria-hidden="true">
+            <svg viewBox="0 0 72 82">
+              <path class="crest-shell" d="M36 3 66 14v25c0 20-12 32-30 39C18 71 6 59 6 39V14L36 3Z" />
+              <path class="crest-inner" d="M36 10 59 18v20c0 15-8 25-23 32C21 63 13 53 13 38V18l23-8Z" />
+              <path class="crest-stripe" d="m14 50 44-25v13L21 62c-3-3-5-7-7-12Z" />
+              <circle class="ball" cx="36" cy="35" r="11" />
+              <path class="ball-mark" d="m36 27 5 4-2 6h-6l-2-6 5-4Zm-10 12 7-2m13 2-7-2m-8 10 3-7m8 7-3-7" />
+              <circle class="star" cx="36" cy="15" r="2" />
+            </svg>
+          </div>
+          <div>
+            <strong>SUPERGEN</strong>
+            <span>2020 INTERNATIONAL</span>
+          </div>
+        </div>
+
+        <p class="panel-kicker">CLIENT &amp; ATHLETE PORTAL</p>
+        <h2>Your Gateway to Scholarships, Kits &amp; Competitions</h2>
+        <p class="panel-copy">
+          Access academy applications, track your review status in real time,
+          and manage sportswear enquiries from one secure account.
+        </p>
+      </div>
+
+      <ul class="panel-highlights">
+        <li>
+          <span class="highlight-dot"></span>
+          <span>Direct scholarship &amp; trial submissions</span>
+        </li>
+        <li>
+          <span class="highlight-dot"></span>
+          <span>Live application &amp; order status tracking</span>
+        </li>
+        <li>
+          <span class="highlight-dot"></span>
+          <span>Instant communication with SUPERGEN teams</span>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="mode === 'signin'"
+          [class.active]="mode === 'signin'"
+          (click)="mode !== 'signin' && switchMode()"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="mode === 'signup'"
+          [class.active]="mode === 'signup'"
+          (click)="mode !== 'signup' && switchMode()"
+        >
+          Create Account
+        </button>
+      </div>
+
+      <div class="auth-heading">
+        <p class="eyebrow">MEMBER ACCESS</p>
+        <h1>{{ mode === 'signin' ? 'Welcome back' : 'Create your account' }}</h1>
+        <p>
+          {{
+            mode === 'signin'
+              ? 'Sign in with your email and password to continue.'
+              : 'Register a client account to apply and order kits.'
+          }}
+        </p>
+      </div>
+
+      <form (ngSubmit)="submit()">
+        <label *ngIf="mode === 'signup'">
+          <span>Full name</span>
+          <input
+            name="name"
+            [(ngModel)]="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+          />
+        </label>
+
+        <label>
+          <span>Email address</span>
+          <input
+            name="email"
+            type="email"
+            [(ngModel)]="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </label>
+
+        <label>
+          <span>Password</span>
+          <div class="password-field">
+            <input
+              name="password"
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="eye-button"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              <svg *ngIf="!showPassword" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg *ngIf="showPassword" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            </button>
+          </div>
+        </label>
+
+        <p class="error" *ngIf="error" role="alert">{{ error }}</p>
+
+        <button class="submit-button" type="submit">
+          <span>{{ mode === 'signin' ? 'Sign in securely' : 'Create account' }}</span>
+          <span class="sg-ball-icon" aria-hidden="true">⚽</span>
+        </button>
+      </form>
+
+      <button class="switch" type="button" (click)="switchMode()">
+        {{ mode === 'signin' ? 'Need an account? Create one' : 'Already have an account? Sign in' }}
+      </button>
+    </div>
+  </section>
+</main>

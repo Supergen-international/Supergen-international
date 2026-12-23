@@ -1,13 +1,13 @@
-:host{display:block;font-family:Arial,Helvetica,sans-serif;color:#173b28}.focus-page{background:#fff}.wrap{width:min(1120px,90%);margin:auto}.focus-hero{min-height:520px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,45,29,.94),rgba(8,45,29,.6)),url('/hero-football.jpg') center/cover}.hero-inner{width:min(1120px,90%);margin:auto;color:#fff}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#f0d43a}.eyebrow.green{color:#198447}.focus-hero h1{font-size:clamp(45px,8vw,82px);margin:18px 0 12px;line-height:1}.subtitle{font-size:clamp(19px,3vw,27px);color:#f0d43a;max-width:650px}.cta{display:inline-flex;gap:18px;align-items:center;margin-top:25px;padding:14px 22px;border-radius:30px;background:#e7cc35;color:#173b28;text-decoration:none;font-weight:800}.cta span{font-size:22px}.intro{padding:100px 0;text-align:center}.intro h2,.services h2,.contact h2{font-size:clamp(30px,4vw,45px);margin:15px 0}.intro p{max-width:760px;margin:auto;line-height:1.9;color:#66736b;font-size:17px}.services{padding:90px 0;background:#f2f8f3}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:38px}.service-grid article{background:#fff;padding:28px 24px;border-radius:14px;box-shadow:0 8px 25px #173b2812;border-top:4px solid #e6c82e}.number{font-weight:900;color:#198447;font-size:24px}.service-grid h3{font-size:19px;margin:25px 0 10px}.service-grid p,.contact p{color:#66736b;line-height:1.8}.commitment{margin-top:0;margin-bottom:0;padding:54px 28px;border-left:5px solid #e6c82e;background:#f2f8f3}.commitment p{max-width:900px;margin:12px 0 0;font-size:18px;line-height:1.8;color:#66736b}.contact{padding:95px 0;display:flex;justify-content:space-between;align-items:center;gap:30px}.contact h2{max-width:650px}.cta.dark{background:#173b28;color:#fff}@media(max-width:800px){.service-grid{grid-template-columns:repeat(2,1fr)}.commitment{padding:42px 20px}.contact{display:block}}@media(max-width:520px){.service-grid{grid-template-columns:1fr}.focus-hero{min-height:450px}.intro,.services,.contact{padding:65px 0}}
+:host{display:block;font-family:inherit;color:#092818}.focus-page{background:#fff}.wrap{width:min(1120px,90%);margin:auto}.focus-hero{min-height:520px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,45,29,.94),rgba(8,45,29,.6)),url('/hero-football.jpg') center/cover}.hero-inner{width:min(1120px,90%);margin:auto;color:#fff}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#f0d43a}.eyebrow.green{color:#0e3b24}.focus-hero h1{font-size:clamp(45px,8vw,82px);margin:18px 0 12px;line-height:1}.subtitle{font-size:clamp(19px,3vw,27px);color:#f0d43a;max-width:650px}.cta{display:inline-flex;gap:18px;align-items:center;margin-top:25px;padding:14px 22px;border-radius:30px;background:#e7cc35;color:#092818;text-decoration:none;font-weight:800}.cta span{font-size:22px}.intro{padding:100px 0;text-align:center}.intro h2,.services h2,.contact h2{font-size:clamp(30px,4vw,45px);margin:15px 0}.intro p{max-width:760px;margin:auto;line-height:1.9;color:#66736b;font-size:17px}.services{padding:90px 0;background:#f2f8f3}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:38px}.service-grid article{background:#fff;padding:28px 24px;border-radius:14px;box-shadow:0 8px 25px #09281812;border-top:4px solid #e6c82e}.number{font-weight:900;color:#0e3b24;font-size:24px}.service-grid h3{font-size:19px;margin:25px 0 10px}.service-grid p,.contact p{color:#66736b;line-height:1.8}.commitment{margin-top:0;margin-bottom:0;padding:54px 28px;border-left:5px solid #e6c82e;background:#f2f8f3}.commitment p{max-width:900px;margin:12px 0 0;font-size:18px;line-height:1.8;color:#66736b}.contact{padding:95px 0;display:flex;justify-content:space-between;align-items:center;gap:30px}.contact h2{max-width:650px}.cta.dark{background:#092818;color:#fff}@media(max-width:800px){.service-grid{grid-template-columns:repeat(2,1fr)}.commitment{padding:42px 20px}.contact{display:block}}@media(max-width:520px){.service-grid{grid-template-columns:1fr}.focus-hero{min-height:450px}.intro,.services,.contact{padding:65px 0}}
 
 .management-dashboard {
   min-height: 100vh;
-  color: #dce9e1;
+  color: #e6f0ea;
   background:
-    linear-gradient(rgba(5, 21, 14, 0.94), rgba(5, 21, 14, 0.98)),
+    linear-gradient(rgba(8, 30, 19, 0.96), rgba(8, 30, 19, 0.99)),
     repeating-linear-gradient(90deg, transparent 0 79px, rgba(64, 158, 111, 0.08) 80px),
-    #07170f;
-  font-family: "Segoe UI", Arial, sans-serif;
+    #0a2417;
+  font-family: inherit;
 }
 
 .management-hero {
@@ -37,7 +37,7 @@
   color: #d7b92d;
   font-size: 13px;
   font-weight: 900;
-  box-shadow: inset 0 0 0 3px #123b24;
+  box-shadow: inset 0 0 0 3px #092818;
 }
 
 .management-brand strong,
@@ -60,13 +60,13 @@
 }
 
 .management-breadcrumb {
-  color: #718c7d;
-  font-size: 9px;
+  color: #b7cec0;
+  font-size: 10px;
   letter-spacing: 1.2px;
 }
 
 .management-breadcrumb b {
-  color: #cbd9d1;
+  color: #f1f6e9;
   margin-left: 7px;
   padding-left: 12px;
   border-left: 1px solid #315240;
@@ -255,7 +255,7 @@
   height: 7px;
   border: 1px solid #f1ce3b;
   border-radius: 50%;
-  background: #123b24;
+  background: #092818;
   box-shadow: 0 0 8px rgba(241, 206, 59, 0.42);
   transform: translate(-50%, -50%);
 }
@@ -528,7 +528,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 5px;
-  background: linear-gradient(90deg, #16803c 0 70%, #f2c230 70% 88%, #bd2626 88%);
+  background: linear-gradient(90deg, #0e3b24 0 70%, #f2c230 70% 88%, #bd2626 88%);
 }
 
 .service-grid article .number {
@@ -537,7 +537,7 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #16803c;
+  background: #0e3b24;
   color: #fff;
   font-size: 14px;
 }
@@ -621,7 +621,7 @@
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   min-height: 460px;
-  background: #0d3d2a;
+  background: #092818;
   color: #f1f6e9;
 }
 
@@ -728,7 +728,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   letter-spacing: 1.4px;
-  color: #16803c;
+  color: #0e3b24;
   margin-bottom: 8px;
 }
 
@@ -768,7 +768,7 @@
 }
 
 .ps-focus-card:hover {
-  border-color: #16803c;
+  border-color: #0e3b24;
   transform: translateY(-3px);
 }
 
@@ -860,27 +860,42 @@
 
 
 /* Brand Colours Override */
-.management-dashboard { background: #123b24 !important; color: #ffffff !important; }
+.management-dashboard { background: #092818 !important; color: #ffffff !important; }
 .management-hero { background: #0d2c1b !important; border-bottom: 2px solid #f2c230 !important; }
-.brand-mark { background: #f2c230 !important; color: #123b24 !important; }
-.dashboard-heading { background: #16803c !important; border: 1.5px solid #f2c230 !important; }
+.brand-mark { background: #f2c230 !important; color: #092818 !important; }
+.dashboard-heading { background: #0e3b24 !important; border: 1.5px solid #f2c230 !important; }
 .dashboard-stats article, .dashboard-panel, .management-service-grid article, .management-about {
   background: #ffffff !important;
-  color: #123b24 !important;
+  color: #092818 !important;
   border: 1.5px solid #f2c230 !important;
 }
-.dashboard-stats article strong, .dashboard-panel h3, .management-service-grid h3 { color: #16803c !important; }
-.ps-split-hero { background: #123b24 !important; color: #ffffff !important; }
+.dashboard-stats article strong, .dashboard-panel h3, .management-service-grid h3 { color: #0e3b24 !important; }
+.ps-split-hero { background: #092818 !important; color: #ffffff !important; }
 .ps-eyebrow { color: #f2c230 !important; }
-.ps-hero-cta { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
-.ps-hero-cta:hover { background: #f2c230 !important; color: #123b24 !important; }
-.ps-sage-section { background: #ffffff !important; color: #123b24 !important; }
-.ps-section-head h2, .ps-focus-card h3 { color: #16803c !important; }
-.ps-focus-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.ps-hero-cta { background: #0e3b24 !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.ps-hero-cta:hover { background: #f2c230 !important; color: #092818 !important; }
+.ps-sage-section { background: #ffffff !important; color: #092818 !important; }
+.ps-section-head h2, .ps-focus-card h3 { color: #0e3b24 !important; }
+.ps-focus-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #0e3b24 !important; }
 .ps-focus-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
-.ps-lime-cta { background: #16803c !important; color: #ffffff !important; }
+.ps-lime-cta { background: #0e3b24 !important; color: #ffffff !important; }
 .ps-lime-inner { border-color: rgba(242, 194, 48, 0.5) !important; }
 .ps-lime-inner h2, .ps-lime-inner p, .ps-kicker.dark { color: #ffffff !important; }
 .ps-kicker.dark { color: #f2c230 !important; }
-.ps-dark-btn { background: #f2c230 !important; color: #123b24 !important; }
+.ps-dark-btn { background: #f2c230 !important; color: #092818 !important; }
 .ps-dark-btn:hover { background: #bd2626 !important; color: #ffffff !important; }
+
+/* Department Typography: Playfair Display + Plus Jakarta Sans */
+:host, .focus-page, .management-dashboard {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+.dashboard-heading h1,
+.ps-hero-left h1,
+.ps-section-head h2,
+.ps-focus-card h3,
+.management-services h2,
+.management-about h2,
+.management-service-grid h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.2px;
+}

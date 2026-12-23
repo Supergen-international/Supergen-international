@@ -4,6 +4,9 @@
   <!-- HERO SECTION -->
   <section class="department-hero sportswear-hero">
     <div class="hero-content">
+      <div class="dept-back-wrap">
+        <a routerLink="/" class="dept-back-btn"><span class="sg-ball-icon" aria-hidden="true">⚽</span> Back to Dashboard</a>
+      </div>
       <span class="section-label">SUPERGEN 2020 INTERNATIONAL</span>
       <h1>Sportswear & Equipment</h1>
       <p>
@@ -222,7 +225,7 @@
                 [disabled]="selectedItems().length === 0"
                 (click)="continueToEnquiry()">
                 <span class="ball-badge" aria-hidden="true">⚽</span>
-                Continue →
+                Continue <span class="sg-ball-icon" aria-hidden="true">⚽</span>
               </button>
 
             </div>
@@ -372,7 +375,7 @@
                 @if (isSubmitting()) {
                   Submitting...
                 } @else {
-                  Submit Enquiry →
+                  Submit Enquiry <span class="sg-ball-icon" aria-hidden="true">⚽</span>
                 }
 
               </button>

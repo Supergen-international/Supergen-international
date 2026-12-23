@@ -3,12 +3,18 @@
   top: 0;
   z-index: 1000;
   width: 100%;
-  background: #081d16;
-  border-bottom: 1px solid #1b3b2d;
-  transition: box-shadow 0.28s ease;
+  background: rgba(9, 40, 24, 0.74);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid rgba(242, 194, 48, 0.24);
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
-.site-header.is-scrolled { box-shadow: 0 12px 32px rgba(4, 15, 11, 0.45); }
+.site-header.is-scrolled {
+  background: rgba(9, 40, 24, 0.9);
+  border-bottom-color: rgba(242, 194, 48, 0.42);
+  box-shadow: 0 12px 34px rgba(4, 15, 11, 0.4);
+}
 
 .top-utility-bar {
   display: none;
@@ -25,7 +31,7 @@
 }
 
 .navbar {
-  background: #081d16;
+  background: transparent;
 }
 
 .nav-container { height: 76px; }
@@ -84,13 +90,28 @@
 .nav-logout { border: 0; background: transparent; font: inherit; cursor: pointer; padding: 0; }
 
 .nav-links a:not(.nav-cta)::after {
-  display: none;
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: #f2c230;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
 }
 
 .nav-links a:not(.nav-cta):hover,
 .nav-links a:not(.nav-cta).is-active {
-  color: #e6f451;
-  background: rgba(230, 244, 81, 0.08);
+  color: #f2c230;
+  background: rgba(242, 194, 48, 0.1);
+}
+
+.nav-links a:not(.nav-cta):hover::after,
+.nav-links a:not(.nav-cta).is-active::after {
+  transform: scaleX(1);
 }
 
 .nav-cta {
@@ -98,22 +119,23 @@
   align-items: center;
   gap: 8px;
   margin-left: 10px;
-  padding: 10px 18px;
-  border-radius: 4px;
-  background: transparent;
-  color: #f1f6e9;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(242, 194, 48, 0.14);
+  color: #f2c230;
   text-decoration: none;
   font-size: 13px;
   font-weight: 700;
-  border: 1px solid #527061;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  border: 1.5px solid rgba(242, 194, 48, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-cta:hover {
   transform: translateY(-1px);
-  background: #e6f451;
-  color: #081d16;
-  border-color: #e6f451;
+  background: #f2c230;
+  color: #092818;
+  border-color: #f2c230;
+  box-shadow: 0 6px 18px rgba(242, 194, 48, 0.28);
 }
 .nav-ball { display: none; }
 .cta-arrow { color: inherit; transition: transform 0.2s ease; }

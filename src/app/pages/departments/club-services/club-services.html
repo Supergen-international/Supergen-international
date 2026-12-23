@@ -4,6 +4,9 @@
   <!-- HERO SECTION -->
   <section class="club-hero">
     <div class="hero-content">
+      <div class="dept-back-wrap">
+        <a routerLink="/" class="dept-back-btn"><span class="sg-ball-icon" aria-hidden="true">⚽</span> Back to Dashboard</a>
+      </div>
       <span class="department-label">DEPARTMENT 03 · CLUB DEVELOPMENT & SUPPORT</span>
 
       <h1>Club Services</h1>
@@ -20,7 +23,7 @@
       <a href="#services" class="ball-button">
         <span class="ball-badge" aria-hidden="true">⚽</span>
         Explore Our Services
-        <span class="arrow-circle" aria-hidden="true">→</span>
+        <span class="arrow-circle" aria-hidden="true">⚽</span>
       </a>
     </div>
   </section>
@@ -178,168 +181,6 @@
         </div>
 
       </div>
-    </div>
-  </section>
-
-
-  <!-- ENQUIRY SECTION -->
-  <section class="enquiry-section section-container" id="enquiry">
-
-    <div class="enquiry-info">
-      <span class="section-tag">LET'S WORK TOGETHER</span>
-
-      <h2>How Can We Support Your Organisation?</h2>
-
-      <div class="heading-line"></div>
-
-      <p>
-        Are you representing a football club or organisation looking for
-        professional support? Tell us about your needs, and our team will
-        have the information needed to follow up with you.
-      </p>
-
-      <div class="contact-highlight">
-        <span class="contact-icon">⚽</span>
-        <div>
-          <h3>Your Goals Matter</h3>
-          <p>
-            Share your requirements and let us explore how SUPERGEN
-            can support your organisation.
-          </p>
-        </div>
-      </div>
-    </div>
-
-
-    <div class="enquiry-form-container">
-
-      @if (!submitted()) {
-        <form #enquiryForm="ngForm"
-              (ngSubmit)="submitEnquiry(enquiryForm)">
-
-          <h3>Club Services Enquiry</h3>
-
-          <p class="form-description">
-            Complete the form below to tell us about your organisation
-            and the support you are looking for.
-          </p>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="fullName">Full Name *</label>
-              <input
-                type="text"
-                id="fullName"
-                name="fullName"
-                ngModel
-                required
-                placeholder="Enter your full name">
-            </div>
-
-            <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                ngModel
-                required
-                email
-                placeholder="Enter your email">
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="phone">Phone Number</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                ngModel
-                placeholder="Enter your phone number">
-            </div>
-
-            <div class="form-group">
-              <label for="organization">Club / Organisation *</label>
-              <input
-                type="text"
-                id="organization"
-                name="organization"
-                ngModel
-                required
-                placeholder="Enter organisation name">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="enquiryType">What Support Are You Looking For? *</label>
-
-            <select
-              id="enquiryType"
-              name="enquiryType"
-              ngModel
-              required>
-
-              <option value="" disabled selected>
-                Select a service area
-              </option>
-
-              <option value="Club Development">Club Development</option>
-              <option value="Management Support">Management Support</option>
-              <option value="Strategic Planning">Strategic Planning</option>
-              <option value="Professional Consultation">Professional Consultation</option>
-              <option value="Growth Opportunities">Growth Opportunities</option>
-              <option value="Organisational Improvement">Organisational Improvement</option>
-              <option value="Other">Other / General Enquiry</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Tell Us About Your Needs *</label>
-            <textarea
-              id="message"
-              name="message"
-              ngModel
-              required
-              rows="5"
-              placeholder="Describe your organisation and the support you need...">
-            </textarea>
-          </div>
-
-          <button
-            type="submit"
-            class="submit-button"
-            [disabled]="enquiryForm.invalid">
-            <span class="ball-badge" aria-hidden="true">⚽</span>
-            Submit Enquiry
-          </button>
-
-        </form>
-      } @else {
-
-        <div class="success-message">
-          <div class="success-icon">✓</div>
-
-          <h3>Thank You for Your Enquiry!</h3>
-
-          <p>
-            Your enquiry has been recorded in this demonstration.
-            Our team will be able to follow up once the backend
-            enquiry system is connected.
-          </p>
-
-          <button
-            type="button"
-            class="submit-button"
-            (click)="submitted.set(false)">
-            <span class="ball-badge" aria-hidden="true">⚽</span>
-            Send Another Enquiry
-          </button>
-        </div>
-
-      }
-
     </div>
   </section>
 

@@ -71,7 +71,7 @@
   padding: 12px 18px 12px 24px;
   border-radius: 40px;
   background: #e5c735;
-  color: #183b2b;
+  color: #092818;
   text-decoration: none;
   font-weight: 800;
   transition: background .3s ease, transform .3s ease;
@@ -193,7 +193,7 @@
   z-index: 1;
   padding: 9px 14px;
   background: #f2c230;
-  color: #123b24;
+  color: #092818;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -243,7 +243,7 @@
 }
 
 .support-step > span {
-  color: #16803c;
+  color: #0e3b24;
   font-size: 24px;
   font-weight: 800;
 }
@@ -323,7 +323,7 @@
 .form-grid select:focus,
 .form-grid textarea:focus {
   outline: none;
-  border-color: #16803c;
+  border-color: #0e3b24;
   box-shadow: 0 0 0 3px rgba(22, 128, 60, .12);
 }
 
@@ -363,7 +363,7 @@
   padding: 15px;
   margin-bottom: 20px;
   background: #e8f5eb;
-  color: #123b24;
+  color: #092818;
   border-radius: 5px;
 }
 
@@ -519,7 +519,7 @@
 
 .modal-header h2 {
   margin: 8px 0;
-  color: #123b24;
+  color: #092818;
 }
 
 .modal-header p {
@@ -618,7 +618,7 @@
   text-align: center;
   padding: 30px 15px;
   background: #e8f5eb;
-  color: #123b24;
+  color: #092818;
   border-radius: 8px;
 }
 
@@ -675,7 +675,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #16803c;
+  background: #0e3b24;
   border-radius: 50%;
   padding: 3px;
   transition: transform 0.3s ease, background-color 0.25s ease;
@@ -698,7 +698,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #16803c;
+  background: #0e3b24;
   border-radius: 50%;
   padding: 0;
   transition: transform 0.3s ease, background-color 0.25s ease;
@@ -762,7 +762,7 @@
 
 .sample-product-info h3 {
   margin: 0 0 7px;
-  color: #123b24;
+  color: #092818;
   font-size: 15px;
 }
 
@@ -796,7 +796,7 @@
   background: #eef6f0;
   border: 1px solid #d4e8d9;
   border-radius: 9px;
-  color: #123b24;
+  color: #092818;
   font-size: 13px;
 }
 
@@ -844,10 +844,10 @@
   justify-content: space-between;
   gap: 10px;
   padding: 10px 14px;
-  border: 1px solid #16803c;
+  border: 1px solid #0e3b24;
   border-radius: 30px;
   background: #fff;
-  color: #16803c;
+  color: #0e3b24;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease,
@@ -864,8 +864,8 @@
 }
 
 .sg-btn:hover {
-  background-color: #16803c !important;
-  border-color: #16803c !important;
+  background-color: #0e3b24 !important;
+  border-color: #0e3b24 !important;
   color: #ffffff;
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(16, 77, 42, 0.25);
@@ -900,7 +900,7 @@
   top: 0;
   height: 10px;
   border-radius: 0 0 12px 12px;
-  background: linear-gradient(90deg, #16803c 0 58%, #f2c230 58% 80%, #bd2626 80%);
+  background: linear-gradient(90deg, #0e3b24 0 58%, #f2c230 58% 80%, #bd2626 80%);
   box-shadow: 0 8px 0 rgba(18, 59, 36, 0.08);
 }
 
@@ -921,7 +921,7 @@ main {
 
 .department-hero.sportswear-hero {
   background:
-    linear-gradient(90deg, #0d3d2a 0%, rgba(13, 61, 42, 0.94) 46%, rgba(13, 61, 42, 0.35) 100%),
+    linear-gradient(90deg, #092818 0%, rgba(13, 61, 42, 0.94) 46%, rgba(13, 61, 42, 0.35) 100%),
     url('/images/sportswear/team-kits.jfif') 75% center / cover no-repeat !important;
   border-bottom: 0 !important;
   min-height: 460px;
@@ -953,7 +953,7 @@ main {
 .offerings-section .section-label,
 .department-intro .section-label {
   font-family: var(--font-mono, monospace);
-  color: #16803c !important;
+  color: #0e3b24 !important;
 }
 
 .offerings-section h2,
@@ -976,7 +976,7 @@ main {
 }
 
 .offering-card:hover {
-  border-color: #16803c !important;
+  border-color: #0e3b24 !important;
   transform: translateY(-3px);
 }
 
@@ -996,16 +996,30 @@ main {
 
 
 /* Brand Colours Override */
-.department-page, main, .department-intro, .offerings-section { background: #ffffff !important; color: #123b24 !important; }
+.department-page, main, .department-intro, .offerings-section { background: #ffffff !important; color: #092818 !important; }
 .department-hero.sportswear-hero {
-  background: linear-gradient(90deg, #123b24 0%, rgba(18, 59, 36, 0.92) 48%, rgba(22, 128, 60, 0.35) 100%), url('/images/sportswear/team-kits.jfif') 75% center / cover no-repeat !important;
+  background: linear-gradient(90deg, #092818 0%, rgba(18, 59, 36, 0.92) 48%, rgba(22, 128, 60, 0.35) 100%), url('/images/sportswear/team-kits.jfif') 75% center / cover no-repeat !important;
 }
 .department-hero .section-label { color: #f2c230 !important; }
-.hero-button { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
-.hero-button:hover { background: #f2c230 !important; color: #123b24 !important; }
-.offerings-section h2, .department-intro h2, .offering-content h3 { color: #16803c !important; }
-.offering-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.hero-button { background: #0e3b24 !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.hero-button:hover { background: #f2c230 !important; color: #092818 !important; }
+.offerings-section h2, .department-intro h2, .offering-content h3 { color: #0e3b24 !important; }
+.offering-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #0e3b24 !important; }
 .offering-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
-.offering-card .sg-btn { background: #16803c !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
-.offering-card .sg-btn:hover { background: #f2c230 !important; color: #123b24 !important; }
+.offering-card .sg-btn { background: #0e3b24 !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
+.offering-card .sg-btn:hover { background: #f2c230 !important; color: #092818 !important; }
 .error-message { color: #bd2626 !important; }
+
+/* Department Typography: Playfair Display + Plus Jakarta Sans */
+:host, .department-page {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+.hero-content h1,
+.offerings-section h2,
+.department-intro h2,
+.support-intro h2,
+.offering-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.2px;
+  text-transform: none;
+}

@@ -36,7 +36,7 @@
 
         <div class="hero-actions hero-anim-4">
           <a href="#departments" class="btn btn-pitchside-lime">
-            Explore Departments <span aria-hidden="true">↗</span>
+            Explore Departments <span class="sg-ball-icon" aria-hidden="true">⚽</span>
           </a>
 
           <a href="#contact" class="btn btn-pitchside-outline">
@@ -87,7 +87,7 @@
           <span class="match-kicker">01 / ON THE PITCH</span>
           <h2>FRIENDLY GAMES &amp; EVENTS</h2>
         </div>
-        <a href="/departments/friendly-games-events-competitions#competitions">VIEW ALL <span aria-hidden="true">↗</span></a>
+        <a href="/departments/friendly-games-events-competitions#competitions">VIEW ALL <span class="sg-ball-icon" aria-hidden="true">⚽</span></a>
       </header>
 
       @if (competitions.length) {
@@ -322,7 +322,7 @@
                 >
                   <span class="ball-badge" aria-hidden="true">⚽</span>
                   <span>Explore Division</span>
-                  <span class="arrow-circle" aria-hidden="true">→</span>
+                  <span class="arrow-circle" aria-hidden="true">⚽</span>
                 </button>
               </div>
             </div>
@@ -344,7 +344,7 @@
           <p>Explore upcoming tournaments and football events from the SUPERGEN community.</p>
         </div>
         <a routerLink="/departments/friendly-games-events-competitions" fragment="competitions" class="all-competitions-link">
-          Explore all competitions <span aria-hidden="true">→</span>
+          Explore all competitions <span class="sg-ball-icon" aria-hidden="true">⚽</span>
         </a>
       </div>
 
@@ -385,10 +385,16 @@
               <a routerLink="/departments/friendly-games-events-competitions"
                  fragment="competitions"
                  class="kickoff-arrow"
-                 [attr.aria-label]="'View ' + competition.name + ' in Friendly Games, Events & Competitions'">↗</a>
+                 [attr.aria-label]="'View ' + competition.name + ' in Friendly Games, Events & Competitions'">⚽</a>
             </div>
           </div>
         </article>
+      </div>
+
+      <div class="section-more-wrap" *ngIf="!competitionsLoading && !competitionsError && competitions.length > 3">
+        <a routerLink="/departments/friendly-games-events-competitions" fragment="competitions" class="section-more-btn">
+          Explore More Options <span class="sg-ball-icon" aria-hidden="true">⚽</span>
+        </a>
       </div>
     </div>
   </section>
@@ -410,16 +416,22 @@
       <div class="opportunity-state" *ngIf="!scholarshipsLoading && !scholarshipsError && scholarships.length === 0">New opportunities will appear here soon.</div>
 
       <div class="opportunity-grid" *ngIf="!scholarshipsLoading && scholarships.length">
-        <article class="opportunity-card" *ngFor="let scholarship of scholarships">
+        <article class="opportunity-card" *ngFor="let scholarship of scholarships | slice:0:6">
           <span class="opportunity-kicker">SCHOLARSHIP · OPEN</span>
           <h3>{{ scholarship.title }}</h3>
           <p>{{ scholarship.description }}</p>
           <div class="opportunity-footer">
             <span *ngIf="scholarship.deadline">Apply by {{ scholarship.deadline | date:'mediumDate' }}</span>
             <span *ngIf="!scholarship.deadline">Applications currently open</span>
-            <button type="button" class="opportunity-button" (click)="applyForScholarship(scholarship.id)">Apply now <span aria-hidden="true">→</span></button>
+            <button type="button" class="opportunity-button" (click)="applyForScholarship(scholarship.id)">Apply now <span class="sg-ball-icon" aria-hidden="true">⚽</span></button>
           </div>
         </article>
+      </div>
+
+      <div class="section-more-wrap" *ngIf="!scholarshipsLoading && scholarships.length > 6">
+        <a routerLink="/departments/academy-scouting" fragment="scholarships" class="section-more-btn">
+          More <span class="sg-ball-icon" aria-hidden="true">⚽</span>
+        </a>
       </div>
     </div>
   </section>
@@ -435,7 +447,7 @@
       </div>
       <p class="sponsors-empty" *ngIf="sponsorships.length === 0">Our sponsorship partners will be announced here soon.</p>
       <div class="sponsors-grid">
-        <article class="sponsor-card" *ngFor="let sponsor of sponsorships">
+        <article class="sponsor-card" *ngFor="let sponsor of sponsorships | slice:0:6">
           <div class="sponsor-card-top">
             <div class="sponsor-mark" aria-hidden="true">{{ sponsor.sponsorName.slice(0, 2).toUpperCase() }}</div>
             <span class="sponsor-endorsement">Official partner</span>
@@ -445,6 +457,12 @@
           <p>{{ sponsor.description }}</p>
           <a *ngIf="sponsor.websiteUrl" [href]="sponsor.websiteUrl" target="_blank" rel="noopener noreferrer">Visit sponsor ↗</a>
         </article>
+      </div>
+
+      <div class="section-more-wrap" *ngIf="sponsorships.length > 6">
+        <a routerLink="/departments/commercial-sponsorship" fragment="sponsorships" class="section-more-btn">
+          More <span class="sg-ball-icon" aria-hidden="true">⚽</span>
+        </a>
       </div>
     </div>
   </section>
@@ -466,7 +484,7 @@
       <div class="opportunity-state" *ngIf="!partnersLoading && !partnersError && partners.length === 0">Our international network is growing. Check back soon.</div>
 
       <div class="partners-grid" *ngIf="!partnersLoading && partners.length">
-        <article class="partner-card" *ngFor="let partner of partners">
+        <article class="partner-card" *ngFor="let partner of partners | slice:0:6">
           <div class="partner-logo" [class.has-logo]="partner.logoPath">
             <img *ngIf="partner.logoPath" [src]="partnerLogoUrl(partner.logoPath)" [alt]="partner.organizationName + ' logo'">
             <span *ngIf="!partner.logoPath" aria-hidden="true">{{ partner.organizationName.charAt(0) }}</span>
@@ -483,6 +501,12 @@
                class="partner-link">Visit partner <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+      </div>
+
+      <div class="section-more-wrap" *ngIf="!partnersLoading && partners.length > 6">
+        <a routerLink="/departments/international-relations" fragment="partners" class="section-more-btn">
+          More <span class="sg-ball-icon" aria-hidden="true">⚽</span>
+        </a>
       </div>
     </div>
   </section>
@@ -502,7 +526,7 @@
 
         <div class="cta-actions">
           <button type="button" class="btn btn-pitchside-dark" (click)="openContactModal()">
-            Contact Our Team <span aria-hidden="true">↗</span>
+            Contact Our Team <span class="sg-ball-icon" aria-hidden="true">⚽</span>
           </button>
         </div>
       </div>
@@ -752,7 +776,7 @@
             class="contact-action-secondary"
             (click)="backToContactInfo()"
           >
-            ← Back
+            <span class="sg-ball-icon" aria-hidden="true">⚽</span> Back
           </button>
           <button
             type="button"

@@ -11,7 +11,7 @@ import {
   signal
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 interface PublicScholarship {
   id: number;
@@ -86,7 +86,7 @@ interface ApplicationSubmissionResponse {
 @Component({
   selector: 'app-academy-scouting',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './academy-scouting.html',
   styleUrl: './academy-scouting.css'
 })
