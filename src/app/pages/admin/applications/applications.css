@@ -172,6 +172,15 @@ button:disabled {
   color: #1f6e3a;
 }
 
+.video-link-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.video-modal {
+  max-width: 820px;
+}
+
 .video-button:hover:not(:disabled) {
   background: #e1f0e6;
   border-color: #bddbc6;

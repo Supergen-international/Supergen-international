@@ -1,0 +1,5 @@
+[33m5173ee2[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Merge latest team changes with local work
+[33mc4e9a02[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m feat(frontend):update ui
+[33m3f25aa0[m Update frontend and backend
+[33mc059b79[m merge: integrate updates and preserve sportswear history
+[33m599c601[m fix(sportswear): consolidate catalog and improve kit deletion

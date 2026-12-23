@@ -24,14 +24,9 @@ export class ClientStatusNotificationService implements OnDestroy {
 
   start(): void {
     if (this.subscription) return;
-    for (const item of this.auth.rememberedTracking()) {
-      this.previous.set(`${item.type}:${item.id}`, `${item.status}|${item.reason || ''}`);
-    }
+    this.previous.clear();
     this.previousEmail = this.email();
-    // Remembered records provide a useful status baseline, so a change that
-    // happened while the user was on another page can still be announced on
-    // the first API poll.
-    this.initialized = this.previous.size > 0;
+    this.initialized = false;
     this.subscription = timer(0, 3000).subscribe(() => this.load());
   }
   stop(): void { this.subscription?.unsubscribe(); this.subscription = undefined; if (this.dismissTimer) clearTimeout(this.dismissTimer); }
@@ -44,17 +39,29 @@ export class ClientStatusNotificationService implements OnDestroy {
 
   private load(): void {
     const email = this.email();
-    if (!email) return;
-    // A different signed-in user must get a fresh baseline. Otherwise the
-    // previous user's records can be reported as status changes.
+    if (!email) {
+      if (this.previousEmail || this.previous.size || this.notifications.length || this.message) {
+        this.previous.clear();
+        this.previousEmail = '';
+        this.initialized = false;
+        this.notifications = [];
+        this.unreadCount = 0;
+        this.message = '';
+        this.panelOpen = false;
+        this.zone.run(() => this.changed.update(value => value + 1));
+      }
+      return;
+    }
+    // A different signed-in user must get a fresh baseline from the API.
+    // Otherwise stale or previous-user records can trigger notifications on sign-in.
     if (email.toLowerCase() !== this.previousEmail.toLowerCase()) {
       this.previous.clear();
       this.previousEmail = email;
       this.initialized = false;
-      for (const item of this.auth.rememberedTracking()) {
-        this.previous.set(`${item.type}:${item.id}`, `${item.status}|${item.reason || ''}`);
-      }
-      this.initialized = this.previous.size > 0;
+      this.notifications = [];
+      this.unreadCount = 0;
+      this.message = '';
+      this.panelOpen = false;
     }
     this.http.get<ClientTrackingItem[]>('http://localhost:5088/api/tracking', { params: { email, _t: Date.now().toString() } }).subscribe({
       next: items => {

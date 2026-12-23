@@ -55,7 +55,7 @@ export class InternationalRelations implements OnInit {
     websiteUrl: '',
     contactEmail: '',
     contactPhone: '',
-    isPublished: false
+    isPublished: true
   };
 
   get publishedCount(): number {
@@ -101,7 +101,7 @@ export class InternationalRelations implements OnInit {
       websiteUrl: '',
       contactEmail: '',
       contactPhone: '',
-      isPublished: false
+      isPublished: true
     };
 
     this.selectedLogo = null;

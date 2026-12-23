@@ -109,6 +109,8 @@ export class AcademyScouting implements OnInit, OnDestroy {
   selectedVideoFile: File | null = null;
   private confirmedEmail = '';
   private editingFromReview = false;
+  private catalogEventSource?: EventSource;
+  private refreshTimer?: ReturnType<typeof setInterval>;
 
   ngOnInit(): void {
     this.syncSignedInDetails();
@@ -116,8 +118,20 @@ export class AcademyScouting implements OnInit, OnDestroy {
       this.route.snapshot.queryParamMap.get('scholarshipId')
     );
 
+    this.loadScholarships(requestedScholarshipId);
+    this.catalogEventSource = new EventSource('http://localhost:5088/api/catalog/updates');
+    this.catalogEventSource.addEventListener('scholarship-changed', () => this.loadScholarships(0, true));
+    this.refreshTimer = setInterval(() => this.loadScholarships(0, true), 5000);
+  }
+
+  private loadScholarships(requestedScholarshipId = 0, silent = false): void {
+    if (!silent) {
+      this.scholarshipsLoading = true;
+    }
+
     this.http.get<PublicScholarship[]>(
-      'http://localhost:5088/api/scholarships'
+      'http://localhost:5088/api/scholarships',
+      { params: { _t: Date.now().toString() } }
     ).subscribe({
       next: (scholarships) => {
         this.scholarships = scholarships;
@@ -127,20 +141,24 @@ export class AcademyScouting implements OnInit, OnDestroy {
           queueMicrotask(() => this.scrollToApplication());
         }
         this.scholarshipsLoading = false;
+        this.scholarshipsError = '';
         this.changeDetectorRef.markForCheck();
       },
       error: (error) => {
         console.error('Public scholarships could not be loaded:', error);
-        this.scholarshipsError =
-          'Scholarship opportunities could not be loaded. Please try again later.';
+        if (!silent || this.scholarships.length === 0) {
+          this.scholarshipsError =
+            'Scholarship opportunities could not be loaded. Please try again later.';
+        }
         this.scholarshipsLoading = false;
         this.changeDetectorRef.markForCheck();
       }
     });
-
   }
 
   ngOnDestroy(): void {
+    this.catalogEventSource?.close();
+    if (this.refreshTimer) clearInterval(this.refreshTimer);
   }
 
   application: PlayerApplication = {

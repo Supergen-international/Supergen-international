@@ -91,7 +91,7 @@ export class Competitions implements OnInit {
       startDate: '',
       endDate: '',
       status: 'Upcoming',
-      isPublished: false
+      isPublished: true
     };
   }
 

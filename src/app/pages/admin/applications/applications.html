@@ -111,12 +111,22 @@
             <td class="nowrap-cell">
               <button
                 *ngIf="application.video"
+                type="button"
                 class="video-button"
                 (click)="watchVideo(application)">
                 Watch Video
               </button>
 
-              <span *ngIf="!application.video" class="muted">
+              <a
+                *ngIf="!application.video && application.profile?.highlightVideoUrl"
+                class="video-button video-link-button"
+                [href]="application.profile.highlightVideoUrl"
+                target="_blank"
+                rel="noopener noreferrer">
+                Open Link
+              </a>
+
+              <span *ngIf="!application.video && !application.profile?.highlightVideoUrl" class="muted">
                 Not submitted
               </span>
             </td>
@@ -171,37 +181,66 @@
     </div>
   </section>
 
-  <!-- Video player -->
+  <!-- Candidate Video Modal -->
 
-  <section class="content-section"
-           *ngIf="selectedVideoApplication">
+  <div class="modal-overlay"
+       *ngIf="selectedVideoApplication"
+       (click)="closeVideo()">
 
-    <div class="section-header">
-      <div>
-        <h2>Candidate Video</h2>
-        <p>
-          {{ selectedVideoApplication.candidate?.fullName }}
-        </p>
+    <div class="details-modal video-modal"
+         (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">CANDIDATE SUBMISSION</p>
+          <h2>Candidate Video</h2>
+          <p>
+            {{ selectedVideoApplication.candidate?.fullName || 'Unknown candidate' }}
+            <span *ngIf="selectedVideoApplication.video">
+              — {{ selectedVideoApplication.video.fileName }}
+            </span>
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="closeVideo()">
+          Close
+        </button>
       </div>
 
-      <button class="close-button" (click)="closeVideo()">
-        Close Video
-      </button>
+      <div class="modal-body">
+        <div class="loading" *ngIf="videoLoading">
+          Loading candidate video...
+        </div>
+
+        <div *ngIf="videoError" class="message error">
+          {{ videoError }}
+        </div>
+
+        <video
+          *ngIf="videoPlaybackUrl"
+          class="modal-video-player"
+          [src]="videoPlaybackUrl"
+          controls
+          playsinline
+          preload="metadata">
+        </video>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="closeVideo()">
+          Close
+        </button>
+      </div>
+
     </div>
 
-    <div class="loading" *ngIf="videoLoading">
-      Loading candidate video...
-    </div>
-
-    <video
-      *ngIf="videoPlaybackUrl"
-      [src]="videoPlaybackUrl"
-      controls
-      playsinline
-      preload="metadata">
-    </video>
-
-  </section>
+  </div>
 
   <!-- Application review -->
 

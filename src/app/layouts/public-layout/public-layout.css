@@ -7,7 +7,6 @@
 .public-layout-stage {
   position: relative;
   min-height: 60vh;
-  isolation: isolate;
   background:
     linear-gradient(145deg, rgba(244, 249, 245, 0.96), rgba(255, 255, 255, 0.9)),
     radial-gradient(circle at 12% 18%, rgba(22, 128, 60, 0.09), transparent 22rem),
@@ -20,7 +19,7 @@
   content: '';
   position: fixed;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 .public-layout-stage::before {
@@ -56,14 +55,13 @@
 
 .public-layout-content {
   position: relative;
-  z-index: 2;
   min-height: 60vh;
 }
 
 .public-ambient {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }

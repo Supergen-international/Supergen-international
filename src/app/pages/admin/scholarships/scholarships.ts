@@ -39,6 +39,7 @@ private videoObjectUrl: string | null = null;
 private refreshTimer: ReturnType<typeof setInterval> | undefined;
 
 videoLoading = false;
+videoError = '';
 watchVideo(application: Application): void {
   if (!application.video) return;
 
@@ -46,10 +47,17 @@ watchVideo(application: Application): void {
 
   this.selectedVideoApplication = application;
   this.videoLoading = true;
+  this.videoError = '';
   this.errorMessage = '';
 
   this.scholarshipService
     .getVideoStream(application.video.id)
+    .pipe(
+      finalize(() => {
+        this.videoLoading = false;
+        this.changeDetectorRef.markForCheck();
+      })
+    )
     .subscribe({
       next: (blob) => {
         this.videoObjectUrl = URL.createObjectURL(blob);
@@ -59,16 +67,13 @@ watchVideo(application: Application): void {
             this.videoObjectUrl
           );
 
-        this.videoLoading = false;
         this.changeDetectorRef.markForCheck();
       },
       error: (error) => {
         console.error('Video loading failed:', error);
 
-        this.errorMessage =
+        this.videoError =
           'Unable to load candidate video. Please try again.';
-
-        this.videoLoading = false;
         this.changeDetectorRef.markForCheck();
       }
     });
@@ -83,6 +88,7 @@ closeVideo(): void {
   this.videoPlaybackUrl = null;
   this.selectedVideoApplication = null;
   this.videoLoading = false;
+  this.videoError = '';
 }
 
 ngOnDestroy(): void {
@@ -105,6 +111,10 @@ ngOnDestroy(): void {
 
   @HostListener('document:keydown.escape')
   onEscapeKey(): void {
+    if (this.selectedVideoApplication) {
+      this.closeVideo();
+      return;
+    }
     if (this.detailsApplication && !this.processingApplication) {
       this.closeDetails();
     }

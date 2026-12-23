@@ -2,6 +2,7 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   HostListener,
@@ -11,11 +12,10 @@ import {
   inject,
   signal
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { UserAuthService } from '../../auth/user-auth.service';
 import { ADMIN_CONTACT } from '../../config/contact';
-import { Footer } from '../../components/footer/footer';
 
 export type CorporateAccent = 'green' | 'yellow' | 'red';
 
@@ -84,7 +84,7 @@ interface PublicCompetition {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Footer],
+  imports: [CommonModule, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
@@ -93,6 +93,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly router = inject(Router);
   private readonly http = inject(HttpClient);
+  private readonly cdr = inject(ChangeDetectorRef);
   private readonly userAuth = inject(UserAuthService);
 
   private observer: IntersectionObserver | null = null;
@@ -117,6 +118,13 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
 
   readonly adminContact = ADMIN_CONTACT;
   showContactModal = false;
+  contactComposeMode = false;
+  contactRecipient = ADMIN_CONTACT.email;
+  contactSubject = 'Inquiry for SUPERGEN 2020 International';
+  contactMessage = '';
+  contactComposeError = '';
+  copiedField: 'phone' | 'email' | 'partnerships' | 'compose' | null = null;
+  private copyTimer: ReturnType<typeof setTimeout> | null = null;
 
   ngOnInit(): void {
     this.refreshPublicContent();
@@ -129,28 +137,33 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       this.competitionEventSource.addEventListener('competition-changed', () => this.refreshCompetitions());
       this.competitionEventSource.addEventListener('sponsorship-changed', () => this.refreshSponsorships());
       this.competitionEventSource.addEventListener('partner-changed', () => this.refreshPartners());
+      this.competitionEventSource.addEventListener('scholarship-changed', () => this.refreshScholarships());
     }
   }
 
   private refreshPublicContent(): void {
     const cacheBust = Date.now();
     this.refreshCompetitions(cacheBust);
+    this.refreshScholarships(cacheBust);
+    this.refreshPartners(cacheBust);
+    this.refreshSponsorships(cacheBust);
+  }
 
+  private refreshScholarships(cacheBust = Date.now()): void {
     this.http.get<PublicScholarship[]>(`http://localhost:5088/api/scholarships?t=${cacheBust}`)
       .subscribe({
         next: scholarships => {
           this.scholarships = scholarships;
           this.scholarshipsLoading = false;
           this.scholarshipsError = false;
+          this.cdr.markForCheck();
         },
         error: () => {
           this.scholarshipsLoading = false;
-          this.scholarshipsError = true;
+          this.scholarshipsError = this.scholarships.length === 0;
+          this.cdr.markForCheck();
         }
       });
-
-    this.refreshPartners(cacheBust);
-    this.refreshSponsorships(cacheBust);
   }
 
   private refreshPartners(cacheBust = Date.now()): void {
@@ -160,18 +173,28 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
           this.partners = partners;
           this.partnersLoading = false;
           this.partnersError = false;
+          this.cdr.markForCheck();
         },
         error: () => {
           this.partnersLoading = false;
-          this.partnersError = true;
+          this.partnersError = this.partners.length === 0;
+          this.cdr.markForCheck();
         }
       });
   }
 
   private refreshSponsorships(cacheBust = Date.now()): void {
     this.http.get<PublicSponsorship[]>(`http://localhost:5088/api/sponsorships?t=${cacheBust}`)
-      .subscribe({ next: sponsorships => this.sponsorships = sponsorships,
-        error: error => console.error('Public sponsorships could not be loaded:', error) });
+      .subscribe({
+        next: sponsorships => {
+          this.sponsorships = sponsorships;
+          this.cdr.markForCheck();
+        },
+        error: error => {
+          console.error('Public sponsorships could not be loaded:', error);
+          this.cdr.markForCheck();
+        }
+      });
   }
 
   private refreshCompetitions(cacheBust = Date.now()): void {
@@ -181,11 +204,13 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
           this.competitions = competitions;
           this.competitionsLoading = false;
           this.competitionsError = false;
+          this.cdr.markForCheck();
         },
         error: error => {
           console.error('Public competitions could not be loaded:', error);
           this.competitionsLoading = false;
           this.competitionsError = this.competitions.length === 0;
+          this.cdr.markForCheck();
         }
       });
   }
@@ -378,6 +403,11 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
 
     this.competitionEventSource?.close();
     this.competitionEventSource = null;
+
+    if (this.copyTimer !== null) {
+      clearTimeout(this.copyTimer);
+      this.copyTimer = null;
+    }
   }
 
   @HostListener('document:keydown.escape')
@@ -388,11 +418,102 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
   }
 
   openContactModal(): void {
+    this.contactComposeMode = false;
+    this.contactComposeError = '';
+    this.copiedField = null;
     this.showContactModal = true;
+    this.cdr.markForCheck();
   }
 
   closeContactModal(): void {
     this.showContactModal = false;
+    this.contactComposeMode = false;
+    this.contactComposeError = '';
+    this.copiedField = null;
+    this.cdr.markForCheck();
+  }
+
+  openEmailComposer(recipient: string): void {
+    this.contactRecipient = recipient;
+    this.contactComposeMode = true;
+    this.contactComposeError = '';
+    this.copiedField = null;
+    this.cdr.markForCheck();
+  }
+
+  backToContactInfo(): void {
+    this.contactComposeMode = false;
+    this.contactComposeError = '';
+    this.cdr.markForCheck();
+  }
+
+  onContactSubjectInput(event: Event): void {
+    this.contactSubject = (event.target as HTMLInputElement).value;
+    this.contactComposeError = '';
+  }
+
+  onContactMessageInput(event: Event): void {
+    this.contactMessage = (event.target as HTMLTextAreaElement).value;
+    this.contactComposeError = '';
+  }
+
+  sendContactEmail(event: Event, method: 'gmail' | 'mailto'): void {
+    event.preventDefault();
+
+    if (!this.contactMessage.trim()) {
+      this.contactComposeError = 'Please write your message before sending.';
+      this.cdr.markForCheck();
+      return;
+    }
+
+    if (!this.userAuth.requireSignIn('/')) {
+      this.closeContactModal();
+      return;
+    }
+
+    this.contactComposeError = '';
+    if (method === 'gmail') {
+      window.open(this.gmailComposeUrl(), '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = this.mailtoComposeUrl();
+    }
+  }
+
+  gmailComposeUrl(): string {
+    const subject = this.contactSubject.trim() || 'Inquiry for SUPERGEN 2020 International';
+    const body = this.contactMessage.trim();
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(this.contactRecipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  mailtoComposeUrl(): string {
+    const subject = this.contactSubject.trim() || 'Inquiry for SUPERGEN 2020 International';
+    const body = this.contactMessage.trim();
+    return `mailto:${this.contactRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  copyContactValue(value: string, field: 'phone' | 'email' | 'partnerships' | 'compose'): void {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(value);
+    } else if (typeof document !== 'undefined') {
+      const textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    this.copiedField = field;
+    if (this.copyTimer !== null) {
+      clearTimeout(this.copyTimer);
+    }
+    this.copyTimer = setTimeout(() => {
+      this.copiedField = null;
+      this.cdr.markForCheck();
+    }, 2000);
+    this.cdr.markForCheck();
   }
 
   private startDepartmentRotation(): void {

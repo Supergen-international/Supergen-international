@@ -101,7 +101,7 @@ export class Kits implements OnInit, OnDestroy {
     stockQuantity: 0,
     categoryId: 0,
     isAvailable: true,
-    isPublished: false
+    isPublished: true
   };
 
   showCategoryForm = false;
@@ -210,7 +210,7 @@ private loadCategories(silent = false): void {
       stockQuantity: 0,
       categoryId: this.categories[0]?.id ?? 0,
       isAvailable: true,
-      isPublished: false
+      isPublished: true
     };
 
     this.showKitForm = true;

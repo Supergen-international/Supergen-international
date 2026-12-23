@@ -64,6 +64,7 @@ reviewSection?: ElementRef<HTMLElement>;
   private refreshTimer: ReturnType<typeof setInterval> | undefined;
   private applicationsRequestInFlight = false;
   videoLoading = false;
+  videoError = '';
 
   detailsApplication: Application | null = null;
   modalDecisionAction: 'approve' | 'reject' | null = null;
@@ -204,6 +205,7 @@ reviewSection?: ElementRef<HTMLElement>;
 
     this.selectedVideoApplication = application;
     this.videoLoading = true;
+    this.videoError = '';
     this.errorMessage = '';
 
     this.service.getVideoStream(application.video.id)
@@ -226,8 +228,7 @@ reviewSection?: ElementRef<HTMLElement>;
         },
         error: (error) => {
           console.error('Video loading failed:', error);
-          this.errorMessage = 'Unable to load candidate video.';
-          this.closeVideo();
+          this.videoError = 'Unable to load candidate video. Please try again.';
           this.cdr.markForCheck();
         }
       });
@@ -242,10 +243,15 @@ reviewSection?: ElementRef<HTMLElement>;
     this.videoPlaybackUrl = null;
     this.selectedVideoApplication = null;
     this.videoLoading = false;
+    this.videoError = '';
   }
 
   @HostListener('document:keydown.escape')
   onEscapeKey(): void {
+    if (this.selectedVideoApplication) {
+      this.closeVideo();
+      return;
+    }
     if (this.detailsApplication && !this.processingApplication) {
       this.closeDetails();
     }

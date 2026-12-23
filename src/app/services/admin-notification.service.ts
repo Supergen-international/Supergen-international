@@ -25,7 +25,19 @@ export class AdminNotificationService implements OnDestroy {
     if (this.subscription) return;
     this.subscription = timer(0, 3000).subscribe(() => this.load());
   }
-  stop(): void { this.subscription?.unsubscribe(); this.subscription = undefined; if (this.toastTimer) clearTimeout(this.toastTimer); }
+  stop(): void {
+    this.subscription?.unsubscribe();
+    this.subscription = undefined;
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.initialized = false;
+    this.latestId = 0;
+    this.lastToastId = 0;
+    this.toast = null;
+    this.open = false;
+    this.notifications = [];
+    this.unreadCount = 0;
+    this.unreadBySection = {};
+  }
   toggle(): void {
     this.open = !this.open;
     if (this.open) {
@@ -54,6 +66,10 @@ export class AdminNotificationService implements OnDestroy {
           const previousLatest = this.latestId;
           this.notifications = visible;
           this.latestId = visible[0]?.id ?? this.latestId;
+          const hasSeenKey = localStorage.getItem(this.seenKey()) !== null;
+          if (!this.initialized && !hasSeenKey && this.latestId > 0) {
+            localStorage.setItem(this.seenKey(), String(this.latestId));
+          }
           const seen = Number(localStorage.getItem(this.seenKey()) || 0);
           this.refreshUnreadCounts();
           this.changed.update(value => value + 1);
