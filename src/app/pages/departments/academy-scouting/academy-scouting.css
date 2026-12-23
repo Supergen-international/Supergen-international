@@ -534,11 +534,7 @@
   border-radius: 18px;
   background:
     linear-gradient(#fff, #fff) padding-box,
-<<<<<<< HEAD
     linear-gradient(180deg, #0e3b24, #f2c230 72%, #bd2626) border-box;
-=======
-    linear-gradient(180deg, #16803c, #f2c230 72%, #bd2626) border-box;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   border: 1px solid transparent;
   box-shadow: 0 14px 32px rgba(18, 59, 36, 0.08);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -554,28 +550,16 @@
   border: 10px solid rgba(22, 128, 60, 0.08);
   border-radius: 50%;
   background:
-<<<<<<< HEAD
     radial-gradient(circle at 35% 35%, #fff 0 8px, #092818 9px 16px, #fff 17px 22px, #0e3b24 23px);
 }
 
 .programme-card:nth-child(2)::after {
   background: radial-gradient(circle at 35% 35%, #fff 0 8px, #f2c230 9px 18px, #0e3b24 19px);
-=======
-    radial-gradient(circle at 35% 35%, #fff 0 8px, #123b24 9px 16px, #fff 17px 22px, #16803c 23px);
-}
-
-.programme-card:nth-child(2)::after {
-  background: radial-gradient(circle at 35% 35%, #fff 0 8px, #f2c230 9px 18px, #16803c 19px);
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .programme-card:nth-child(3)::after,
 .programme-card:nth-child(4)::after {
-<<<<<<< HEAD
   background: radial-gradient(circle at 35% 35%, #fff 0 8px, #bd2626 9px 16px, #f2c230 17px 22px, #0e3b24 23px);
-=======
-  background: radial-gradient(circle at 35% 35%, #fff 0 8px, #bd2626 9px 16px, #f2c230 17px 22px, #16803c 23px);
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .programme-card:hover {
@@ -591,11 +575,7 @@
   height: 48px;
   margin-bottom: 22px;
   border-radius: 14px 14px 18px 18px;
-<<<<<<< HEAD
   background: #0e3b24;
-=======
-  background: #16803c;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   color: #fff;
   font-weight: 900;
   box-shadow: inset 0 -8px 0 rgba(18, 59, 36, 0.25), 0 0 0 3px #f2c230;
@@ -603,13 +583,8 @@
 
 .programme-card:nth-child(2) .card-number {
   background: #f2c230;
-<<<<<<< HEAD
   color: #092818;
   box-shadow: inset 0 -8px 0 rgba(18, 59, 36, 0.12), 0 0 0 3px #0e3b24;
-=======
-  color: #123b24;
-  box-shadow: inset 0 -8px 0 rgba(18, 59, 36, 0.12), 0 0 0 3px #16803c;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .programme-card:nth-child(4) .card-number {
@@ -657,11 +632,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 6px;
-<<<<<<< HEAD
   background: linear-gradient(180deg, #0e3b24 0 68%, #f2c230 68% 86%, #bd2626 86%);
-=======
-  background: linear-gradient(180deg, #16803c 0 68%, #f2c230 68% 86%, #bd2626 86%);
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .scholarship-card-meta {
@@ -704,11 +675,7 @@
   padding: 10px 16px;
   border: 0;
   border-radius: 24px;
-<<<<<<< HEAD
   background: #0e3b24;
-=======
-  background: #16803c;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   color: #fff;
   font: inherit;
   font-size: 13px;
@@ -718,11 +685,7 @@
 }
 
 .scholarship-apply-button:hover {
-<<<<<<< HEAD
   background: #092818;
-=======
-  background: #123b24;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .scholarship-open-label {
@@ -1470,11 +1433,7 @@
 }
 
 .academy-hero {
-<<<<<<< HEAD
   background: #092818 !important;
-=======
-  background: #0d3d2a !important;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   border-bottom: 0 !important;
   min-height: 460px;
   padding: 56px 6%;
@@ -1535,11 +1494,7 @@
 
 .academy-page .section-label {
   font-family: var(--font-mono, monospace);
-<<<<<<< HEAD
   color: #0e3b24 !important;
-=======
-  color: #16803c !important;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   font-size: 11px;
   letter-spacing: 1.4px;
 }
@@ -1567,11 +1522,7 @@
 
 .programme-card:hover,
 .scholarship-card:hover {
-<<<<<<< HEAD
   border-color: #0e3b24 !important;
-=======
-  border-color: #16803c !important;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   transform: translateY(-3px);
 }
 
@@ -1644,7 +1595,6 @@
 /* Brand Colours Override */
 .academy-page, .intro-section, .programmes-section, .scholarship-section, .application-section {
   background: #ffffff !important;
-<<<<<<< HEAD
   color: #092818 !important;
 }
 .academy-hero { background: #092818 !important; }
@@ -1759,26 +1709,3 @@
   text-align: center;
   box-shadow: 0 10px 26px rgba(9, 40, 24, 0.06);
 }
-=======
-  color: #123b24 !important;
-}
-.academy-hero { background: #123b24 !important; }
-.academy-hero .eyebrow, .academy-hero h1 span { color: #f2c230 !important; }
-.hero-scholarships { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
-.academy-page .section-heading h2 { color: #16803c !important; }
-.programme-card, .scholarship-card, .application-container {
-  background: #ffffff !important;
-  border: 1.5px solid #dce8df !important;
-  border-top: 4px solid #16803c !important;
-}
-.programme-card:hover, .scholarship-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
-.programme-card h3, .scholarship-card h3 { color: #16803c !important; }
-.scholarship-apply-button { background: #16803c !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
-.scholarship-apply-button:hover { background: #f2c230 !important; color: #123b24 !important; }
-.scouting-section { background: #16803c !important; color: #ffffff !important; }
-.scouting-section .section-label { color: #f2c230 !important; }
-.scouting-section h2, .scouting-section h2 span, .scouting-section p { color: #ffffff !important; }
-.scouting-highlights span { background: rgba(255,255,255,0.12) !important; border-color: #f2c230 !important; color: #ffffff !important; }
-.scouting-section .ball-button { background: #f2c230 !important; color: #123b24 !important; }
-.error-message, .scholarship-error { color: #bd2626 !important; border-color: #bd2626 !important; }
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f

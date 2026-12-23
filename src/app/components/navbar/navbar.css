@@ -3,7 +3,6 @@
   top: 0;
   z-index: 1000;
   width: 100%;
-<<<<<<< HEAD
   background: rgba(9, 40, 24, 0.74);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
@@ -16,14 +15,6 @@
   border-bottom-color: rgba(242, 194, 48, 0.42);
   box-shadow: 0 12px 34px rgba(4, 15, 11, 0.4);
 }
-=======
-  background: #081d16;
-  border-bottom: 1px solid #1b3b2d;
-  transition: box-shadow 0.28s ease;
-}
-
-.site-header.is-scrolled { box-shadow: 0 12px 32px rgba(4, 15, 11, 0.45); }
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 
 .top-utility-bar {
   display: none;
@@ -40,11 +31,7 @@
 }
 
 .navbar {
-<<<<<<< HEAD
   background: transparent;
-=======
-  background: #081d16;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .nav-container { height: 76px; }
@@ -103,7 +90,6 @@
 .nav-logout { border: 0; background: transparent; font: inherit; cursor: pointer; padding: 0; }
 
 .nav-links a:not(.nav-cta)::after {
-<<<<<<< HEAD
   content: '';
   position: absolute;
   left: 14px;
@@ -115,14 +101,10 @@
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.22s ease;
-=======
-  display: none;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .nav-links a:not(.nav-cta):hover,
 .nav-links a:not(.nav-cta).is-active {
-<<<<<<< HEAD
   color: #f2c230;
   background: rgba(242, 194, 48, 0.1);
 }
@@ -132,18 +114,11 @@
   transform: scaleX(1);
 }
 
-=======
-  color: #e6f451;
-  background: rgba(230, 244, 81, 0.08);
-}
-
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 .nav-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-left: 10px;
-<<<<<<< HEAD
   padding: 9px 18px;
   border-radius: 999px;
   background: rgba(242, 194, 48, 0.14);
@@ -153,33 +128,16 @@
   font-weight: 700;
   border: 1.5px solid rgba(242, 194, 48, 0.55);
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-=======
-  padding: 10px 18px;
-  border-radius: 4px;
-  background: transparent;
-  color: #f1f6e9;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  border: 1px solid #527061;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .nav-cta:hover {
   transform: translateY(-1px);
-<<<<<<< HEAD
   background: #f2c230;
   color: #092818;
   border-color: #f2c230;
   box-shadow: 0 6px 18px rgba(242, 194, 48, 0.28);
-=======
-  background: #e6f451;
-  color: #081d16;
-  border-color: #e6f451;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
-.nav-ball { display: none; }
+.nav-ball { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
 .cta-arrow { color: inherit; transition: transform 0.2s ease; }
 .nav-cta:hover .cta-arrow { transform: translateX(3px); }
 
@@ -239,11 +197,16 @@
 @media(max-width:550px){.client-notification-panel{position:fixed;top:62px;right:12px;width:min(320px,calc(100vw - 24px));max-height:70vh}.client-status-toast{top:14px;right:12px;width:calc(100vw - 24px)}}
 
 
-/* Brand Colours Override: White bg, Green main, Yellow accent, Red small details */
-.site-header,
+/* Brand Colours Override: See-through frosted White bg, Green main, Yellow accent, Red small details */
+.site-header {
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
 .navbar {
-  background: #ffffff !important;
-  border-bottom: 2px solid #f2c230 !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 2px solid rgba(242, 194, 48, 0.85) !important;
 }
 .brand-crest {
   background: #16803c !important;

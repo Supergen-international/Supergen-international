@@ -528,30 +528,18 @@
   right: 0;
   bottom: 0;
   height: 5px;
-<<<<<<< HEAD
   background: linear-gradient(90deg, #0e3b24 0 70%, #f2c230 70% 88%, #bd2626 88%);
 }
 
 .card-icon {
   background: #0e3b24;
-=======
-  background: linear-gradient(90deg, #16803c 0 70%, #f2c230 70% 88%, #bd2626 88%);
-}
-
-.card-icon {
-  background: #16803c;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   box-shadow: inset 0 0 0 4px rgba(242, 194, 48, 0.35);
 }
 
 .activity-card {
   background:
     radial-gradient(circle at 85% 20%, rgba(242, 194, 48, 0.2), transparent 8rem),
-<<<<<<< HEAD
     #092818;
-=======
-    #123b24;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   border-radius: 18px;
 }
 
@@ -559,11 +547,7 @@
   content: "";
   display: block;
   height: 4px;
-<<<<<<< HEAD
   background: linear-gradient(90deg, #0e3b24 0 64%, #f2c230 64% 84%, #bd2626 84%);
-=======
-  background: linear-gradient(90deg, #16803c 0 64%, #f2c230 64% 84%, #bd2626 84%);
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 
@@ -578,11 +562,7 @@
 
 .department-hero {
   background:
-<<<<<<< HEAD
     linear-gradient(90deg, #092818 0%, rgba(13, 61, 42, 0.94) 46%, rgba(13, 61, 42, 0.35) 100%),
-=======
-    linear-gradient(90deg, #0d3d2a 0%, rgba(13, 61, 42, 0.94) 46%, rgba(13, 61, 42, 0.35) 100%),
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
     url('/images/international-relations.png') center 42% / cover no-repeat !important;
   border-bottom: 0 !important;
   min-height: 460px;
@@ -613,11 +593,7 @@
 
 .section-label {
   font-family: var(--font-mono, monospace);
-<<<<<<< HEAD
   color: #0e3b24 !important;
-=======
-  color: #16803c !important;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .section-heading h2 {
@@ -639,11 +615,7 @@
 }
 
 .offering-card:hover {
-<<<<<<< HEAD
   border-color: #0e3b24 !important;
-=======
-  border-color: #16803c !important;
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   transform: translateY(-3px);
 }
 
@@ -665,7 +637,6 @@
 
 
 /* Brand Colours Override */
-<<<<<<< HEAD
 :host, .intro-section, .offerings-section { background: #ffffff !important; color: #092818 !important; }
 .department-hero {
   background: linear-gradient(90deg, #092818 0%, rgba(18, 59, 36, 0.92) 48%, rgba(22, 128, 60, 0.35) 100%), url('/images/international-relations.png') center 42% / cover no-repeat !important;
@@ -760,15 +731,3 @@
   text-align: center;
   box-shadow: 0 10px 26px rgba(9, 40, 24, 0.06);
 }
-=======
-:host, .intro-section, .offerings-section { background: #ffffff !important; color: #123b24 !important; }
-.department-hero {
-  background: linear-gradient(90deg, #123b24 0%, rgba(18, 59, 36, 0.92) 48%, rgba(22, 128, 60, 0.35) 100%), url('/images/international-relations.png') center 42% / cover no-repeat !important;
-}
-.department-label { color: #f2c230 !important; }
-.hero-button { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
-.hero-button:hover { background: #f2c230 !important; color: #123b24 !important; }
-.section-heading h2, .offering-card h3 { color: #16803c !important; }
-.offering-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
-.offering-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
->>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f

@@ -1,85 +1,68 @@
-
 import { Routes } from '@angular/router';
 
 import { Home } from './pages/home/home';
-import { AcademyScouting } from './pages/departments/academy-scouting/academy-scouting';
-import { SportswearEquipment } from './pages/departments/sportswear-equipment/sportswear-equipment';
-import { FriendlyGamesEventsCompetitions } from './pages/departments/friendly-games-events-competitions/friendly-games-events-competitions';
-import { InternationalRelations } from './pages/departments/international-relations/international-relations';
-import { CommercialSponsorship } from './pages/departments/commercial-sponsorship/commercial-sponsorship';
-import { ClubServices } from './pages/departments/club-services/club-services';
-import { DepartmentFocus } from './pages/departments/department-focus/department-focus';
 import { adminAuthGuard } from './auth/admin-auth-guard';
-import { Applications } from './pages/admin/applications/applications';
-import { Login } from './pages/admin/login/login';
-import { Dashboard } from './pages/admin/dashboard/dashboard';
-import { AdminLayout } from './layouts/admin-layout/admin-layout';
-import { Scholarships } from './pages/admin/scholarships/scholarships';
-import { Kits } from './pages/admin/kits/kits';
-import { Competitions } from './pages/admin/competitions/competitions';
-import { InternationalRelations as AdminInternationalRelations } from './pages/admin/international-relations/internationalrelations';
-import { Teams } from './pages/admin/teams/teams';
-import { ActivityLogs } from './pages/admin/activity-logs/activity-logs';
-import { Candidates } from './pages/admin/candidates/candidates';
-import { AdminOrders } from './pages/admin/orders/orders';
-import { Sponsorships } from './pages/admin/sponsorships/sponsorships';
-import { UserLogin } from './pages/login/login';
-import { Tracking } from './pages/tracking/tracking';
 import { PublicLayout } from './layouts/public-layout/public-layout';
 
 export const routes: Routes = [
   {
     path: 'admin/login',
-    component: Login
+    loadComponent: () => import('./pages/admin/login/login').then(m => m.Login)
   },
-
   {
     path: 'admin',
     redirectTo: '/admin/dashboard',
     pathMatch: 'full'
   },
-
-  
   {
     path: 'admin',
     canActivate: [adminAuthGuard],
-    component: AdminLayout,
+    loadComponent: () => import('./layouts/admin-layout/admin-layout').then(m => m.AdminLayout),
     children: [
       {
         path: 'dashboard',
-        component: Dashboard
+        loadComponent: () => import('./pages/admin/dashboard/dashboard').then(m => m.Dashboard)
       },
       {
         path: 'scholarships',
-        component: Scholarships
+        loadComponent: () => import('./pages/admin/scholarships/scholarships').then(m => m.Scholarships)
       },
       {
         path: 'applications',
-        component: Applications
+        loadComponent: () => import('./pages/admin/applications/applications').then(m => m.Applications)
       },
       {
         path: 'kits',
-        component: Kits
+        loadComponent: () => import('./pages/admin/kits/kits').then(m => m.Kits)
       },
       {
         path: 'teams',
-        component: Teams
+        loadComponent: () => import('./pages/admin/teams/teams').then(m => m.Teams)
       },
       {
         path: 'international-relations',
-        component: AdminInternationalRelations
+        loadComponent: () => import('./pages/admin/international-relations/internationalrelations').then(m => m.InternationalRelations)
       },
       {
         path: 'competitions',
-        component: Competitions
+        loadComponent: () => import('./pages/admin/competitions/competitions').then(m => m.Competitions)
       },
       {
         path: 'activity-logs',
-        component: ActivityLogs
+        loadComponent: () => import('./pages/admin/activity-logs/activity-logs').then(m => m.ActivityLogs)
       },
-      { path: 'candidates', component: Candidates },
-      { path: 'orders', component: AdminOrders },
-      { path: 'sponsorships', component: Sponsorships },
+      {
+        path: 'candidates',
+        loadComponent: () => import('./pages/admin/candidates/candidates').then(m => m.Candidates)
+      },
+      {
+        path: 'orders',
+        loadComponent: () => import('./pages/admin/orders/orders').then(m => m.AdminOrders)
+      },
+      {
+        path: 'sponsorships',
+        loadComponent: () => import('./pages/admin/sponsorships/sponsorships').then(m => m.Sponsorships)
+      }
     ]
   },
   {
@@ -87,24 +70,48 @@ export const routes: Routes = [
     component: PublicLayout,
     children: [
       { path: '', component: Home, pathMatch: 'full' },
-      { path: 'login', component: UserLogin },
-      { path: 'tracking', component: Tracking },
-      { path: 'departments/sportswear-equipment', component: SportswearEquipment },
-      { path: 'departments/friendly-games-events-competitions', component: FriendlyGamesEventsCompetitions },
-      { path: 'departments/international-relations', component: InternationalRelations },
-      { path: 'departments/commercial-sponsorship', component: CommercialSponsorship },
-      { path: 'departments/club-services', component: ClubServices },
+      {
+        path: 'login',
+        loadComponent: () => import('./pages/login/login').then(m => m.UserLogin)
+      },
+      {
+        path: 'tracking',
+        loadComponent: () => import('./pages/tracking/tracking').then(m => m.Tracking)
+      },
+      {
+        path: 'departments/sportswear-equipment',
+        loadComponent: () => import('./pages/departments/sportswear-equipment/sportswear-equipment').then(m => m.SportswearEquipment)
+      },
+      {
+        path: 'departments/friendly-games-events-competitions',
+        loadComponent: () => import('./pages/departments/friendly-games-events-competitions/friendly-games-events-competitions').then(m => m.FriendlyGamesEventsCompetitions)
+      },
+      {
+        path: 'departments/international-relations',
+        loadComponent: () => import('./pages/departments/international-relations/international-relations').then(m => m.InternationalRelations)
+      },
+      {
+        path: 'departments/commercial-sponsorship',
+        loadComponent: () => import('./pages/departments/commercial-sponsorship/commercial-sponsorship').then(m => m.CommercialSponsorship)
+      },
+      {
+        path: 'departments/club-services',
+        loadComponent: () => import('./pages/departments/club-services/club-services').then(m => m.ClubServices)
+      },
       {
         path: 'departments/football-management',
-        component: DepartmentFocus,
+        loadComponent: () => import('./pages/departments/department-focus/department-focus').then(m => m.DepartmentFocus),
         data: { type: 'management' }
       },
       {
         path: 'departments/sports-technology',
-        component: DepartmentFocus,
+        loadComponent: () => import('./pages/departments/department-focus/department-focus').then(m => m.DepartmentFocus),
         data: { type: 'technology' }
       },
-      { path: 'departments/academy-scouting', component: AcademyScouting }
+      {
+        path: 'departments/academy-scouting',
+        loadComponent: () => import('./pages/departments/academy-scouting/academy-scouting').then(m => m.AcademyScouting)
+      }
     ]
   },
   {
