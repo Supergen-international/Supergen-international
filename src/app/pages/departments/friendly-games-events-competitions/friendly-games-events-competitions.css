@@ -516,12 +516,20 @@
   position: absolute;
   inset: 0 0 auto;
   height: 6px;
+<<<<<<< HEAD
   background: linear-gradient(90deg, #0e3b24 0 62%, #f2c230 62% 82%, #bd2626 82%);
+=======
+  background: linear-gradient(90deg, #16803c 0 62%, #f2c230 62% 82%, #bd2626 82%);
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .offering-number,
 .activity-number {
+<<<<<<< HEAD
   background: #0e3b24;
+=======
+  background: #16803c;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   color: #fff;
   box-shadow: 0 0 0 3px rgba(242, 194, 48, 0.7);
 }
@@ -535,7 +543,11 @@
 }
 
 .activity-card:nth-child(3n + 1) {
+<<<<<<< HEAD
   border-top: 4px solid #0e3b24;
+=======
+  border-top: 4px solid #16803c;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 
@@ -544,7 +556,11 @@
    ========================================================= */
 
 .department-hero {
+<<<<<<< HEAD
   border-bottom: 4px solid #0e3b24;
+=======
+  border-bottom: 4px solid #16803c;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .competition-card,
@@ -565,7 +581,11 @@
   position: absolute;
   inset: 0 0 auto;
   height: 4px;
+<<<<<<< HEAD
   background: linear-gradient(90deg, #0e3b24 0 64%, #f2c230 64% 84%, #bd2626 84%);
+=======
+  background: linear-gradient(90deg, #16803c 0 64%, #f2c230 64% 84%, #bd2626 84%);
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .competition-card:hover,
@@ -587,7 +607,11 @@
 }
 
 .department-hero {
+<<<<<<< HEAD
   background: #092818 !important;
+=======
+  background: #0d3d2a !important;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   border-bottom: 0 !important;
   min-height: 460px;
 }
@@ -597,7 +621,11 @@
 }
 
 .department-hero::after {
+<<<<<<< HEAD
   background: linear-gradient(90deg, #092818 0%, rgba(13, 61, 42, 0.92) 48%, rgba(13, 61, 42, 0.35) 100%) !important;
+=======
+  background: linear-gradient(90deg, #0d3d2a 0%, rgba(13, 61, 42, 0.92) 48%, rgba(13, 61, 42, 0.35) 100%) !important;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .section-label {
@@ -651,6 +679,7 @@
 
 
 /* Brand Colours Override */
+<<<<<<< HEAD
 .events-page { background: #ffffff !important; color: #092818 !important; }
 .department-hero { background: #092818 !important; }
 .department-hero::after { background: linear-gradient(90deg, #092818 0%, rgba(18, 59, 36, 0.9) 48%, rgba(22, 128, 60, 0.35) 100%) !important; }
@@ -674,3 +703,15 @@
   font-family: 'Playfair Display', Georgia, serif;
   letter-spacing: -0.2px;
 }
+=======
+.events-page { background: #ffffff !important; color: #123b24 !important; }
+.department-hero { background: #123b24 !important; }
+.department-hero::after { background: linear-gradient(90deg, #123b24 0%, rgba(18, 59, 36, 0.9) 48%, rgba(22, 128, 60, 0.35) 100%) !important; }
+.section-label { color: #f2c230 !important; }
+.hero-button, .event-submit-button { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.hero-button:hover, .event-submit-button:hover { background: #f2c230 !important; color: #123b24 !important; }
+.competition-arena { background: #123b24 !important; color: #ffffff !important; }
+.competition-card { background: #ffffff !important; color: #123b24 !important; border: 2px solid #f2c230 !important; }
+.service-card, .offering-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.service-card:hover, .offering-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f

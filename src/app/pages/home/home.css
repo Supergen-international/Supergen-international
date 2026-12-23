@@ -3577,6 +3577,7 @@
   border-color: #bd2626 !important;
 }
 .glance-item { border-left-color: rgba(22, 128, 60, 0.28) !important; }
+<<<<<<< HEAD
 
 .section-more-wrap {
   max-width: 1240px;
@@ -3770,3 +3771,5 @@
   color: #123b24;
   border-color: #ffffff;
 }
+=======
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f

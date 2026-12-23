@@ -900,7 +900,11 @@
   top: 0;
   height: 10px;
   border-radius: 0 0 12px 12px;
+<<<<<<< HEAD
   background: linear-gradient(90deg, #0e3b24 0 58%, #f2c230 58% 80%, #bd2626 80%);
+=======
+  background: linear-gradient(90deg, #16803c 0 58%, #f2c230 58% 80%, #bd2626 80%);
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   box-shadow: 0 8px 0 rgba(18, 59, 36, 0.08);
 }
 
@@ -921,7 +925,11 @@ main {
 
 .department-hero.sportswear-hero {
   background:
+<<<<<<< HEAD
     linear-gradient(90deg, #092818 0%, rgba(13, 61, 42, 0.94) 46%, rgba(13, 61, 42, 0.35) 100%),
+=======
+    linear-gradient(90deg, #0d3d2a 0%, rgba(13, 61, 42, 0.94) 46%, rgba(13, 61, 42, 0.35) 100%),
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
     url('/images/sportswear/team-kits.jfif') 75% center / cover no-repeat !important;
   border-bottom: 0 !important;
   min-height: 460px;
@@ -953,7 +961,11 @@ main {
 .offerings-section .section-label,
 .department-intro .section-label {
   font-family: var(--font-mono, monospace);
+<<<<<<< HEAD
   color: #0e3b24 !important;
+=======
+  color: #16803c !important;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .offerings-section h2,
@@ -976,7 +988,11 @@ main {
 }
 
 .offering-card:hover {
+<<<<<<< HEAD
   border-color: #0e3b24 !important;
+=======
+  border-color: #16803c !important;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   transform: translateY(-3px);
 }
 
@@ -996,6 +1012,7 @@ main {
 
 
 /* Brand Colours Override */
+<<<<<<< HEAD
 .department-page, main, .department-intro, .offerings-section { background: #ffffff !important; color: #092818 !important; }
 .department-hero.sportswear-hero {
   background: linear-gradient(90deg, #092818 0%, rgba(18, 59, 36, 0.92) 48%, rgba(22, 128, 60, 0.35) 100%), url('/images/sportswear/team-kits.jfif') 75% center / cover no-repeat !important;
@@ -1023,3 +1040,18 @@ main {
   letter-spacing: -0.2px;
   text-transform: none;
 }
+=======
+.department-page, main, .department-intro, .offerings-section { background: #ffffff !important; color: #123b24 !important; }
+.department-hero.sportswear-hero {
+  background: linear-gradient(90deg, #123b24 0%, rgba(18, 59, 36, 0.92) 48%, rgba(22, 128, 60, 0.35) 100%), url('/images/sportswear/team-kits.jfif') 75% center / cover no-repeat !important;
+}
+.department-hero .section-label { color: #f2c230 !important; }
+.hero-button { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.hero-button:hover { background: #f2c230 !important; color: #123b24 !important; }
+.offerings-section h2, .department-intro h2, .offering-content h3 { color: #16803c !important; }
+.offering-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.offering-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
+.offering-card .sg-btn { background: #16803c !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
+.offering-card .sg-btn:hover { background: #f2c230 !important; color: #123b24 !important; }
+.error-message { color: #bd2626 !important; }
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f

@@ -528,7 +528,11 @@
   position: absolute;
   inset: 0 0 auto;
   height: 5px;
+<<<<<<< HEAD
   background: linear-gradient(90deg, #0e3b24 0 70%, #f2c230 70% 88%, #bd2626 88%);
+=======
+  background: linear-gradient(90deg, #16803c 0 70%, #f2c230 70% 88%, #bd2626 88%);
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
 }
 
 .service-grid article .number {
@@ -537,7 +541,11 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
+<<<<<<< HEAD
   background: #0e3b24;
+=======
+  background: #16803c;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   color: #fff;
   font-size: 14px;
 }
@@ -621,7 +629,11 @@
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   min-height: 460px;
+<<<<<<< HEAD
   background: #092818;
+=======
+  background: #0d3d2a;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   color: #f1f6e9;
 }
 
@@ -728,7 +740,11 @@
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   letter-spacing: 1.4px;
+<<<<<<< HEAD
   color: #0e3b24;
+=======
+  color: #16803c;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   margin-bottom: 8px;
 }
 
@@ -768,7 +784,11 @@
 }
 
 .ps-focus-card:hover {
+<<<<<<< HEAD
   border-color: #0e3b24;
+=======
+  border-color: #16803c;
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
   transform: translateY(-3px);
 }
 
@@ -860,6 +880,7 @@
 
 
 /* Brand Colours Override */
+<<<<<<< HEAD
 .management-dashboard { background: #092818 !important; color: #ffffff !important; }
 .management-hero { background: #0d2c1b !important; border-bottom: 2px solid #f2c230 !important; }
 .brand-mark { background: #f2c230 !important; color: #092818 !important; }
@@ -899,3 +920,29 @@
   font-family: 'Playfair Display', Georgia, serif;
   letter-spacing: -0.2px;
 }
+=======
+.management-dashboard { background: #123b24 !important; color: #ffffff !important; }
+.management-hero { background: #0d2c1b !important; border-bottom: 2px solid #f2c230 !important; }
+.brand-mark { background: #f2c230 !important; color: #123b24 !important; }
+.dashboard-heading { background: #16803c !important; border: 1.5px solid #f2c230 !important; }
+.dashboard-stats article, .dashboard-panel, .management-service-grid article, .management-about {
+  background: #ffffff !important;
+  color: #123b24 !important;
+  border: 1.5px solid #f2c230 !important;
+}
+.dashboard-stats article strong, .dashboard-panel h3, .management-service-grid h3 { color: #16803c !important; }
+.ps-split-hero { background: #123b24 !important; color: #ffffff !important; }
+.ps-eyebrow { color: #f2c230 !important; }
+.ps-hero-cta { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.ps-hero-cta:hover { background: #f2c230 !important; color: #123b24 !important; }
+.ps-sage-section { background: #ffffff !important; color: #123b24 !important; }
+.ps-section-head h2, .ps-focus-card h3 { color: #16803c !important; }
+.ps-focus-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.ps-focus-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
+.ps-lime-cta { background: #16803c !important; color: #ffffff !important; }
+.ps-lime-inner { border-color: rgba(242, 194, 48, 0.5) !important; }
+.ps-lime-inner h2, .ps-lime-inner p, .ps-kicker.dark { color: #ffffff !important; }
+.ps-kicker.dark { color: #f2c230 !important; }
+.ps-dark-btn { background: #f2c230 !important; color: #123b24 !important; }
+.ps-dark-btn:hover { background: #bd2626 !important; color: #ffffff !important; }
+>>>>>>> e7edbee8fa735a88c17ba6f6f0349989a5ec726f
