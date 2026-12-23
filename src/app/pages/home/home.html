@@ -9,32 +9,15 @@
     <span class="ribbon-white"></span>
   </div>
 
-  <!-- Hero Section -->
+  <!-- Hero Section (Pitchside Floodlit Layout) -->
   <section class="hero-section">
     <div class="hero-backdrop" aria-hidden="true">
-      <img src="hero-football.jpg" alt="" class="hero-bg-img">
+      <img src="/images/pitchside/hero-floodlit.png" alt="" class="hero-bg-img">
       <div class="hero-scrim"></div>
-      <span class="hero-orb orb-yellow"></span>
-      <span class="hero-orb orb-red"></span>
-      <div class="hero-pitch-lines" aria-hidden="true">
-        <span class="pitch-circle"></span>
-        <span class="pitch-ball">⚽</span>
-        <span class="pitch-trail"></span>
-      </div>
-      <div class="hero-flight-ball" aria-hidden="true">
-        <span class="hero-flight-shadow"></span>
-        <span class="hero-flight-emoji">⚽</span>
-      </div>
-    </div>
-    <div class="hero-motion-rail" aria-hidden="true">
-      <span class="motion-rail-line"></span>
-      <span class="motion-rail-ball">⚽</span>
-      <span class="motion-rail-ball ball-two">⚽</span>
-      <span class="motion-rail-label">SUPERGEN · THE GAME MOVES</span>
+      <div class="hero-vignette"></div>
     </div>
 
     <div class="hero-container">
-
       <div class="hero-copy">
         <div class="hero-badge hero-anim-1">
           <span class="badge-dot"></span>
@@ -42,67 +25,69 @@
         </div>
 
         <h1 class="hero-anim-2">
-          Elevating Football &amp; Sports
-          <span>Across Africa and the World</span>
+          FEEL THE
+          <span>GAME.</span>
         </h1>
 
         <p class="hero-lead hero-anim-3">
-          Delivering integrated football management, youth development, sports
-          technology, commercial partnerships, and international competitions
-          with precision and integrity.
+          Elevating football across Africa and the world. Integrated player
+          management, academy scouting, sports technology, and international competitions.
         </p>
 
         <div class="hero-actions hero-anim-4">
-          <a href="#departments" class="btn btn-football">
-            <span class="ball-badge" aria-hidden="true">⚽</span>
-            Explore Departments
-            <span class="btn-icon" aria-hidden="true">→</span>
+          <a href="#departments" class="btn btn-pitchside-lime">
+            Explore Departments <span aria-hidden="true">↗</span>
           </a>
 
-          <a href="#contact" class="btn btn-football-red">
-            <span class="ball-badge" aria-hidden="true">⚽</span>
-            Partner With Us
-            <span class="btn-icon" aria-hidden="true">→</span>
+          <a href="#contact" class="btn btn-pitchside-outline">
+            Partner With Us <span aria-hidden="true">↘</span>
           </a>
         </div>
       </div>
-
-      <aside class="hero-panel hero-anim-panel" aria-label="SUPERGEN Highlights">
-        <div class="panel-stripe" aria-hidden="true">
-          <span class="bg-green"></span>
-          <span class="bg-yellow"></span>
-          <span class="bg-red"></span>
-        </div>
-
-        <div class="panel-top">
-          <p class="panel-eyebrow">INTEGRATED SPORTS GROUP</p>
-          <span class="panel-chip">2020 · GLOBAL</span>
-        </div>
-
-        <h2>Built for Talent, Clubs &amp; Global Partners</h2>
-
-        <div class="highlights-grid">
-          @for (item of highlights; track item.label) {
-            <div class="highlight-item" [class]="'highlight-item accent-' + item.accent">
-              <strong>{{ item.value }}</strong>
-              <span>{{ item.label }}</span>
-            </div>
-          }
-        </div>
-      </aside>
-
     </div>
+
+    <div class="hero-image-caption" aria-hidden="true">01 / UNDER THE FLOODLIGHTS</div>
   </section>
 
-  <!-- Sports editorial match centre -->
+  <!-- Matchday Ticker Bar -->
+  <div class="pitchside-ticker" aria-label="Live Supergen Highlights">
+    <div class="pitchside-ticker-marquee">
+      <div class="pitchside-ticker-track">
+        <span>● MATCHDAY LIVE</span>
+        <b>✳</b>
+        <span>08 SPECIALISED DEPARTMENTS</span>
+        <b>✳</b>
+        <span>360° INTEGRATED SPORTS MODEL</span>
+        <b>✳</b>
+        <span>AFRICA &amp; WORLD REACH</span>
+        <b>✳</b>
+        <span>100% PERFORMANCE &amp; INTEGRITY</span>
+        <b>✳</b>
+      </div>
+      <div class="pitchside-ticker-track" aria-hidden="true">
+        <span>● MATCHDAY LIVE</span>
+        <b>✳</b>
+        <span>08 SPECIALISED DEPARTMENTS</span>
+        <b>✳</b>
+        <span>360° INTEGRATED SPORTS MODEL</span>
+        <b>✳</b>
+        <span>AFRICA &amp; WORLD REACH</span>
+        <b>✳</b>
+        <span>100% PERFORMANCE &amp; INTEGRITY</span>
+        <b>✳</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friendly Games & Events Banner -->
   <section class="match-centre" id="match-centre">
     <div class="match-centre-shell">
       <header class="match-centre-header">
         <div>
-          <span class="match-kicker">NEXT KICKOFF</span>
-          <h2>MATCH CENTRE</h2>
+          <span class="match-kicker">01 / ON THE PITCH</span>
+          <h2>FRIENDLY GAMES &amp; EVENTS</h2>
         </div>
-        <a href="#competitions">VIEW ALL <span aria-hidden="true">↗</span></a>
+        <a href="/departments/friendly-games-events-competitions#competitions">VIEW ALL <span aria-hidden="true">↗</span></a>
       </header>
 
       @if (competitions.length) {
@@ -224,21 +209,89 @@
         @for (department of departments; track department.name; let i = $index) {
           <article
             class="department-card reveal"
-            [class]="'department-card reveal card-' + department.accent"
+            [class]="'department-card reveal card-' + department.accent + ' role-' + department.role"
             [style.--reveal-delay]="((i % 4) * 80) + 'ms'"
           >
 
-            <div class="department-image" [class]="'department-image fallback-' + department.accent">
-              @if (!hasImageError(department.name)) {
+            <div class="department-image" [class]="'department-image fallback-' + department.accent + ' scene-' + department.role">
+              @if (department.image && !hasImageError(department.name)) {
                 <img
                   [src]="department.image"
                   [alt]="department.name"
                   (error)="onImageError(department.name)"
                 >
               } @else {
-                <div class="image-fallback" aria-hidden="true">
-                  <span class="fallback-code">{{ department.code }}</span>
-                  <span class="fallback-tag">SUPERGEN</span>
+                <div class="scene-illustration" aria-hidden="true">
+                  @switch (department.role) {
+                    @case ('management') {
+                      <svg viewBox="0 0 320 180" class="scene-svg">
+                        <rect width="320" height="180" fill="none"/>
+                        <rect x="26" y="18" width="268" height="144" rx="10" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+                        <line x1="160" y1="18" x2="160" y2="162" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                        <circle cx="160" cy="90" r="26" fill="none" stroke="rgba(242,194,48,0.5)" stroke-width="1.5"/>
+                        <circle cx="62" cy="90" r="7" fill="#f2c230"/>
+                        <circle cx="110" cy="48" r="6" fill="#ffffff"/>
+                        <circle cx="110" cy="132" r="6" fill="#ffffff"/>
+                        <circle cx="168" cy="64" r="6" fill="#f2c230"/>
+                        <circle cx="168" cy="116" r="6" fill="#f2c230"/>
+                        <circle cx="228" cy="44" r="6.5" fill="#bd2626" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle cx="246" cy="90" r="7" fill="#f2c230" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle cx="228" cy="136" r="6.5" fill="#bd2626" stroke="#ffffff" stroke-width="1.5"/>
+                        <path d="M110 48 L168 64 L228 44 M110 132 L168 116 L228 136 M168 64 L246 90 L168 116" fill="none" stroke="rgba(242,194,48,0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                      </svg>
+                    }
+                    @case ('clubs') {
+                      <svg viewBox="0 0 320 180" class="scene-svg">
+                        <path d="M160 22 L214 42 V88 C214 122 189 144 160 156 C131 144 106 122 106 88 V42 Z" fill="rgba(18,59,36,0.72)" stroke="#f2c230" stroke-width="2.5"/>
+                        <path d="M160 36 L198 50 V86 C198 111 180 128 160 138 C140 128 122 111 122 86 V50 Z" fill="rgba(22,128,60,0.55)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+                        <rect x="136" y="92" width="10" height="24" rx="2" fill="#ffffff"/>
+                        <rect x="155" y="76" width="10" height="40" rx="2" fill="#f2c230"/>
+                        <rect x="174" y="62" width="10" height="54" rx="2" fill="#bd2626"/>
+                        <circle cx="80" cy="90" r="24" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+                        <circle cx="240" cy="90" r="24" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+                      </svg>
+                    }
+                    @case ('technology') {
+                      <svg viewBox="0 0 320 180" class="scene-svg">
+                        <circle cx="160" cy="90" r="56" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                        <circle cx="160" cy="90" r="36" fill="none" stroke="rgba(242,194,48,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <polyline points="42,126 92,108 134,118 176,68 218,82 276,44" fill="none" stroke="#f2c230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="176" cy="68" r="5.5" fill="#bd2626" stroke="#ffffff" stroke-width="2"/>
+                        <circle cx="276" cy="44" r="5.5" fill="#f2c230" stroke="#ffffff" stroke-width="2"/>
+                        <rect x="44" y="34" width="66" height="22" rx="6" fill="rgba(18,59,36,0.85)" stroke="rgba(242,194,48,0.5)" stroke-width="1.2"/>
+                        <circle cx="56" cy="45" r="3.5" fill="#bd2626"/>
+                        <line x1="66" y1="45" x2="98" y2="45" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    }
+                    @case ('commercial') {
+                      <svg viewBox="0 0 320 180" class="scene-svg">
+                        <rect x="34" y="42" width="252" height="96" rx="14" fill="rgba(18,59,36,0.68)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                        <path d="M58 118 L108 86 L154 98 L206 58 L262 72" fill="none" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="206" cy="58" r="6" fill="#bd2626" stroke="#ffffff" stroke-width="2"/>
+                        <rect x="58" y="54" width="68" height="12" rx="6" fill="rgba(255,255,255,0.22)"/>
+                        <rect x="58" y="72" width="42" height="8" rx="4" fill="rgba(242,194,48,0.55)"/>
+                        <circle cx="242" cy="108" r="16" fill="rgba(242,194,48,0.22)" stroke="#f2c230" stroke-width="1.8"/>
+                        <circle cx="256" cy="108" r="16" fill="rgba(189,38,38,0.28)" stroke="#ffffff" stroke-width="1.5"/>
+                      </svg>
+                    }
+                    @case ('events') {
+                      <svg viewBox="0 0 320 180" class="scene-svg">
+                        <ellipse cx="160" cy="136" rx="110" ry="26" fill="rgba(22,128,60,0.45)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+                        <path d="M132 42 H188 V72 C188 90 175 104 160 104 C145 104 132 90 132 72 Z" fill="#f2c230" stroke="#ffffff" stroke-width="2"/>
+                        <path d="M132 50 H114 C114 70 122 80 134 80 M188 50 H206 C206 70 198 80 186 80" fill="none" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="154" y="104" width="12" height="18" fill="#ffffff"/>
+                        <rect x="138" y="120" width="44" height="10" rx="4" fill="#bd2626"/>
+                        <circle cx="72" cy="48" r="10" fill="rgba(242,194,48,0.35)"/>
+                        <circle cx="248" cy="48" r="10" fill="rgba(242,194,48,0.35)"/>
+                      </svg>
+                    }
+                    @default {
+                      <div class="image-fallback">
+                        <span class="fallback-code">{{ department.code }}</span>
+                        <span class="fallback-tag">SUPERGEN</span>
+                      </div>
+                    }
+                  }
                 </div>
               }
 
@@ -248,6 +301,10 @@
             </div>
 
             <div class="department-content">
+              <div class="department-overline">
+                <span>DIVISION {{ department.code }}</span>
+                <span class="department-status"><span></span>ACTIVE</span>
+              </div>
               <h3>{{ department.name }}</h3>
               <p>{{ department.description }}</p>
 
@@ -430,16 +487,13 @@
     </div>
   </section>
 
-  <!-- Partnership CTA Banner -->
-  <section class="cta-section">
+  <!-- Partnership CTA Banner + At A Glance Stats (Pitchside Lime Band) -->
+  <section class="cta-section pitchside-lime-band">
     <div class="section-shell">
       <div class="cta-banner reveal">
-
         <div class="cta-copy">
-          <span class="cta-tag">GLOBAL COLLABORATION</span>
-
-          <h2>Ready to Work With SUPERGEN 2020 INTERNATIONAL?</h2>
-
+          <span class="cta-tag">03 / PARTNER WITH US</span>
+          <h2>THE WEEKEND STARTS HERE.</h2>
           <p>
             Connect with our specialists in player management, scouting, club
             services, sportswear, technology, and international events.
@@ -447,14 +501,22 @@
         </div>
 
         <div class="cta-actions">
-          <button type="button" class="btn btn-football" (click)="openContactModal()">
-            <span class="ball-badge" aria-hidden="true">⚽</span>
-
-            Contact Our Team
-            <span class="btn-icon" aria-hidden="true">→</span>
+          <button type="button" class="btn btn-pitchside-dark" (click)="openContactModal()">
+            Contact Our Team <span aria-hidden="true">↗</span>
           </button>
         </div>
+      </div>
 
+      <div class="pitchside-glance">
+        <p class="glance-kicker">SUPERGEN / AT A GLANCE</p>
+        <div class="glance-grid">
+          @for (item of highlights; track item.label) {
+            <div class="glance-item">
+              <strong>{{ item.value }}</strong>
+              <span>{{ item.label }}</span>
+            </div>
+          }
+        </div>
       </div>
     </div>
   </section>

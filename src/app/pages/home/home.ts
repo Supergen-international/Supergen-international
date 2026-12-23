@@ -26,6 +26,7 @@ export interface Department {
   description: string;
   image: string;
   accent: CorporateAccent;
+  role: 'management' | 'academy' | 'clubs' | 'technology' | 'kit' | 'commercial' | 'global' | 'events';
   focusAreas: string[];
 }
 
@@ -280,16 +281,18 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       description: 'Comprehensive football management, player representation, transfer support and international networking.',
       image: '',
       accent: 'green',
+      role: 'management',
       focusAreas: ['Player representation', 'Contract advisory', 'Career planning']
     },
     {
       code: '02',
-      category: 'TALENT',
+      category: 'YOUTH',
       name: 'Academy & Scouting',
-      description: 'Discovering, developing and connecting emerging football talent.',
-      image: '',
-      accent: 'yellow',
-      focusAreas: ['Talent identification', 'Youth pathways', 'Assessment trials']
+      description: 'Young players on the grass: scouting, training and the first step into the academy.',
+      image: '/images/academy-kids-group.jpg',
+      accent: 'green',
+      role: 'academy',
+      focusAreas: ['Youth training', 'Talent scouting', 'Academy trials']
     },
     {
       code: '03',
@@ -297,7 +300,8 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       name: 'Club Services',
       description: 'Supporting football clubs with professional services and development solutions.',
       image: '',
-      accent: 'red',
+      accent: 'yellow',
+      role: 'clubs',
       focusAreas: ['Club operations', 'Technical support', 'Strategic growth']
     },
     {
@@ -307,6 +311,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       description: 'Using technology and innovation to improve sports operations.',
       image: '',
       accent: 'green',
+      role: 'technology',
       focusAreas: ['Performance data', 'Digital scouting', 'Match analysis']
     },
     {
@@ -316,6 +321,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       description: 'Providing quality sportswear and equipment for athletes and clubs.',
       image: '/images/sportswear/team-kits.jfif',
       accent: 'yellow',
+      role: 'kit',
       focusAreas: ['Team kits', 'Training gear', 'Match equipment']
     },
     {
@@ -325,6 +331,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       description: 'Building commercial partnerships and sponsorship opportunities.',
       image: '',
       accent: 'red',
+      role: 'commercial',
       focusAreas: ['Brand partnerships', 'Rights activation', 'Commercial strategy']
     },
     {
@@ -334,15 +341,17 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
       description: 'Building international connections and partnerships across football.',
       image: '/images/international-relations.png',
       accent: 'green',
+      role: 'global',
       focusAreas: ['Cross-border ties', 'Club exchanges', 'Global network']
     },
     {
       code: '08',
-      category: 'EVENTS',
+      category: 'MATCHDAY',
       name: 'Friendly Games, Events & Competitions',
       description: 'Organising football matches, sporting events and competitions.',
       image: '',
-      accent: 'yellow',
+      accent: 'red',
+      role: 'events',
       focusAreas: ['Friendly tours', 'Tournaments', 'Event delivery']
     }
   ];

@@ -5,7 +5,8 @@
 .eyebrow{color:#168044;font-size:11px;font-weight:900;letter-spacing:1.8px}
 .tracking-shell h1{color:#123b24;font-size:36px;margin:8px 0}
 .intro{color:#66756b;margin-bottom:30px}.tracking-list{display:grid;gap:13px}
-.tracking-card{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;padding:22px 24px;border:1px solid #dfe9e1;border-radius:12px;box-shadow:0 8px 22px #123b2409}
+.tracking-card{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;padding:22px 24px;border:1px solid #dfe9e1;border-radius:16px;box-shadow:0 10px 24px #123b2412}
+.tracking-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#16803c 0 68%,#f2c230 68% 86%,#bd2626 86%)}
 .type{color:#168044;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
 .tracking-card h2{color:#123b24;font-size:18px;margin:7px 0}
 .tracking-card p{color:#77857b;font-size:12px;margin:0}
@@ -37,3 +38,51 @@
   background: #168044;
   transform: translateY(-2px);
 }
+
+.tracking-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.tracking-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(22, 128, 60, 0.3);
+  box-shadow: 0 18px 36px rgba(18, 59, 36, 0.12);
+}
+
+.tracking-page {
+  background: #f1f5ec !important;
+  color: #10291f;
+}
+.tracking-shell h1 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  color: #10291f;
+}
+.eyebrow, .type {
+  font-family: var(--font-mono, monospace);
+  color: #16803c !important;
+}
+.tracking-card {
+  background: #f7faf3 !important;
+  border: 1px solid #dce5d7 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.tracking-card::before {
+  background: #16803c !important;
+}
+.back-button {
+  background: #081d16 !important;
+  color: #f1f6e9 !important;
+  border-radius: 4px !important;
+}
+
+
+/* Brand Colours Override */
+.tracking-page { background: #ffffff !important; color: #123b24 !important; }
+.tracking-shell h1, .tracking-card h2 { color: #16803c !important; }
+.eyebrow, .type { color: #16803c !important; }
+.tracking-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; }
+.tracking-card:hover { border-color: #f2c230 !important; }
+.tracking-card::before { background: #16803c !important; }
+.back-button { background: #16803c !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
+.error { color: #bd2626 !important; }

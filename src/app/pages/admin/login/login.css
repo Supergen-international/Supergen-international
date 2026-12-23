@@ -497,3 +497,12 @@
     border-radius: 16px;
   }
 }
+
+/* Brand Colours Override */
+.login-page { background: #123b24 !important; }
+.login-card { background: #ffffff !important; border: 1.5px solid #f2c230 !important; color: #123b24 !important; }
+.login-card::before { background: #16803c !important; }
+.brand h1, .login-heading h2 { color: #16803c !important; font-family: var(--font-display, "Barlow Condensed", sans-serif); font-style: italic; }
+.brand p { color: #123b24 !important; font-family: var(--font-mono, monospace); }
+.login-card button[type="submit"] { background: #16803c !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
+.error-message { color: #bd2626 !important; }

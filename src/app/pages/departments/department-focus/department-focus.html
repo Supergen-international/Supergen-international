@@ -21,22 +21,7 @@
       <aside class="pitch-plan" aria-label="Squad pitch overview">
         <div class="pitch-heading"><span>MATCH FORMATION</span><strong>4-3-3</strong></div>
         <div class="formation-pitch">
-          <span class="pitch-halfway" aria-hidden="true"></span>
-          <span class="pitch-box pitch-box-top" aria-hidden="true"></span>
-          <span class="pitch-box pitch-box-bottom" aria-hidden="true"></span>
-          <span class="pitch-goal pitch-goal-top" aria-hidden="true"></span>
-          <span class="pitch-goal pitch-goal-bottom" aria-hidden="true"></span>
-          <span class="player-dot gk" style="--x:50%;--y:86%"></span>
-          <span class="player-dot" style="--x:22%;--y:66%"></span>
-          <span class="player-dot" style="--x:42%;--y:66%"></span>
-          <span class="player-dot" style="--x:58%;--y:66%"></span>
-          <span class="player-dot" style="--x:78%;--y:66%"></span>
-          <span class="player-dot" style="--x:30%;--y:43%"></span>
-          <span class="player-dot" style="--x:50%;--y:48%"></span>
-          <span class="player-dot" style="--x:70%;--y:43%"></span>
-          <span class="player-dot" style="--x:28%;--y:18%"></span>
-          <span class="player-dot" style="--x:50%;--y:12%"></span>
-          <span class="player-dot" style="--x:72%;--y:18%"></span>
+          <img src="/images/pitchside/formation-433.svg" alt="4-3-3 tactical formation" class="formation-svg">
         </div>
         <div class="pitch-footer">
           <span>MAIN XI</span>
@@ -105,28 +90,48 @@
     </section>
   </section>
   } @else {
-  <section class="focus-hero">
-    <div class="hero-inner">
-      <span class="eyebrow">{{ content.label }}</span>
+  <section class="ps-split-hero">
+    <div class="ps-hero-left">
+      <span class="ps-eyebrow">{{ content.label }}</span>
       <h1>{{ content.title }}</h1>
-      <p class="subtitle">{{ content.subtitle }}</p>
-      <a class="cta" href="#services">Explore our services <span>→</span></a>
+      <p>{{ content.subtitle }}</p>
+      <a class="ps-hero-cta" href="#services">Explore our services <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="ps-hero-right">
+      <img src="/images/pitchside/story-high-press.png" alt="Sports technology and tactical match analysis">
+      <span class="ps-photo-tag">04 / MATCH INTELLIGENCE</span>
     </div>
   </section>
-  <section class="intro wrap">
-    <span class="eyebrow green">WHAT WE DO</span>
-    <h2>Built around the needs of modern football</h2>
-    <p>{{ content.intro }}</p>
-  </section>
-  <section id="services" class="services">
-    <div class="wrap"><span class="eyebrow green">OUR SERVICES</span><h2>Practical support with a clear purpose</h2>
-      <div class="service-grid"><article *ngFor="let service of content.services; let i = index"><span class="number">0{{ i + 1 }}</span><h3>{{ service[0] }}</h3><p>{{ service[1] }}</p></article></div>
+
+  <section class="ps-sage-section">
+    <div class="ps-wrap ps-section-head">
+      <div>
+        <span class="ps-kicker">01 / INNOVATION</span>
+        <h2>Built around modern football.</h2>
+      </div>
+      <p class="ps-head-intro">{{ content.intro }}</p>
+    </div>
+
+    <div id="services" class="ps-wrap ps-card-grid">
+      @for (service of content.services; track service[0]; let i = $index) {
+        <article class="ps-focus-card">
+          <span class="ps-card-kicker">0{{ i + 1 }} / FOCUS</span>
+          <h3>{{ service[0] }}</h3>
+          <p>{{ service[1] }}</p>
+        </article>
+      }
     </div>
   </section>
-  <section class="commitment wrap">
-    <span class="eyebrow green">{{ content.commitmentTitle }}</span>
-    <p>{{ content.commitment }}</p>
+
+  <section class="ps-lime-cta">
+    <div class="ps-wrap ps-lime-inner">
+      <div>
+        <span class="ps-kicker dark">{{ content.commitmentTitle }}</span>
+        <h2>Ready to move your football project forward?</h2>
+        <p>{{ content.commitment }}</p>
+      </div>
+      <a class="ps-dark-btn" routerLink="/">Contact SUPERGEN <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
-  <section class="contact wrap"><div><span class="eyebrow green">START A CONVERSATION</span><h2>Ready to move your football project forward?</h2><p>Tell us what you are working towards and our department will help you identify the right next step.</p></div><a class="cta dark" routerLink="/">Contact SUPERGEN <span>→</span></a></section>
   }
 </main>

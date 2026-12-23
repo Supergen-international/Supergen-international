@@ -384,3 +384,130 @@
 .sponsorship-card a { display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid #edf1ed; color:#176b37; font-size:12px; }
 .sponsorship-card a span { font-size:17px; transition:transform .2s ease; }
 .sponsorship-card a:hover span { transform:translate(3px,-2px); }
+
+/* Sponsorship cards read as brand boards: green base, gold offer, red mark. */
+.offerings-section {
+  background:
+    linear-gradient(180deg, rgba(242, 194, 48, 0.14), transparent 180px),
+    #f4f8f4;
+}
+
+.offering-card {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(22, 128, 60, 0.12);
+  border-bottom: 0;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #16803c, #f2c230 62%, #bd2626) border-box;
+  border: 1px solid transparent;
+}
+
+.card-icon {
+  background: #123b24;
+  color: #f2c230;
+}
+
+.activity-card {
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, #16803c, #123b24 72%);
+}
+
+
+/* =========================================================
+   PITCHSIDE DESIGN SYSTEM — COMMERCIAL & SPONSORSHIP
+   ========================================================= */
+
+:host {
+  background: #f1f5ec;
+  color: #10291f;
+}
+
+.department-hero {
+  background:
+    linear-gradient(90deg, #0d3d2a 0%, rgba(13, 61, 42, 0.94) 46%, rgba(13, 61, 42, 0.35) 100%),
+    url('/images/pitchside/story-twelfth-player.png') center / cover no-repeat !important;
+  border-bottom: 0 !important;
+  min-height: 460px;
+}
+
+.department-label {
+  font-family: var(--font-mono, monospace);
+  color: #e6f451 !important;
+}
+
+.hero-content h1 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  color: #f1f6e9;
+}
+
+.hero-button {
+  background: #e6f451 !important;
+  color: #081d16 !important;
+  border-radius: 4px !important;
+}
+
+.intro-section,
+.offerings-section {
+  background: #f1f5ec !important;
+}
+
+.section-label {
+  font-family: var(--font-mono, monospace);
+  color: #16803c !important;
+}
+
+.section-heading h2 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  color: #10291f;
+}
+
+.offering-card {
+  background: #f7faf3 !important;
+  border: 1px solid #dce5d7 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+.offering-card::before {
+  display: none !important;
+}
+
+.offering-card:hover {
+  border-color: #16803c !important;
+  transform: translateY(-3px);
+}
+
+.offering-card .card-number {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #556b5d !important;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.offering-card h3 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-size: 26px;
+  color: #10291f;
+}
+
+
+/* Brand Colours Override */
+:host, .intro-section, .offerings-section { background: #ffffff !important; color: #123b24 !important; }
+.department-hero {
+  background: linear-gradient(90deg, #123b24 0%, rgba(18, 59, 36, 0.92) 48%, rgba(22, 128, 60, 0.35) 100%), url('/images/pitchside/story-twelfth-player.png') center / cover no-repeat !important;
+}
+.department-label { color: #f2c230 !important; }
+.hero-button { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.hero-button:hover { background: #f2c230 !important; color: #123b24 !important; }
+.section-heading h2, .offering-card h3 { color: #16803c !important; }
+.offering-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.offering-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }

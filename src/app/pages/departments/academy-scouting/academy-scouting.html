@@ -145,23 +145,39 @@
 
   <!-- SCOUTING -->
   <section class="scouting-section">
-    <div class="scouting-content">
-      <span class="section-label">YOUR JOURNEY STARTS HERE</span>
-      <h2>Every Great Player Starts <span>Somewhere.</span></h2>
-      <p>
-        Whether you are part of a local team, an academy, or just beginning
-        your football journey, we welcome aspiring players to introduce
-        themselves through our application process.
-      </p>
+    <div class="scouting-shell">
+      <div class="scouting-content">
+        <span class="section-label">YOUR JOURNEY STARTS HERE</span>
+        <h2>Every Great Player Starts <span>Somewhere.</span></h2>
+        <p>
+          Whether you are part of a local team, an academy, or just beginning
+          your football journey, we welcome aspiring players to introduce
+          themselves through our application process.
+        </p>
 
-      <button
-        type="button"
-        class="ball-button"
-        (click)="scrollToApplication()">
+        <div class="scouting-highlights">
+          <span>U13 – U19 Youth Pathways</span>
+          <span>Live Pitch Assessments</span>
+          <span>Verified Scout Reviews</span>
+        </div>
+
+        <button
+          type="button"
+          class="ball-button"
+          (click)="scrollToApplication()">
         <span class="ball-badge" aria-hidden="true">⚽</span>
         Start Your Application
         <span class="arrow-circle" aria-hidden="true">→</span>
       </button>
+    </div>
+
+      <div class="scouting-media" aria-hidden="true">
+        <img src="/images/academy-kids.jpg" alt="Youth players training on the pitch">
+        <div class="scouting-media-badge">
+          <span class="badge-dot"></span>
+          <span>YOUTHS IN ACTION · GRASSROOTS TO ACADEMY</span>
+        </div>
+      </div>
     </div>
   </section>
 
