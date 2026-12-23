@@ -499,40 +499,97 @@
 }
 
 .programmes-section {
-  background: #f5f7f3;
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(242, 194, 48, 0.28), transparent 16rem),
+    radial-gradient(circle at 88% 80%, rgba(189, 38, 38, 0.1), transparent 14rem),
+    repeating-linear-gradient(90deg, #e8f6ec 0 46px, #f7fbf8 46px 92px);
+}
+
+.programmes-section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 118px;
+  width: min(280px, 46vw);
+  height: 140px;
+  border: 2px solid rgba(22, 128, 60, 0.16);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .programme-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 22px;
 }
 
 .programme-card {
-  padding: 30px 25px;
-  border: 1px solid #e7ece5;
-  border-radius: 14px;
-  background: #fff;
-  transition: 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  padding: 28px 24px 26px;
+  border: 1px solid rgba(22, 128, 60, 0.12);
+  border-radius: 18px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(180deg, #16803c, #f2c230 72%, #bd2626) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 14px 32px rgba(18, 59, 36, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.programme-card::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -36px;
+  width: 110px;
+  height: 110px;
+  border: 10px solid rgba(22, 128, 60, 0.08);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #fff 0 8px, #123b24 9px 16px, #fff 17px 22px, #16803c 23px);
+}
+
+.programme-card:nth-child(2)::after {
+  background: radial-gradient(circle at 35% 35%, #fff 0 8px, #f2c230 9px 18px, #16803c 19px);
+}
+
+.programme-card:nth-child(3)::after,
+.programme-card:nth-child(4)::after {
+  background: radial-gradient(circle at 35% 35%, #fff 0 8px, #bd2626 9px 16px, #f2c230 17px 22px, #16803c 23px);
 }
 
 .programme-card:hover {
-  border-color: #d4b62e;
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(20, 55, 30, 0.08);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(18, 59, 36, 0.14);
 }
 
 .card-number {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   margin-bottom: 22px;
-  border-radius: 50%;
-  background: #173d25;
-  color: #d4b62e;
+  border-radius: 14px 14px 18px 18px;
+  background: #16803c;
+  color: #fff;
   font-weight: 900;
+  box-shadow: inset 0 -8px 0 rgba(18, 59, 36, 0.25), 0 0 0 3px #f2c230;
+}
+
+.programme-card:nth-child(2) .card-number {
+  background: #f2c230;
+  color: #123b24;
+  box-shadow: inset 0 -8px 0 rgba(18, 59, 36, 0.12), 0 0 0 3px #16803c;
+}
+
+.programme-card:nth-child(4) .card-number {
+  background: #bd2626;
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.18), 0 0 0 3px #f2c230;
 }
 
 .programme-card h3 {
@@ -559,11 +616,23 @@
 }
 
 .scholarship-card {
-  padding: 28px;
-  border: 1px solid #e7ece5;
-  border-left: 4px solid #d4b62e;
-  border-radius: 14px;
-  background: #f8faf7;
+  position: relative;
+  overflow: hidden;
+  padding: 28px 28px 26px;
+  border: 1px solid rgba(22, 128, 60, 0.14);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(22, 128, 60, 0.08), transparent 72px),
+    #fff;
+  box-shadow: 0 14px 30px rgba(18, 59, 36, 0.07);
+}
+
+.scholarship-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: linear-gradient(180deg, #16803c 0 68%, #f2c230 68% 86%, #bd2626 86%);
 }
 
 .scholarship-card-meta {
@@ -603,19 +672,26 @@
   align-items: center;
   gap: 8px;
   margin-top: 20px;
-  padding: 9px 14px;
+  padding: 10px 16px;
   border: 0;
   border-radius: 24px;
-  background: #173d25;
+  background: #16803c;
   color: #fff;
   font: inherit;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: 0 8px 16px rgba(22, 128, 60, 0.22);
 }
 
 .scholarship-apply-button:hover {
-  background: #16803c;
+  background: #123b24;
+}
+
+.scholarship-open-label {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(22, 128, 60, 0.12);
 }
 
 .scholarship-empty,
@@ -1267,3 +1343,276 @@
     padding: 18px;
   }
 }
+
+
+/* Youths playing showcase in Scouting section */
+.scouting-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.scouting-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.scouting-highlights span {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(242, 194, 48, 0.35);
+  color: #f8e59b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scouting-media {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(242, 194, 48, 0.45);
+  box-shadow: 0 24px 52px rgba(5, 22, 12, 0.4);
+  aspect-ratio: 4 / 3;
+}
+
+.scouting-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.scouting-media-badge {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(12, 42, 24, 0.88);
+  border-left: 4px solid #bd2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  backdrop-filter: blur(8px);
+}
+
+.scouting-media-badge .badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f2c230;
+  box-shadow: 0 0 0 4px rgba(242, 194, 48, 0.25);
+}
+
+@media (max-width: 900px) {
+  .scouting-shell {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+
+/* =========================================================
+   PITCHSIDE DESIGN SYSTEM — ACADEMY & SCOUTING (IMAGE 2)
+   ========================================================= */
+
+.academy-page {
+  background: #f1f5ec !important;
+  color: #10291f;
+}
+
+.academy-hero {
+  background: #0d3d2a !important;
+  border-bottom: 0 !important;
+  min-height: 460px;
+  padding: 56px 6%;
+}
+
+.academy-hero .hero-overlay {
+  display: none;
+}
+
+.academy-hero .eyebrow {
+  font-family: var(--font-mono, monospace);
+  color: #e6f451 !important;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.academy-hero h1 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(46px, 5.5vw, 72px);
+  line-height: 0.94;
+  color: #f1f6e9;
+  text-transform: none;
+}
+
+.academy-hero h1 span {
+  color: #e6f451;
+}
+
+.hero-scholarships {
+  background: #e6f451 !important;
+  color: #081d16 !important;
+  border-radius: 4px !important;
+  border: 0 !important;
+}
+
+.academy-hero-art {
+  border-radius: 4px !important;
+  border: 1px solid #345448 !important;
+  box-shadow: none !important;
+}
+
+.academy-training-tag {
+  background: rgba(8, 29, 22, 0.92) !important;
+  color: #f1f6e9 !important;
+  border: 1px solid #345448 !important;
+  border-radius: 2px !important;
+  font-family: var(--font-mono, monospace);
+}
+
+.intro-section,
+.programmes-section,
+.scholarship-section,
+.application-section {
+  background: #f1f5ec !important;
+}
+
+.academy-page .section-label {
+  font-family: var(--font-mono, monospace);
+  color: #16803c !important;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+}
+
+.academy-page .section-heading h2 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  color: #10291f;
+}
+
+.programme-card,
+.scholarship-card,
+.application-container {
+  background: #f7faf3 !important;
+  border: 1px solid #dce5d7 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+.programme-card::before,
+.scholarship-card::before {
+  display: none !important;
+}
+
+.programme-card:hover,
+.scholarship-card:hover {
+  border-color: #16803c !important;
+  transform: translateY(-3px);
+}
+
+.programme-card .card-number {
+  background: transparent !important;
+  border: 0 !important;
+  color: #556b5d !important;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  width: auto;
+  height: auto;
+  justify-content: flex-start;
+}
+
+.programme-card h3,
+.scholarship-card h3 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-size: 26px;
+  color: #10291f;
+}
+
+.scholarship-apply-button {
+  background: #e6f451 !important;
+  color: #081d16 !important;
+  border-radius: 4px !important;
+  font-weight: 800;
+}
+
+.scouting-section {
+  background: #a4d86e !important;
+  color: #10291f !important;
+  padding: 52px 6% !important;
+}
+
+.scouting-section .section-label {
+  color: #081d16 !important;
+}
+
+.scouting-section h2,
+.scouting-section h2 span {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  color: #10291f !important;
+}
+
+.scouting-section p {
+  color: #10291f !important;
+}
+
+.scouting-highlights span {
+  background: rgba(8, 29, 22, 0.08) !important;
+  border-color: rgba(8, 29, 22, 0.25) !important;
+  color: #081d16 !important;
+}
+
+.scouting-section .ball-button {
+  background: #081d16 !important;
+  color: #f1f6e9 !important;
+  border-radius: 4px !important;
+}
+
+.scouting-media {
+  border-radius: 4px !important;
+  border: 1px solid #6ca445 !important;
+  box-shadow: none !important;
+}
+
+
+/* Brand Colours Override */
+.academy-page, .intro-section, .programmes-section, .scholarship-section, .application-section {
+  background: #ffffff !important;
+  color: #123b24 !important;
+}
+.academy-hero { background: #123b24 !important; }
+.academy-hero .eyebrow, .academy-hero h1 span { color: #f2c230 !important; }
+.hero-scholarships { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.academy-page .section-heading h2 { color: #16803c !important; }
+.programme-card, .scholarship-card, .application-container {
+  background: #ffffff !important;
+  border: 1.5px solid #dce8df !important;
+  border-top: 4px solid #16803c !important;
+}
+.programme-card:hover, .scholarship-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
+.programme-card h3, .scholarship-card h3 { color: #16803c !important; }
+.scholarship-apply-button { background: #16803c !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
+.scholarship-apply-button:hover { background: #f2c230 !important; color: #123b24 !important; }
+.scouting-section { background: #16803c !important; color: #ffffff !important; }
+.scouting-section .section-label { color: #f2c230 !important; }
+.scouting-section h2, .scouting-section h2 span, .scouting-section p { color: #ffffff !important; }
+.scouting-highlights span { background: rgba(255,255,255,0.12) !important; border-color: #f2c230 !important; color: #ffffff !important; }
+.scouting-section .ball-button { background: #f2c230 !important; color: #123b24 !important; }
+.error-message, .scholarship-error { color: #bd2626 !important; border-color: #bd2626 !important; }

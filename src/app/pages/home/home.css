@@ -2274,6 +2274,163 @@
     gap: 20px;
   }
 }
+
+/* Department cards: each scene matches the work of that division.
+   Green leads; yellow and red stay as the supporting colours. */
+.departments-grid .department-card {
+  border-radius: 20px;
+  border: 1px solid rgba(22, 128, 60, 0.14);
+  box-shadow: 0 16px 36px rgba(18, 59, 36, 0.08);
+  background: #fff;
+}
+
+.departments-grid .department-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #16803c 0 64%, #f2c230 64% 84%, #bd2626 84%);
+  pointer-events: none;
+}
+
+.departments-grid .department-image {
+  height: 196px;
+}
+
+.departments-grid .scene-management {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(242, 194, 48, 0.16), transparent 36%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 18px, transparent 18px 36px),
+    linear-gradient(160deg, #1a6b3c, #123b24 70%);
+}
+
+.departments-grid .scene-academy {
+  background:
+    radial-gradient(circle at 72% 28%, rgba(242, 194, 48, 0.55) 0 18px, transparent 19px),
+    repeating-linear-gradient(90deg, #1f8a48 0 28px, #187a3e 28px 56px),
+    #16803c;
+}
+
+.departments-grid .scene-academy::before,
+.departments-grid .scene-events::before,
+.departments-grid .scene-clubs::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 54%;
+  width: 92px;
+  height: 92px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.departments-grid .scene-clubs {
+  background:
+    linear-gradient(180deg, rgba(242, 194, 48, 0.2), transparent 40%),
+    repeating-linear-gradient(90deg, #1c7a42 0 22px, #166838 22px 44px);
+}
+
+.departments-grid .scene-technology {
+  background:
+    linear-gradient(rgba(242, 194, 48, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px),
+    linear-gradient(160deg, #145c34, #0e2f1d);
+  background-size: 22px 22px, 22px 22px, auto;
+}
+
+.departments-grid .scene-kit {
+  background:
+    linear-gradient(180deg, #f2c230 0 18%, #16803c 18% 62%, #bd2626 62% 74%, #123b24 74%);
+}
+
+.departments-grid .scene-commercial {
+  background:
+    linear-gradient(135deg, transparent 42%, rgba(242, 194, 48, 0.85) 42% 58%, transparent 58%),
+    linear-gradient(160deg, #176b3a, #123b24);
+}
+
+.departments-grid .scene-global {
+  background:
+    radial-gradient(circle at 50% 48%, transparent 0 28px, rgba(242, 194, 48, 0.7) 29px 31px, transparent 32px),
+    radial-gradient(circle at 50% 48%, rgba(255,255,255,.16) 0 70px, transparent 71px),
+    linear-gradient(160deg, #1a7a42, #102e1c);
+}
+
+.departments-grid .scene-events {
+  background:
+    linear-gradient(180deg, #bd2626 0 16%, transparent 16%),
+    repeating-linear-gradient(90deg, #1f8a48 0 26px, #18743d 26px 52px);
+}
+
+.departments-grid .role-academy .dept-cat,
+.departments-grid .role-academy .focus-chips span {
+  background: #16803c;
+  color: #fff;
+  border-color: transparent;
+}
+
+.departments-grid .role-academy .dept-badge {
+  background: #f2c230;
+  color: #123b24;
+  border-bottom-color: #bd2626;
+}
+
+.departments-grid .role-academy .learn-more {
+  background: #16803c;
+  color: #fff;
+  border-color: #16803c;
+}
+
+.departments-grid .department-content h3 {
+  min-height: 0;
+}
+
+.pillar-card,
+.opportunity-card,
+.partner-card,
+.featured-competition-card,
+.sponsor-card,
+.match-centre-card {
+  border-radius: 18px;
+}
+
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+  border-top-width: 0;
+  padding-top: 26px;
+}
+
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #16803c 0 62%, #f2c230 62% 84%, #bd2626 84%);
+}
+
+.opportunity-card {
+  border-top: 0;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg, #16803c, #f2c230 78%, #bd2626) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 14px 32px rgba(18, 59, 36, 0.08);
+}
+
+.opportunity-button {
+  background: #16803c;
+}
+
+.opportunity-button:hover {
+  background: #123b24;
+}
 .sponsors-section { padding:84px 7%; background:#f2f7f3; }
 .sponsors-section .section-heading { max-width:720px; margin:0 auto 38px; text-align:center; }
 .sponsors-grid { max-width:1240px; margin:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
@@ -2672,3 +2829,751 @@
     grid-template-columns: 1fr;
   }
 }
+
+.departments-grid .scene-illustration {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.departments-grid .scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.departments-grid .scene-academy::before,
+.departments-grid .scene-events::before,
+.departments-grid .scene-clubs::before {
+  display: none;
+}
+
+/* =========================================================
+   PITCHSIDE DESIGN SYSTEM OVERRIDES — HOMEPAGE
+   ========================================================= */
+
+.home-page {
+  background: #0b261d !important;
+  color: #f1f6e9;
+}
+
+.home-page::before,
+.home-page::after,
+.home-page .about-section::before,
+.home-page .about-section::after,
+.home-page .departments-section::before,
+.home-page .departments-section::after,
+.home-page .opportunities-section::before,
+.home-page .opportunities-section::after,
+.home-page .partners-section::before,
+.home-page .partners-section::after,
+.home-page .sponsors-section::before,
+.home-page .sponsors-section::after,
+.corporate-ribbon {
+  display: none !important;
+}
+
+/* Hero */
+.hero-section {
+  min-height: 620px;
+  background: #0d3d2a;
+  padding: 84px 5% 72px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-bg-img {
+  filter: none;
+  transform: none;
+  animation: kf_2_21_scale_0 6s ease-out infinite alternate;
+  object-position: center center;
+}
+
+@keyframes kf_2_21_scale_0 {
+  0% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.hero-scrim {
+  background: linear-gradient(90deg, #09271c 0%, rgba(9, 39, 28, 0.94) 38%, rgba(9, 39, 28, 0.45) 60%, rgba(9, 39, 28, 0.1) 100%);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 70%, rgba(7, 28, 20, 0.72) 100%);
+  pointer-events: none;
+}
+
+.hero-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+.hero-copy {
+  max-width: 620px;
+}
+
+.hero-badge {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #f1f6e9;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  letter-spacing: 1.6px;
+}
+
+.badge-dot {
+  background: #f66b55;
+  box-shadow: none;
+}
+
+.hero-copy h1 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(68px, 8.5vw, 122px);
+  line-height: 0.9;
+  letter-spacing: -1.5px;
+  color: #f1f6e9;
+  margin: 18px 0 20px;
+}
+
+.hero-copy h1 span {
+  display: block;
+  color: #e6f451;
+}
+
+.hero-lead {
+  color: #e1ecde;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-bottom: 26px;
+}
+
+.btn-pitchside-lime {
+  background: #e6f451;
+  color: #081d16;
+  border-radius: 4px;
+  padding: 13px 20px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.btn-pitchside-lime:hover {
+  background: #f1f6e9;
+}
+
+.btn-pitchside-outline {
+  background: transparent;
+  color: #f1f6e9;
+  border: 1px solid #527061;
+  border-radius: 4px;
+  padding: 13px 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-pitchside-outline:hover {
+  border-color: #e6f451;
+  color: #e6f451;
+}
+
+.hero-image-caption {
+  position: absolute;
+  right: 5%;
+  bottom: 22px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: #f1f6e9;
+  opacity: 0.9;
+}
+
+/* Matchday Ticker (Continuous Edge-to-Edge Marquee) */
+.pitchside-ticker {
+  background: #f2c230;
+  color: #123b24;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0;
+}
+
+.pitchside-ticker-marquee {
+  display: flex;
+  width: max-content;
+  animation: pitchsideTickerScroll 24s linear infinite;
+}
+
+.pitchside-ticker:hover .pitchside-ticker-marquee {
+  animation-play-state: paused;
+}
+
+.pitchside-ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+}
+
+.pitchside-ticker-track b {
+  font-size: 16px;
+}
+
+@keyframes pitchsideTickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pitchside-ticker-marquee { animation: none; }
+}
+
+/* Dark Forest Sections */
+.match-centre,
+.home-page .about-section,
+.home-page .opportunities-section,
+.home-page .sponsors-section {
+  background: #0b261d !important;
+  color: #f1f6e9;
+  padding: 64px 5% !important;
+}
+
+.home-page .departments-section,
+.featured-competitions-section,
+.home-page .partners-section {
+  background: #0d3024 !important;
+  color: #f1f6e9;
+  padding: 64px 5% !important;
+}
+
+.home-page .section-heading h2,
+.match-centre-header h2,
+.featured-competitions-heading h2,
+.about-copy h2 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 0.96;
+  letter-spacing: -0.6px;
+  color: #f1f6e9 !important;
+  text-transform: uppercase;
+}
+
+.home-page .section-label,
+.match-kicker {
+  background: transparent !important;
+  color: #e6f451 !important;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  padding: 0 !important;
+}
+
+.home-page .section-heading p,
+.about-copy p,
+.featured-competitions-heading p {
+  color: #afc6b7 !important;
+}
+
+.tricolour-line {
+  display: none;
+}
+
+/* Match Centre & Dark Cards */
+.match-centre-card,
+.pillar-card,
+.featured-competition-card,
+.opportunity-card,
+.sponsor-card,
+.partner-card {
+  background: #113528 !important;
+  border: 1px solid #345448 !important;
+  border-radius: 6px !important;
+  color: #f1f6e9 !important;
+  box-shadow: none !important;
+}
+
+.match-centre-card h3,
+.pillar-card h3,
+.featured-competition-card h3,
+.opportunity-card h3,
+.sponsor-card h3,
+.partner-card h3 {
+  color: #f1f6e9 !important;
+}
+
+.match-centre-card p,
+.pillar-card p,
+.featured-competition-card p,
+.opportunity-card p,
+.sponsor-card p,
+.partner-card p {
+  color: #afc6b7 !important;
+}
+
+.match-date {
+  background: #0a241b !important;
+  border: 1px solid #345448;
+  color: #f1f6e9 !important;
+}
+
+.match-status {
+  color: #f66b55 !important;
+  font-family: var(--font-mono, monospace);
+}
+
+/* Department Cards (Pitchside Touchline Editorial Grid) */
+.departments-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.departments-grid .department-card {
+  background: #0a241b !important;
+  border: 1px solid #284b3c !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+.departments-grid .department-card::after {
+  display: none !important;
+}
+
+.departments-grid .department-card:hover {
+  border-color: #e6f451 !important;
+  transform: translateY(-4px) !important;
+}
+
+.departments-grid .department-image {
+  height: 186px;
+  border-bottom: 1px solid #284b3c;
+}
+
+.departments-grid .dept-cat {
+  background: rgba(8, 29, 22, 0.9);
+  color: #e6f451;
+  font-family: var(--font-mono, monospace);
+  border-radius: 4px;
+  border: 1px solid #345448;
+}
+
+.departments-grid .dept-badge {
+  background: #e6f451;
+  color: #081d16;
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--font-mono, monospace);
+}
+
+.departments-grid .department-overline {
+  color: #e6f451;
+  font-family: var(--font-mono, monospace);
+}
+
+.departments-grid .department-status {
+  color: #afc6b7;
+}
+
+.departments-grid .department-content h3 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #f1f6e9 !important;
+}
+
+.departments-grid .department-content p {
+  color: #afc6b7 !important;
+}
+
+.departments-grid .focus-chips span {
+  background: #113528;
+  color: #afc6b7;
+  border-color: #345448;
+  border-radius: 4px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+}
+
+.departments-grid .card-footer {
+  border-top-color: #284b3c;
+}
+
+.departments-grid .learn-more {
+  background: transparent;
+  border: 1px solid #345448;
+  border-radius: 4px;
+  color: #f1f6e9;
+  justify-content: space-between;
+  padding: 9px 14px;
+}
+
+.departments-grid .learn-more:hover {
+  background: #e6f451;
+  color: #081d16;
+  border-color: #e6f451;
+}
+
+.departments-grid .learn-more .ball-badge {
+  display: none;
+}
+
+.departments-grid .arrow-circle {
+  background: transparent;
+  color: inherit;
+}
+
+.opportunity-button {
+  background: #e6f451 !important;
+  color: #081d16 !important;
+  border-radius: 4px !important;
+}
+
+/* Lime Green CTA + At a Glance Band */
+.pitchside-lime-band {
+  background: #a4d86e !important;
+  color: #10291f !important;
+  padding: 56px 5% !important;
+}
+
+.pitchside-lime-band .cta-banner {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 36px !important;
+  border-bottom: 1px solid #6ca445 !important;
+  border-radius: 0 !important;
+}
+
+.pitchside-lime-band .cta-tag {
+  font-family: var(--font-mono, monospace);
+  color: #081d16 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.pitchside-lime-band .cta-copy h2 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 0.98;
+  color: #081d16 !important;
+  margin: 8px 0 10px;
+}
+
+.pitchside-lime-band .cta-copy p {
+  color: #10291f !important;
+}
+
+.btn-pitchside-dark {
+  background: #081d16;
+  color: #f1f6e9;
+  border-radius: 4px;
+  padding: 13px 20px;
+  font-weight: 700;
+}
+
+.btn-pitchside-dark:hover {
+  background: #12432f;
+}
+
+.pitchside-glance {
+  padding-top: 32px;
+}
+
+.glance-kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  letter-spacing: 1.4px;
+  color: #10291f;
+  margin: 0 0 20px;
+}
+
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.glance-item {
+  border-left: 1px solid #6ca445;
+  padding-left: 22px;
+}
+
+.glance-item:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.glance-item strong {
+  display: block;
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-size: clamp(44px, 5vw, 68px);
+  line-height: 1;
+  color: #10291f;
+}
+
+.glance-item span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #10291f;
+}
+
+@media (max-width: 900px) {
+  .glance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .glance-item:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .departments-grid,
+  .glance-grid {
+    grid-template-columns: 1fr;
+  }
+  .glance-item {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+
+/* =========================================================
+   BRAND COLOURS OVERRIDE — HOMEPAGE
+   Green: main | Yellow: accent | Red: small details | White: bg/cards/dark-text
+   ========================================================= */
+
+.home-page {
+  background: #ffffff !important;
+  color: #123b24 !important;
+}
+
+.hero-section {
+  background: #123b24 !important;
+}
+
+.hero-scrim {
+  background: linear-gradient(90deg, #123b24 0%, rgba(18, 59, 36, 0.92) 40%, rgba(22, 128, 60, 0.42) 65%, rgba(18, 59, 36, 0.12) 100%) !important;
+}
+
+.hero-copy h1 { color: #ffffff !important; }
+.hero-copy h1 span { color: #f2c230 !important; }
+.hero-lead { color: #ffffff !important; opacity: 0.92; }
+.badge-dot { background: #bd2626 !important; }
+
+.btn-pitchside-lime {
+  background: #16803c !important;
+  color: #ffffff !important;
+  border: 2px solid #f2c230 !important;
+}
+.btn-pitchside-lime:hover {
+  background: #f2c230 !important;
+  color: #123b24 !important;
+}
+
+.btn-pitchside-outline {
+  border-color: #f2c230 !important;
+  color: #ffffff !important;
+}
+.btn-pitchside-outline:hover {
+  background: #bd2626 !important;
+  border-color: #bd2626 !important;
+  color: #ffffff !important;
+}
+
+.pitchside-ticker {
+  background: #f2c230 !important;
+  color: #123b24 !important;
+}
+
+/* White page & card backgrounds with Green main headings/buttons & Yellow borders/hover */
+.home-page .about-section,
+.home-page .departments-section,
+.home-page .opportunities-section,
+.home-page .partners-section,
+.home-page .sponsors-section {
+  background: #ffffff !important;
+  color: #123b24 !important;
+}
+
+/* Dark Green alternating sections with White text */
+.match-centre,
+.featured-competitions-section {
+  background: #123b24 !important;
+  color: #ffffff !important;
+}
+
+.match-centre .match-centre-header h2,
+.featured-competitions-section .featured-competitions-heading h2 {
+  color: #ffffff !important;
+}
+
+.match-centre .match-kicker,
+.featured-competitions-section .section-label {
+  color: #f2c230 !important;
+}
+
+.home-page .section-heading h2,
+.about-copy h2 {
+  color: #16803c !important;
+}
+
+.home-page .section-label {
+  color: #16803c !important;
+}
+
+.home-page .section-heading p,
+.about-copy p {
+  color: #556b5d !important;
+}
+
+.departments-grid .department-card,
+.pillar-card,
+.opportunity-card,
+.sponsor-card,
+.partner-card {
+  background: #ffffff !important;
+  border: 1.5px solid #dce8df !important;
+  border-top: 4px solid #16803c !important;
+  color: #123b24 !important;
+}
+
+.departments-grid .department-card:hover,
+.pillar-card:hover,
+.opportunity-card:hover,
+.sponsor-card:hover,
+.partner-card:hover {
+  border-color: #f2c230 !important;
+  border-top-color: #f2c230 !important;
+}
+
+.departments-grid .department-content h3,
+.pillar-card h3,
+.opportunity-card h3,
+.sponsor-card h3,
+.partner-card h3 {
+  color: #16803c !important;
+}
+
+.departments-grid .department-content p,
+.pillar-card p,
+.opportunity-card p,
+.sponsor-card p,
+.partner-card p {
+  color: #556b5d !important;
+}
+
+.departments-grid .dept-cat {
+  background: #123b24 !important;
+  color: #f2c230 !important;
+  border-color: #f2c230 !important;
+}
+
+.departments-grid .dept-badge {
+  background: #f2c230 !important;
+  color: #123b24 !important;
+  border-bottom: 3px solid #bd2626 !important;
+}
+
+.departments-grid .department-overline { color: #16803c !important; }
+.departments-grid .department-status span { background: #bd2626 !important; }
+
+.departments-grid .focus-chips span {
+  background: #f5f9f6 !important;
+  color: #123b24 !important;
+  border-color: #f2c230 !important;
+}
+
+.departments-grid .learn-more,
+.opportunity-button {
+  background: #16803c !important;
+  color: #ffffff !important;
+  border: 1.5px solid #16803c !important;
+}
+
+.departments-grid .learn-more:hover,
+.opportunity-button:hover {
+  background: #123b24 !important;
+  border-color: #f2c230 !important;
+  color: #f2c230 !important;
+}
+
+/* Match Centre & Featured Competition Cards (on Dark Green background -> White cards or Green cards) */
+.match-centre-card,
+.featured-competition-card {
+  background: #ffffff !important;
+  border: 2px solid #f2c230 !important;
+  color: #123b24 !important;
+}
+
+.match-centre-card h3,
+.featured-competition-card h3 { color: #16803c !important; }
+.match-centre-card p,
+.featured-competition-card p { color: #556b5d !important; }
+.match-status { color: #bd2626 !important; }
+
+/* See-Through Frosted Green CTA + At a Glance Banner */
+.home-page .cta-section.pitchside-lime-band {
+  background: rgba(22, 128, 60, 0.1) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 3px solid #f2c230;
+  border-bottom: 1px solid rgba(22, 128, 60, 0.22);
+  color: #123b24 !important;
+}
+
+.home-page .cta-section.pitchside-lime-band .cta-banner {
+  opacity: 1 !important;
+  transform: none !important;
+  border-bottom-color: rgba(22, 128, 60, 0.24) !important;
+}
+
+.pitchside-lime-band .cta-tag,
+.glance-kicker { color: #16803c !important; }
+
+.pitchside-lime-band .cta-copy h2,
+.glance-item strong { color: #16803c !important; }
+
+.pitchside-lime-band .cta-copy p,
+.glance-item span { color: #123b24 !important; }
+
+.btn-pitchside-dark {
+  background: #16803c !important;
+  color: #ffffff !important;
+  border: 2px solid #f2c230 !important;
+}
+.btn-pitchside-dark:hover {
+  background: #bd2626 !important;
+  color: #ffffff !important;
+  border-color: #bd2626 !important;
+}
+.glance-item { border-left-color: rgba(22, 128, 60, 0.28) !important; }

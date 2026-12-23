@@ -506,3 +506,381 @@
   .table-row em { justify-self: end; }
   .table-row strong:last-child { display: none; }
 }
+
+/* Technology reads as a performance screen. Management stays a dugout board. */
+.services {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(242, 194, 48, 0.16), transparent 16rem),
+    #eef6f1;
+}
+
+.service-grid article {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(22, 128, 60, 0.12);
+  border-top: 0;
+  box-shadow: 0 14px 28px rgba(18, 59, 36, 0.07);
+}
+
+.service-grid article::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #16803c 0 70%, #f2c230 70% 88%, #bd2626 88%);
+}
+
+.service-grid article .number {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #16803c;
+  color: #fff;
+  font-size: 14px;
+}
+
+.management-service-grid article {
+  border-radius: 12px;
+  background: rgba(10, 36, 22, 0.72);
+}
+
+.management-service-grid article span {
+  color: #f2c230;
+}
+
+/* =========================================================
+   PITCHSIDE THEME — FOOTBALL MANAGEMENT & SPORTS TECH
+   ========================================================= */
+
+.management-dashboard {
+  background: #0b261d !important;
+  color: #f1f6e9 !important;
+}
+
+.management-hero {
+  background: #081d16 !important;
+  border-bottom: 1px solid #1b3b2d !important;
+}
+
+.brand-mark {
+  background: #e6f451 !important;
+  color: #081d16 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+.management-brand strong {
+  color: #f1f6e9 !important;
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-size: 20px !important;
+}
+
+.dashboard-heading {
+  background: #12432f !important;
+  border: 1px solid #345448 !important;
+  border-radius: 8px !important;
+}
+
+.dashboard-heading h1 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif) !important;
+  font-style: italic;
+  font-size: clamp(44px, 5vw, 64px) !important;
+  line-height: 0.9 !important;
+  color: #f1f6e9 !important;
+}
+
+.formation-pitch {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+}
+
+.formation-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dashboard-stats article,
+.dashboard-panel,
+.management-service-grid article,
+.management-about {
+  background: #113528 !important;
+  border: 1px solid #345448 !important;
+  border-radius: 8px !important;
+}
+
+/* Split Hero + Sage Body + Lime CTA for Sports Technology */
+.ps-split-hero {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  min-height: 460px;
+  background: #0d3d2a;
+  color: #f1f6e9;
+}
+
+.ps-hero-left {
+  padding: 64px 8% 64px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.ps-eyebrow {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #e6f451;
+  margin-bottom: 16px;
+}
+
+.ps-hero-left h1 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(46px, 5.2vw, 68px);
+  line-height: 0.95;
+  margin: 0 0 18px;
+  color: #f1f6e9;
+}
+
+.ps-hero-left p {
+  color: #dbecdc;
+  font-size: 15.5px;
+  line-height: 1.65;
+  max-width: 460px;
+  margin: 0 0 26px;
+}
+
+.ps-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #e6f451;
+  color: #081d16;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ps-hero-cta:hover {
+  background: #f1f6e9;
+  transform: translateY(-2px);
+}
+
+.ps-hero-right {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.ps-hero-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ps-photo-tag {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 8px 12px;
+  background: rgba(8, 29, 22, 0.9);
+  border: 1px solid #345448;
+  color: #f1f6e9;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+}
+
+.ps-sage-section {
+  background: #f1f5ec;
+  color: #10291f;
+  padding: 64px 5%;
+}
+
+.ps-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.ps-section-head {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 34px;
+}
+
+.ps-kicker {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: #16803c;
+  margin-bottom: 8px;
+}
+
+.ps-kicker.dark {
+  color: #10291f;
+}
+
+.ps-section-head h2 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1;
+  color: #10291f;
+  margin: 0;
+}
+
+.ps-head-intro {
+  color: #485e50;
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.ps-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ps-focus-card {
+  background: #f7faf3;
+  border: 1px solid #dce5d7;
+  border-radius: 4px;
+  padding: 26px 28px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ps-focus-card:hover {
+  border-color: #16803c;
+  transform: translateY(-3px);
+}
+
+.ps-card-kicker {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  letter-spacing: 1.3px;
+  color: #556b5d;
+  margin-bottom: 10px;
+}
+
+.ps-focus-card h3 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 26px;
+  color: #10291f;
+  margin: 0 0 8px;
+}
+
+.ps-focus-card p {
+  color: #485e50;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.ps-lime-cta {
+  background: #a4d86e;
+  color: #10291f;
+  padding: 44px 5%;
+}
+
+.ps-lime-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px dashed rgba(16, 41, 31, 0.25);
+  padding: 26px 30px;
+}
+
+.ps-lime-inner h2 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 44px);
+  margin: 4px 0 6px;
+  color: #10291f;
+}
+
+.ps-lime-inner p {
+  color: #10291f;
+  margin: 0;
+  font-size: 14.5px;
+  max-width: 680px;
+}
+
+.ps-dark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  background: #081d16;
+  color: #f1f6e9;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ps-dark-btn:hover {
+  background: #12432f;
+}
+
+@media (max-width: 900px) {
+  .ps-split-hero,
+  .ps-section-head,
+  .ps-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .ps-lime-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* Brand Colours Override */
+.management-dashboard { background: #123b24 !important; color: #ffffff !important; }
+.management-hero { background: #0d2c1b !important; border-bottom: 2px solid #f2c230 !important; }
+.brand-mark { background: #f2c230 !important; color: #123b24 !important; }
+.dashboard-heading { background: #16803c !important; border: 1.5px solid #f2c230 !important; }
+.dashboard-stats article, .dashboard-panel, .management-service-grid article, .management-about {
+  background: #ffffff !important;
+  color: #123b24 !important;
+  border: 1.5px solid #f2c230 !important;
+}
+.dashboard-stats article strong, .dashboard-panel h3, .management-service-grid h3 { color: #16803c !important; }
+.ps-split-hero { background: #123b24 !important; color: #ffffff !important; }
+.ps-eyebrow { color: #f2c230 !important; }
+.ps-hero-cta { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.ps-hero-cta:hover { background: #f2c230 !important; color: #123b24 !important; }
+.ps-sage-section { background: #ffffff !important; color: #123b24 !important; }
+.ps-section-head h2, .ps-focus-card h3 { color: #16803c !important; }
+.ps-focus-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.ps-focus-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
+.ps-lime-cta { background: #16803c !important; color: #ffffff !important; }
+.ps-lime-inner { border-color: rgba(242, 194, 48, 0.5) !important; }
+.ps-lime-inner h2, .ps-lime-inner p, .ps-kicker.dark { color: #ffffff !important; }
+.ps-kicker.dark { color: #f2c230 !important; }
+.ps-dark-btn { background: #f2c230 !important; color: #123b24 !important; }
+.ps-dark-btn:hover { background: #bd2626 !important; color: #ffffff !important; }

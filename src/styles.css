@@ -1,17 +1,27 @@
-/* SUPERGEN 2020 INTERNATIONAL Corporate Design Tokens, Animations & Shared UI */
+/* SUPERGEN 2020 INTERNATIONAL — Brand Colours + Pitchside Layout Tokens */
 :root {
   --sg-green: #16803c;
   --sg-green-dark: #123b24;
   --sg-green-deep: #153b25;
-  --sg-green-soft: #f4f9f5;
+  --sg-green-surface: #144d2a;
+  --sg-green-card: #175430;
+  --sg-green-hero: #123b24;
+  --sg-green-soft: #f5f9f6;
   --sg-yellow: #f2c230;
   --sg-yellow-deep: #e5b923;
+  --sg-lime-band: #16803c;
   --sg-red: #bd2626;
   --sg-red-dark: #991b1b;
   --sg-white: #ffffff;
-  --sg-text: #1c2b22;
-  --sg-muted: #5c6b62;
-  --sg-border: #dfeae1;
+  --sg-text: #123b24;
+  --sg-text-light: #ffffff;
+  --sg-muted: #556b5d;
+  --sg-muted-light: #d7e6dc;
+  --sg-border: #dce8df;
+  --sg-border-dark: #25643e;
+  --font-display: "Barlow Condensed", "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-sans: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 *,
@@ -46,6 +56,15 @@ body {
   grid-template-columns: 3fr 2fr 1.5fr 1fr;
   height: 4px;
 }
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid var(--sg-green);
+}
+
+.stat-card:nth-child(3n + 2) { border-top-color: var(--sg-yellow); }
+.stat-card:nth-child(3n) { border-top-color: var(--sg-red); }
 
 .ribbon-green { background: var(--sg-green); }
 .ribbon-yellow { background: var(--sg-yellow); }

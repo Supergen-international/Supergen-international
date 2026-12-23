@@ -492,3 +492,172 @@
   }
 
 }
+
+/* Matchday cards: a fixture board, green pitch with yellow and red marks. */
+.offerings-section {
+  background:
+    repeating-linear-gradient(90deg, #e7f5eb 0 42px, #f6fbf7 42px 84px);
+}
+
+.offering-card,
+.activity-card,
+.competition-card {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.offering-card {
+  border: 0;
+  box-shadow: 0 14px 30px rgba(18, 59, 36, 0.08);
+}
+
+.offering-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(90deg, #16803c 0 62%, #f2c230 62% 82%, #bd2626 82%);
+}
+
+.offering-number,
+.activity-number {
+  background: #16803c;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(242, 194, 48, 0.7);
+}
+
+.activity-card:nth-child(3n) {
+  border-top: 4px solid #bd2626;
+}
+
+.activity-card:nth-child(3n + 2) {
+  border-top: 4px solid #f2c230;
+}
+
+.activity-card:nth-child(3n + 1) {
+  border-top: 4px solid #16803c;
+}
+
+
+/* =========================================================
+   FRIENDLY GAMES, EVENTS & COMPETITIONS - CARD POLISH
+   ========================================================= */
+
+.department-hero {
+  border-bottom: 4px solid #16803c;
+}
+
+.competition-card,
+.service-card,
+.offering-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(22, 128, 60, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(18, 59, 36, 0.09);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.competition-card::before,
+.service-card::before,
+.offering-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #16803c 0 64%, #f2c230 64% 84%, #bd2626 84%);
+}
+
+.competition-card:hover,
+.service-card:hover,
+.offering-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(22, 128, 60, 0.36);
+  box-shadow: 0 22px 44px rgba(18, 59, 36, 0.16);
+}
+
+
+/* =========================================================
+   PITCHSIDE DESIGN SYSTEM — FRIENDLY GAMES & COMPETITIONS
+   ========================================================= */
+
+.events-page {
+  background: #f1f5ec;
+  color: #10291f;
+}
+
+.department-hero {
+  background: #0d3d2a !important;
+  border-bottom: 0 !important;
+  min-height: 460px;
+}
+
+.department-hero::before {
+  background: url('/images/pitchside/story-after-dark.png') center / cover no-repeat !important;
+}
+
+.department-hero::after {
+  background: linear-gradient(90deg, #0d3d2a 0%, rgba(13, 61, 42, 0.92) 48%, rgba(13, 61, 42, 0.35) 100%) !important;
+}
+
+.section-label {
+  font-family: var(--font-mono, monospace);
+  color: #e6f451 !important;
+}
+
+.hero-content h1 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  color: #f1f6e9;
+}
+
+.hero-button,
+.event-submit-button {
+  background: #e6f451 !important;
+  color: #081d16 !important;
+  border-radius: 4px !important;
+}
+
+.competition-arena {
+  background: #0b261d !important;
+  color: #f1f6e9;
+}
+
+.competition-card {
+  background: #113528 !important;
+  border: 1px solid #345448 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  color: #f1f6e9;
+}
+
+.competition-card::before {
+  display: none !important;
+}
+
+.service-card,
+.offering-card {
+  background: #f7faf3 !important;
+  border: 1px solid #dce5d7 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+.service-card::before,
+.offering-card::before {
+  display: none !important;
+}
+
+
+/* Brand Colours Override */
+.events-page { background: #ffffff !important; color: #123b24 !important; }
+.department-hero { background: #123b24 !important; }
+.department-hero::after { background: linear-gradient(90deg, #123b24 0%, rgba(18, 59, 36, 0.9) 48%, rgba(22, 128, 60, 0.35) 100%) !important; }
+.section-label { color: #f2c230 !important; }
+.hero-button, .event-submit-button { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.hero-button:hover, .event-submit-button:hover { background: #f2c230 !important; color: #123b24 !important; }
+.competition-arena { background: #123b24 !important; color: #ffffff !important; }
+.competition-card { background: #ffffff !important; color: #123b24 !important; border: 2px solid #f2c230 !important; }
+.service-card, .offering-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.service-card:hover, .offering-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }

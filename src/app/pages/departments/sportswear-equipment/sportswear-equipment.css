@@ -884,3 +884,128 @@
 .buy-button:hover:not(:disabled) .ball-badge {
   transform: rotate(25deg) scale(1.08);
 }
+
+/* Kit cards look like match shirts: green body, yellow collar, red trim. */
+.offering-card {
+  border-radius: 20px;
+  border: 1px solid rgba(22, 128, 60, 0.12);
+}
+
+.offering-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  right: 18px;
+  top: 0;
+  height: 10px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(90deg, #16803c 0 58%, #f2c230 58% 80%, #bd2626 80%);
+  box-shadow: 0 8px 0 rgba(18, 59, 36, 0.08);
+}
+
+.offering-content {
+  background: linear-gradient(#fff, #f4faf6);
+}
+
+
+/* =========================================================
+   PITCHSIDE DESIGN SYSTEM — SPORTSWEAR & EQUIPMENT (IMAGE 3)
+   ========================================================= */
+
+.department-page,
+main {
+  background: #f1f5ec;
+  color: #10291f;
+}
+
+.department-hero.sportswear-hero {
+  background:
+    linear-gradient(90deg, #0d3d2a 0%, rgba(13, 61, 42, 0.94) 46%, rgba(13, 61, 42, 0.35) 100%),
+    url('/images/sportswear/team-kits.jfif') 75% center / cover no-repeat !important;
+  border-bottom: 0 !important;
+  min-height: 460px;
+}
+
+.department-hero .section-label {
+  font-family: var(--font-mono, monospace);
+  color: #e6f451 !important;
+}
+
+.department-hero h1 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  color: #f1f6e9;
+}
+
+.hero-button {
+  background: #e6f451 !important;
+  color: #081d16 !important;
+  border-radius: 4px !important;
+}
+
+.department-intro,
+.offerings-section {
+  background: #f1f5ec !important;
+}
+
+.offerings-section .section-label,
+.department-intro .section-label {
+  font-family: var(--font-mono, monospace);
+  color: #16803c !important;
+}
+
+.offerings-section h2,
+.department-intro h2 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  color: #10291f;
+}
+
+.offering-card {
+  background: #f7faf3 !important;
+  border: 1px solid #dce5d7 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+.offering-card::before {
+  display: none !important;
+}
+
+.offering-card:hover {
+  border-color: #16803c !important;
+  transform: translateY(-3px);
+}
+
+.offering-content h3 {
+  font-family: var(--font-display, "Barlow Condensed", sans-serif);
+  font-style: italic;
+  font-size: 26px;
+  color: #10291f;
+}
+
+.offering-card .sg-btn {
+  background: #e6f451 !important;
+  color: #081d16 !important;
+  border-radius: 4px !important;
+  font-weight: 800;
+}
+
+
+/* Brand Colours Override */
+.department-page, main, .department-intro, .offerings-section { background: #ffffff !important; color: #123b24 !important; }
+.department-hero.sportswear-hero {
+  background: linear-gradient(90deg, #123b24 0%, rgba(18, 59, 36, 0.92) 48%, rgba(22, 128, 60, 0.35) 100%), url('/images/sportswear/team-kits.jfif') 75% center / cover no-repeat !important;
+}
+.department-hero .section-label { color: #f2c230 !important; }
+.hero-button { background: #16803c !important; color: #ffffff !important; border: 2px solid #f2c230 !important; }
+.hero-button:hover { background: #f2c230 !important; color: #123b24 !important; }
+.offerings-section h2, .department-intro h2, .offering-content h3 { color: #16803c !important; }
+.offering-card { background: #ffffff !important; border: 1.5px solid #dce8df !important; border-top: 4px solid #16803c !important; }
+.offering-card:hover { border-color: #f2c230 !important; border-top-color: #f2c230 !important; }
+.offering-card .sg-btn { background: #16803c !important; color: #ffffff !important; border: 1.5px solid #f2c230 !important; }
+.offering-card .sg-btn:hover { background: #f2c230 !important; color: #123b24 !important; }
+.error-message { color: #bd2626 !important; }

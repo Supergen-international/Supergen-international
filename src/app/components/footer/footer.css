@@ -192,3 +192,12 @@
     text-align: center;
   }
 }
+
+/* Brand Colours Override */
+.footer { background: #123b24 !important; color: #ffffff !important; border-top: 4px solid #f2c230 !important; }
+.footer-brand h2 { font-family: var(--font-display, "Barlow Condensed", sans-serif); font-style: italic; }
+.footer-brand h2::after { content: "."; color: #f2c230; }
+.footer-brand .brand-sub, .footer h3 { color: #f2c230 !important; }
+.footer p, .footer-bottom p { color: #d7e6dc !important; }
+.footer-links a { color: #ffffff !important; }
+.footer-links a:hover { color: #f2c230 !important; }
