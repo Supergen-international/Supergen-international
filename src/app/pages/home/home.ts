@@ -150,11 +150,22 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     this.refreshSponsorships(cacheBust);
   }
 
+  private sortByMostRecent<T extends { id: number; createdAt?: string | null }>(items: T[]): T[] {
+    return [...items].sort((a, b) => {
+      const timeA = a.createdAt ? Date.parse(a.createdAt) : 0;
+      const timeB = b.createdAt ? Date.parse(b.createdAt) : 0;
+      if (!Number.isNaN(timeA) && !Number.isNaN(timeB) && timeA !== timeB) {
+        return timeB - timeA;
+      }
+      return b.id - a.id;
+    });
+  }
+
   private refreshScholarships(cacheBust = Date.now()): void {
     this.http.get<PublicScholarship[]>(`http://localhost:5088/api/scholarships?t=${cacheBust}`)
       .subscribe({
         next: scholarships => {
-          this.scholarships = scholarships;
+          this.scholarships = this.sortByMostRecent(scholarships);
           this.scholarshipsLoading = false;
           this.scholarshipsError = false;
           this.cdr.markForCheck();
@@ -188,7 +199,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     this.http.get<PublicSponsorship[]>(`http://localhost:5088/api/sponsorships?t=${cacheBust}`)
       .subscribe({
         next: sponsorships => {
-          this.sponsorships = sponsorships;
+          this.sponsorships = this.sortByMostRecent(sponsorships);
           this.cdr.markForCheck();
         },
         error: error => {
@@ -202,7 +213,7 @@ export class Home implements OnInit, AfterViewInit, OnDestroy {
     this.http.get<PublicCompetition[]>(`http://localhost:5088/api/competitions?t=${cacheBust}`)
       .subscribe({
         next: competitions => {
-          this.competitions = competitions;
+          this.competitions = this.sortByMostRecent(competitions);
           this.competitionsLoading = false;
           this.competitionsError = false;
           this.cdr.markForCheck();

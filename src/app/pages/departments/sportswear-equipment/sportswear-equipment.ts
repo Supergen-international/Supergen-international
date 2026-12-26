@@ -20,9 +20,11 @@ interface ApiProduct {
   description: string;
   imageUrl?: string | null;
   imagePath?: string | null;
-  categoryId: number;
-  isAvailable: boolean;
-  isPublished: boolean;
+  categoryId?: number | string | null;
+  categoryName?: string | null;
+  category?: { id?: number | string | null; name?: string | null } | null;
+  isAvailable?: boolean;
+  isPublished?: boolean;
 }
 
 interface SampleProduct {
@@ -140,30 +142,44 @@ export class SportswearEquipment implements OnInit, OnDestroy {
         this.errorMessage.set('');
         this.categories = result.categories.filter(category => category.isActive !== false);
 
-        // Clear existing product lists
-        Object.keys(this.products).forEach(category => delete this.products[category]);
-        this.categories.forEach(category => this.products[category.name] = []);
+        const nextProducts: Record<string, SampleProduct[]> = {};
+        this.categories.forEach(category => {
+          nextProducts[category.name] = [];
+        });
 
         // Match products to their categories
         result.products.forEach(product => {
+          const productCategoryId = product.categoryId ?? product.category?.id;
+          const productCategoryName = product.categoryName ?? product.category?.name;
           const category = this.categories.find(
-            item => item.id === product.categoryId
+            item =>
+              (productCategoryId !== undefined &&
+                productCategoryId !== null &&
+                Number(item.id) === Number(productCategoryId)) ||
+              (!!productCategoryName &&
+                item.name.trim().toLowerCase() === productCategoryName.trim().toLowerCase())
           );
 
           if (
-            product.isAvailable &&
-            product.isPublished &&
+            product.isAvailable !== false &&
+            product.isPublished !== false &&
             category &&
             category.isActive !== false &&
-            this.products[category.name]
+            nextProducts[category.name]
           ) {
-            this.products[category.name].push({
+            nextProducts[category.name].push({
               id: product.id,
               name: product.name,
               description: product.description,
               image: this.productImageUrl(product.imageUrl || product.imagePath || '')
             });
           }
+        });
+
+        // Clear existing product lists and populate matched products
+        Object.keys(this.products).forEach(category => delete this.products[category]);
+        this.categories.forEach(category => {
+          this.products[category.name] = nextProducts[category.name];
         });
 
         this.isLoadingProducts.set(false);

@@ -15,6 +15,10 @@ export class UserLogin {
 
   togglePassword(): void { this.showPassword = !this.showPassword; }
 
+  unlockInput(event: FocusEvent): void {
+    (event.target as HTMLInputElement).removeAttribute('readonly');
+  }
+
   switchMode(): void {
     this.mode = this.mode === 'signin' ? 'signup' : 'signin';
     this.error = '';

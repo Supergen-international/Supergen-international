@@ -416,7 +416,7 @@
       <div class="opportunity-state" *ngIf="!scholarshipsLoading && !scholarshipsError && scholarships.length === 0">New opportunities will appear here soon.</div>
 
       <div class="opportunity-grid" *ngIf="!scholarshipsLoading && scholarships.length">
-        <article class="opportunity-card" *ngFor="let scholarship of scholarships | slice:0:6">
+        <article class="opportunity-card" *ngFor="let scholarship of scholarships | slice:0:3">
           <span class="opportunity-kicker">SCHOLARSHIP · OPEN</span>
           <h3>{{ scholarship.title }}</h3>
           <p>{{ scholarship.description }}</p>
@@ -428,9 +428,9 @@
         </article>
       </div>
 
-      <div class="section-more-wrap" *ngIf="!scholarshipsLoading && scholarships.length > 6">
+      <div class="section-more-wrap" *ngIf="!scholarshipsLoading && scholarships.length > 3">
         <a routerLink="/departments/academy-scouting" fragment="scholarships" class="section-more-btn">
-          More <span class="sg-ball-icon" aria-hidden="true">⚽</span>
+          See More <span class="sg-ball-icon" aria-hidden="true">⚽</span>
         </a>
       </div>
     </div>

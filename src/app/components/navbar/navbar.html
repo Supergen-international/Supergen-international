@@ -51,45 +51,49 @@
       </button>
 
       <div class="nav-links" [class.active]="menuOpen()">
-        <a href="/" [class.is-active]="activeSection() === 'home'" (click)="selectSection('home')">Home</a>
-        <a href="/#about" [class.is-active]="activeSection() === 'about'" (click)="selectSection('about')">About Us</a>
-        <a href="/#departments" [class.is-active]="activeSection() === 'departments'" (click)="selectSection('departments')">Our Departments</a>
-        <a href="/#contact" [class.is-active]="activeSection() === 'contact'" (click)="selectSection('contact')">Contact Us</a>
-        @if (!userAuth.signedIn()) {
-          <a href="/login" class="nav-login" (click)="closeMenu()">Sign in / Register</a>
-        } @else {
-          <span class="nav-user-status">Welcome {{ userAuth.currentName() || 'back' }}</span>
-          <div class="client-notification-wrap" [attr.data-version]="statusNotifications.changed()">
-            <button type="button" class="client-notification-button" (click)="statusNotifications.togglePanel()" aria-label="Open notifications">
-              <span aria-hidden="true">🔔</span>
-              <b *ngIf="statusNotifications.unreadCount">{{ statusNotifications.unreadCount > 9 ? '9+' : statusNotifications.unreadCount }}</b>
-            </button>
-            <div class="client-notification-panel" *ngIf="statusNotifications.panelOpen">
-              <div class="client-notification-heading"><strong>Notifications</strong><button type="button" (click)="statusNotifications.togglePanel()">×</button></div>
-              <p *ngIf="!statusNotifications.notifications.length" class="client-notification-empty">No new notifications.</p>
-              <article *ngFor="let notification of statusNotifications.notifications" class="client-notification-item">
-                <strong>Status updated</strong>
-                <p>{{ notification.message }}</p>
-                <time>{{ notification.createdAt | date:'short' }}</time>
-              </article>
-              <a class="client-notification-track-link" href="/tracking" (click)="statusNotifications.togglePanel()">View Track Status</a>
-            </div>
-          </div>
-          <a href="/tracking" class="nav-login" (click)="closeMenu()">Track status</a>
-          <button type="button" class="nav-login nav-logout" (click)="logout()">Log out</button>
-        }
+        <div class="nav-primary">
+          <a href="/" [class.is-active]="activeSection() === 'home'" (click)="selectSection('home')">Home</a>
+          <a href="/#about" [class.is-active]="activeSection() === 'about'" (click)="selectSection('about')">About Us</a>
+          <a href="/#departments" [class.is-active]="activeSection() === 'departments'" (click)="selectSection('departments')">Departments</a>
+          <a href="/#contact" [class.is-active]="activeSection() === 'contact'" (click)="selectSection('contact')">Contact</a>
+        </div>
 
-        <a href="/#contact" class="nav-cta" (click)="selectSection('contact')">
-          <span class="nav-ball" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#123b24" stroke-width="1.4"/>
-              <path d="M12 7.2L15.8 10L14.3 14.5H9.7L8.2 10L12 7.2Z" fill="#123b24"/>
-              <path d="M12 2V7.2M21.5 9L15.8 10M18 20L14.3 14.5M6 20L9.7 14.5M2.5 9L8.2 10" stroke="#123b24" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-          </span>
-          Partner With Us
-          <span class="sg-ball-icon" aria-hidden="true">⚽</span>
-        </a>
+        <div class="nav-actions">
+          @if (!userAuth.signedIn()) {
+            <a href="/login" class="nav-login" (click)="closeMenu()">Sign in</a>
+          } @else {
+            <span class="nav-user-status">Hi, {{ userAuth.currentName() || 'Member' }}</span>
+            <div class="client-notification-wrap" [attr.data-version]="statusNotifications.changed()">
+              <button type="button" class="client-notification-button" (click)="statusNotifications.togglePanel()" aria-label="Open notifications">
+                <span aria-hidden="true">🔔</span>
+                <b *ngIf="statusNotifications.unreadCount">{{ statusNotifications.unreadCount > 9 ? '9+' : statusNotifications.unreadCount }}</b>
+              </button>
+              <div class="client-notification-panel" *ngIf="statusNotifications.panelOpen">
+                <div class="client-notification-heading"><strong>Notifications</strong><button type="button" (click)="statusNotifications.togglePanel()">×</button></div>
+                <p *ngIf="!statusNotifications.notifications.length" class="client-notification-empty">No new notifications.</p>
+                <article *ngFor="let notification of statusNotifications.notifications" class="client-notification-item">
+                  <strong>Status updated</strong>
+                  <p>{{ notification.message }}</p>
+                  <time>{{ notification.createdAt | date:'short' }}</time>
+                </article>
+                <a class="client-notification-track-link" href="/tracking" (click)="statusNotifications.togglePanel()">View Track Status</a>
+              </div>
+            </div>
+            <a href="/tracking" class="nav-login" (click)="closeMenu()">Track status</a>
+            <button type="button" class="nav-login nav-logout" (click)="logout()">Log out</button>
+          }
+
+          <a href="/#contact" class="nav-cta" (click)="selectSection('contact')">
+            <span class="nav-ball" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#123b24" stroke-width="1.4"/>
+                <path d="M12 7.2L15.8 10L14.3 14.5H9.7L8.2 10L12 7.2Z" fill="#123b24"/>
+                <path d="M12 2V7.2M21.5 9L15.8 10M18 20L14.3 14.5M6 20L9.7 14.5M2.5 9L8.2 10" stroke="#123b24" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Partner With Us
+          </a>
+        </div>
       </div>
 
     </div>

@@ -34,6 +34,10 @@ export class Login {
 
   togglePassword(): void { this.showPassword = !this.showPassword; }
 
+  unlockInput(event: FocusEvent): void {
+    (event.target as HTMLInputElement).removeAttribute('readonly');
+  }
+
   private apiUrl = 'http://localhost:5088/api/admin/login';
   private csrfUrl = 'http://localhost:5088/api/admin/csrf';
 

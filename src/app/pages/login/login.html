@@ -79,14 +79,14 @@
         </p>
       </div>
 
-      <form (ngSubmit)="submit()">
+      <form (ngSubmit)="submit()" autocomplete="off">
         <label *ngIf="mode === 'signup'">
           <span>Full name</span>
           <input
             name="name"
             [(ngModel)]="name"
             placeholder="Enter your full name"
-            autocomplete="name"
+            autocomplete="off"
           />
         </label>
 
@@ -98,7 +98,9 @@
             [(ngModel)]="email"
             placeholder="you@example.com"
             required
-            autocomplete="email"
+            autocomplete="off"
+            readonly
+            (focus)="unlockInput($event)"
           />
         </label>
 
@@ -111,7 +113,9 @@
               [(ngModel)]="password"
               placeholder="Enter your password"
               required
-              autocomplete="current-password"
+              autocomplete="new-password"
+              readonly
+              (focus)="unlockInput($event)"
             />
             <button
               type="button"

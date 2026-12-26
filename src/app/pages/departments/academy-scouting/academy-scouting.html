@@ -444,19 +444,6 @@
                 </div>
               </div>
 
-              <div class="form-group">
-                <label>Guardian Email Address (Optional)</label>
-                <input
-                  type="email"
-                  name="guardianEmailAddress"
-                  [(ngModel)]="application.guardianEmailAddress"
-                  pattern="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
-                  placeholder="Enter email address">
-                <small class="field-error" *ngIf="emailIsInvalid(application.guardianEmailAddress)">
-                  Incorrect email format
-                </small>
-              </div>
-
               <div class="form-group full-width">
                 <label>Emergency Contact Number <span>*</span></label>
                 <div class="ethiopian-phone">
@@ -485,6 +472,19 @@
                     academy. <strong>*</strong>
                   </span>
                 </label>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Guardian Email Address (Optional)</label>
+                <input
+                  type="email"
+                  name="guardianEmailAddress"
+                  [(ngModel)]="application.guardianEmailAddress"
+                  pattern="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+                  placeholder="Enter email address">
+                <small class="field-error" *ngIf="emailIsInvalid(application.guardianEmailAddress)">
+                  Incorrect email format
+                </small>
               </div>
             </div>
           </div>
@@ -519,6 +519,39 @@
               </div>
 
               <div class="form-group">
+                <label>Preferred Foot <span>*</span></label>
+                <select
+                  name="preferredFoot"
+                  [(ngModel)]="application.preferredFoot">
+                  <option value="">Select preferred foot</option>
+                  <option value="Right">Right</option>
+                  <option value="Left">Left</option>
+                  <option value="Both">Both</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Years of Football Experience <span>*</span></label>
+                <input
+                  type="number"
+                  min="0"
+                  name="yearsOfExperience"
+                  [(ngModel)]="application.yearsOfExperience"
+                  placeholder="e.g. 3">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Upload a Highlight Video <span>*</span> (up to 100 MB)</label>
+                <input
+                  type="file"
+                  accept=".mp4,.mov,.webm"
+                  (change)="selectVideoFile($event)">
+                <small *ngIf="selectedVideoFile">
+                  Selected: {{ selectedVideoFile.name }}
+                </small>
+              </div>
+
+              <div class="form-group">
                 <label>Secondary Playing Position (Optional)</label>
                 <select
                   name="secondaryPosition"
@@ -535,29 +568,6 @@
                 </select>
               </div>
 
-              <div class="form-group">
-                <label>Preferred Foot <span>*</span></label>
-                <select
-                  name="preferredFoot"
-                  [(ngModel)]="application.preferredFoot">
-                  <option value="">Select preferred foot</option>
-                  <option value="Right">Right</option>
-                  <option value="Left">Left</option>
-                  <option value="Both">Both</option>
-                </select>
-              </div>
-
-              <div class="form-group full-width">
-                <label>Upload a Highlight Video <span>*</span> (up to 100 MB)</label>
-                <input
-                  type="file"
-                  accept=".mp4,.mov,.webm"
-                  (change)="selectVideoFile($event)">
-                <small *ngIf="selectedVideoFile">
-                  Selected: {{ selectedVideoFile.name }}
-                </small>
-              </div>
-
               <div class="form-group full-width">
                 <label>Football Highlight Video Link (Optional)</label>
                 <input
@@ -565,16 +575,6 @@
                   name="highlightVideoUrl"
                   [(ngModel)]="application.highlightVideoUrl"
                   placeholder="https://...">
-              </div>
-
-              <div class="form-group">
-                <label>Years of Football Experience <span>*</span></label>
-                <input
-                  type="number"
-                  min="0"
-                  name="yearsOfExperience"
-                  [(ngModel)]="application.yearsOfExperience"
-                  placeholder="e.g. 3">
               </div>
 
               <div class="form-group full-width">
@@ -660,14 +660,6 @@
                 </select>
               </div>
 
-              <div class="form-group full-width">
-                <label>Existing Injuries (Optional)</label>
-                <textarea
-                  name="existingInjuries"
-                  [(ngModel)]="application.existingInjuries"
-                  placeholder="Mention any existing injuries"></textarea>
-              </div>
-
               @if (isMinor) {
               <div class="form-group full-width">
                 <label>Birth Certificate or Proof of Age <span>*</span></label>
@@ -687,6 +679,14 @@
                   (change)="selectFile($event, 'identificationDocument')">
               </div>
               }
+
+              <div class="form-group full-width">
+                <label>Existing Injuries (Optional)</label>
+                <textarea
+                  name="existingInjuries"
+                  [(ngModel)]="application.existingInjuries"
+                  placeholder="Mention any existing injuries"></textarea>
+              </div>
 
               <div class="form-group full-width">
                 <label>Certificates or Awards (Optional)</label>

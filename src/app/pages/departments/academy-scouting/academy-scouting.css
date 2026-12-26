@@ -1094,19 +1094,33 @@
 
 .select-all-consents {
   flex: 0 0 auto;
-  padding: 8px 12px;
-  border: 1px solid #cbd9cd;
-  border-radius: 999px;
-  background: #fff;
-  color: #092818;
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 9px 18px;
+  border: 2px solid #1d6734;
+  border-radius: 8px;
+  background: #1d6734;
+  color: #fff;
+  font-size: 13px;
   font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(29, 103, 52, 0.2);
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .select-all-consents:hover {
-  border-color: #0e3b24;
-  background: #edf5ee;
+  border-color: #d4b62e;
+  background: #d4b62e;
+  color: #092818;
+  transform: translateY(-1px);
+}
+
+.select-all-consents:active {
+  transform: translateY(0);
 }
 
 .optional-consent {

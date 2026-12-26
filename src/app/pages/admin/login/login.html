@@ -110,7 +110,7 @@
           <p>Enter your administrator credentials to manage SUPERGEN operations.</p>
         </div>
 
-        <form (ngSubmit)="login()" novalidate>
+        <form (ngSubmit)="login()" autocomplete="off" novalidate>
           <div class="form-group">
             <label for="email">Administrator Email</label>
             <div class="input-wrap">
@@ -126,7 +126,9 @@
                 [(ngModel)]="email"
                 name="email"
                 placeholder="admin@supergen2020.com"
-                autocomplete="email"
+                autocomplete="off"
+                readonly
+                (focus)="unlockInput($event)"
                 required
               />
             </div>
@@ -147,7 +149,9 @@
                 [(ngModel)]="password"
                 name="password"
                 placeholder="Enter your password"
-                autocomplete="current-password"
+                autocomplete="new-password"
+                readonly
+                (focus)="unlockInput($event)"
                 required
               />
               <button

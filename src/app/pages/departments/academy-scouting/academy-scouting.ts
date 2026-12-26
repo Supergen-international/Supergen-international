@@ -370,7 +370,17 @@ export class AcademyScouting implements OnInit, OnDestroy {
     this.errorMessage.set('');
   }
 
+  private currentReturnUrl(): string {
+    return this.application.scholarshipId !== null
+      ? '/departments/academy-scouting?scholarshipId=' + this.application.scholarshipId
+      : '/departments/academy-scouting';
+  }
+
   nextStep(): void {
+    if (!this.userAuth.requireSignIn(this.currentReturnUrl())) {
+      return;
+    }
+
     this.errorMessage.set('');
 
     if (!this.validateCurrentStep()) {
@@ -565,7 +575,7 @@ export class AcademyScouting implements OnInit, OnDestroy {
   }
 
   submitApplication(): void {
-    if (!this.userAuth.requireSignIn('/departments/academy-scouting')) return;
+    if (!this.userAuth.requireSignIn(this.currentReturnUrl())) return;
     if (!this.application.fullName.trim()) {
       this.application.fullName = this.userAuth.currentName();
     }
